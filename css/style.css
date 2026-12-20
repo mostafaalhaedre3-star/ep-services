@@ -1,0 +1,63 @@
+:root{--char:#20252B;--navy:#18212B;--silver:#C5CBD2;--light:#E8EBEF;--steel:#7893AA;--r:10px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--navy);background:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.35;margin:0 0 16px}
+h2{font-size:1.5rem;line-height:1.4;margin:28px 0 12px}
+h3{margin:10px 0 6px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--silver)}
+.bar{display:flex;align-items:center;gap:10px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;text-decoration:none;margin-inline-end:auto}
+nav ul{list-style:none;margin:0;padding:0;display:none}
+nav a{display:block;padding:8px 12px;border-radius:6px;text-decoration:none}
+nav a[aria-current]{background:var(--char);color:#fff}
+body.open nav ul{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:var(--navy);padding:8px 20px 16px;border-top:1px solid #2c3845}
+.ctl{background:none;border:1px solid #3a4756;color:var(--silver);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
+@media(min-width:900px){nav ul{display:flex;gap:2px}#menu{display:none}}
+.btn{display:inline-block;padding:11px 22px;border-radius:8px;border:1.5px solid var(--steel);background:var(--steel);color:var(--navy);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.sm{padding:6px 14px;font-size:.95rem}
+.btn.off{opacity:.6;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.hero{background-color:var(--char);background-image:linear-gradient(rgba(197,203,210,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(197,203,210,.06) 1px,transparent 1px);background-size:32px 32px;color:#fff;padding:84px 0}
+.hero p{color:var(--silver);font-size:1.15rem;max-width:34em;margin:0 0 24px}
+.hero h1{font-size:clamp(2.1rem,7vw,3.4rem);max-width:12em}
+.hero .btn.ghost{color:#fff}
+.sec{padding:52px 0}
+.alt{background:var(--light)}
+.cta{background:var(--navy);color:#fff;text-align:center;padding:56px 0}
+.cta p{color:var(--silver)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card,.box,details{background:#fff;border:1px solid var(--silver);border-radius:var(--r);padding:20px;box-shadow:0 2px 8px rgba(24,33,43,.06)}
+.card img,.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.ph{background:repeating-linear-gradient(45deg,var(--light),var(--light) 10px,#dde1e6 10px,#dde1e6 20px);display:grid;place-items:center;color:var(--steel)}
+.ic{width:34px;height:34px;color:var(--steel)}
+.head{display:flex;align-items:center;gap:12px;margin-top:16px}
+.head h1{margin:0}
+.list{padding-inline-start:22px}
+.steps{list-style:none;counter-reset:s;padding:0;display:grid;gap:16px}
+.steps li{counter-increment:s;position:relative;padding-inline-start:52px}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b,.steps span{display:block}
+.steps span{color:#4b5967}
+.note{background:var(--light);border-inline-start:4px solid var(--steel);padding:12px 16px;border-radius:6px}
+.alt .note{background:#fff}
+.num{font-size:1.2rem;font-weight:600}
+.fld{margin-bottom:16px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--silver);border-radius:8px;font:inherit;background:#fff;color:inherit}
+[aria-invalid=true]{border-color:#9b3b3b}
+.err{color:#9b3b3b;display:block}
+details{margin-bottom:10px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--navy);color:var(--silver);padding:36px 0 20px;font-size:.95rem}
+footer a{color:#fff}
+#top{position:fixed;inset-block-end:20px;inset-inline-end:20px;display:none;background:var(--navy);width:44px;height:44px}
+#top.show{display:block}
+.view{animation:in .25s ease}
+@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}

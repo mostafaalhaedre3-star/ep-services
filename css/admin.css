@@ -43,3 +43,5 @@ button:disabled{opacity:.6;cursor:wait}
 .consent-confirm input{width:auto!important}
 @media(max-width:800px){.registry-tools{grid-template-columns:1fr}}
 @media(max-width:680px){.registry-item{align-items:stretch;flex-direction:column}}
+
+.version-history{margin-top:12px;padding:12px;background:#f7f9fb;border:1px solid var(--line);border-radius:9px}.version-row{padding:10px 0;border-bottom:1px solid var(--line)}.version-row:last-child{border-bottom:0}.version-row button{margin-top:7px}

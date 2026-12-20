@@ -44,7 +44,7 @@ function reportPayload(){return {
  preview_image_url:reportVal('rp-image')||null,is_published:$('rp-published').checked,
  sort_order:Number($('rp-sort').value||0),updated_at:new Date().toISOString()
 };}
-function clearReportForm(){ $('report-form').reset();$('report-id').value='';$('rp-price').value='0';$('rp-sort').value='0';$('report-form').hidden=true;msg('report-message',''); }
+function clearReportForm(){ $('report-form').reset();$('report-id').value='';$('rp-price').value='0';$('rp-sort').value='0';$('rp-slug').dataset.edited='';$('report-form').hidden=true;msg('report-message',''); }
 function renderReports(){
  var root=$('catalog-list');
  if(!reportRows.length){root.innerHTML='<div class="empty">لا توجد مواضيع بعد. أضف أول موضوع من النموذج أعلاه.</div>';return;}
@@ -62,7 +62,7 @@ $('rp-title').addEventListener('input',function(){if(!$('report-id').value||!$('
 $('rp-slug').addEventListener('input',function(){this.dataset.edited='1';});
 $('report-form').addEventListener('submit',async function(e){
  e.preventDefault();var payload=reportPayload(),id=$('report-id').value;
- if(!payload.slug||!payload.title){msg('report-message','أدخل عنوان التقرير ورابطاً مختصراً صالحاً باللغة الإنجليزية.');return;}
+ if(!payload.title){msg('report-message','أدخل عنوان التقرير.');return;}if(!payload.slug){payload.slug='report-'+Date.now();$('rp-slug').value=payload.slug;}
  var btn=$('report-form').querySelector('[type=submit]');btn.disabled=true;msg('report-message','جارٍ حفظ بيانات التقرير…');
  var res=id?await client.from('ready_reports').update(payload).eq('id',id):await client.from('ready_reports').insert(payload);
  btn.disabled=false;

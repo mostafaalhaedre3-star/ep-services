@@ -79,6 +79,9 @@ const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
 if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
   problems.push('Completing a request must automatically create its private work record.');
 }
+if (!adminPage.includes('id="completed-list"') || !adminSource.includes('function loadCompletedWorks') || !adminSource.includes("r.status==='completed'")) {
+  problems.push('Completed requests must be shown in a separate completed-work archive.');
+}
 if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') || adminSource.includes('loadRightsReports')) {
   problems.push('Manual work registry and rights-report panels must not appear in the admin dashboard.');
 }

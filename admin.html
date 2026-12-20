@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261221-23">
+<link rel="stylesheet" href="css/admin.css?v=20261221-24">
 </head>
 <body>
 <header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -92,7 +92,7 @@
 <label>رابط الصفحة (بالإنكليزية، دون مسافات)<input id="custom-page-slug" maxlength="48" pattern="[a-z0-9][a-z0-9-]{1,47}" required placeholder="advanced-services"></label>
 <label class="wide">وصف مختصر لمحركات البحث<input id="custom-page-description" maxlength="240" placeholder="وصف مختصر يظهر في نتائج البحث"></label><label>نوع الصفحة<select id="custom-page-placement"><option value="main">صفحة رئيسية</option><option value="sub">صفحة فرعية</option></select><small>الصفحة الرئيسية تظهر بشكل مستقل، والفرعية تندرج تحت صفحة رئيسية.</small></label><label id="custom-page-parent-wrap" hidden>تندرج تحت الصفحة الرئيسية<select id="custom-page-parent"><option value="">اختر الصفحة الرئيسية التابعة لها…</option></select></label><label>ترتيب الصفحة<input id="custom-page-order" type="number" min="1" max="999" step="1" value="1"><small>الترتيب داخل مجموعة الصفحات التابعة لنفس الصفحة.</small></label>
 </div>
-<div class="row custom-page-publish-row"><label class="publish-toggle"><input id="custom-page-published" type="checkbox"> نشر الصفحة للزوار</label><label class="publish-toggle"><input id="custom-page-show-nav" type="checkbox" checked> إظهار الصفحة في القائمة العلوية</label></div>
+<div class="row custom-page-publish-row"><label class="publish-toggle"><input id="custom-page-published" type="checkbox"> نشر الصفحة للزوار</label><label class="publish-toggle"><input id="custom-page-show-nav" type="checkbox" checked> إظهار الصفحة ضمن قائمة الموقع</label></div>
 <div class="custom-page-blocks-heading"><div><h3>محتويات الصفحة</h3><p class="muted">رتّب الأقسام كما تريد، وكل قسم تگدر تعدّل نصوصه وصورته وزره.</p></div>
 <div class="custom-page-add-block"><select id="custom-page-block-type" aria-label="نوع القسم"><option value="hero">واجهة رئيسية</option><option value="text">قسم نصي</option><option value="image">صورة</option><option value="features">مميزات وقائمة</option><option value="cta">دعوة لاتخاذ إجراء</option></select><button id="add-custom-page-block" class="secondary" type="button">إضافة قسم</button></div></div>
 <div id="custom-page-blocks" class="custom-page-blocks"></div>

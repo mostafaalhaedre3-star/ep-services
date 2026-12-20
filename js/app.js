@@ -82,13 +82,13 @@
       var intro = ar ? 'نوضح البيانات التي تُجمع عند تقديم طلب خدمة وكيفية استخدامها وحمايتها.' : 'This page explains what information is collected when you submit a service request and how it is used and protected.';
       var sections = ar ? [
         ['البيانات التي تقدمها', 'قد نجمع الاسم ورقم الهاتف والبريد الإلكتروني الاختياري والتخصص ونوع الخدمة والعنوان والوصف والموعد النهائي والملفات التي تختار إرفاقها.'],
-        ['استخدام البيانات', 'تُستخدم البيانات لمراجعة طلبك والتواصل معك وتحديد نطاق الخدمة والموعد والتكلفة وإدارة الطلب.'],
+        ['استخدام البيانات', 'تُستخدم البيانات لمراجعة طلبك والتواصل معك وتحديد نطاق الخدمة والموعد والتكلفة وإدارة الطلب. كما يحفظ المتصفح تفضيل اللغة محليًا لتذكّره في الزيارة التالية.'],
         ['التخزين والحماية', 'تُحفظ الطلبات في قاعدة بيانات مخصصة، وتُرفع المرفقات إلى مساحة تخزين خاصة. الوصول الإداري مخصص للحسابات المخوّلة. لا ترفع كلمات مرور أو بيانات مصرفية أو معلومات شديدة الحساسية.'],
         ['واتساب والخدمات الخارجية', 'قد يفتح الموقع واتساب برسالة جهزها النموذج، ولا تُرسل الرسالة إلا عند إتمامك الإرسال داخل واتساب. يخضع استخدام واتساب لسياسة الخصوصية وشروط Meta. كما يستخدم الموقع خدمات استضافة وخطوط ويب ومكتبات تقنية خارجية.'],
         ['الاحتفاظ وطلبات الخصوصية', 'نحتفظ بالبيانات ما دام ذلك ضروريًا لمراجعة الطلب وإدارته. لطلب تصحيح بياناتك أو الاستفسار عن حذفها، تواصل معنا عبر واتساب مع ذكر رقم الطلب إن توفر.']
       ] : [
         ['Information you provide', 'We may collect your name, phone number, optional email, academic specialization, service type, title, description, deadline, and files you choose to attach.'],
-        ['How information is used', 'Information is used to review your request, contact you, define the service scope, timing and cost, and manage the request.'],
+        ['How information is used', 'Information is used to review your request, contact you, define the service scope, timing and cost, and manage the request. Your language preference is also stored locally in your browser for your next visit.'],
         ['Storage and protection', 'Requests are stored in a dedicated database and attachments are uploaded to private storage. Administrative access is limited to authorized accounts. Do not upload passwords, banking details, or highly sensitive information.'],
         ['WhatsApp and third-party services', 'The site may open WhatsApp with a message prepared by the form. The message is not sent until you choose to send it in WhatsApp. WhatsApp is subject to Meta terms and privacy policy. The site also uses hosting, web-font, and technical library providers.'],
         ['Retention and privacy requests', 'Information is retained as needed to review and manage requests. To request a correction or ask about deletion, contact us through WhatsApp and include your request number if available.']

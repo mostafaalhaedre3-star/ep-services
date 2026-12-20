@@ -173,3 +173,5 @@ button:not(:disabled):hover,.secondary:hover:not(:disabled){border-color:#8298aa
 #page-elements-form[hidden]{display:none!important}
 main{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.page-elements-form{grid-column:2;min-width:0}.page-elements-form[hidden]{display:none!important}@media(max-width:900px){.page-elements-form{grid-column:1}}

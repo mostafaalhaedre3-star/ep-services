@@ -602,3 +602,58 @@ body.admin-app{background:#f4f6f8;color:var(--admin-ink)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
+
+
+/* Bidirectional typography for mixed Arabic/English administration content. */
+body.admin-app [dir="auto]{
+  unicode-bidi:plaintext;
+  text-align:start;
+}
+body.admin-app [dir="ltr"]{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:left;
+}
+body.admin-app .admin-topbar .brand{
+  direction:ltr;
+  unicode-bidi:isolate;
+  text-align:left;
+}
+body.admin-app .admin-topbar .brand small[dir="auto"]{
+  text-align:start;
+  unicode-bidi:plaintext;
+}
+body.admin-app .request-number,
+body.admin-app .request .meta,
+body.admin-app .request .details,
+body.admin-app .catalog-item .meta,
+body.admin-app .content-search-result em{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+body.admin-app input[dir="auto"],
+body.admin-app textarea[dir="auto"],
+body.admin-app select[dir="auto"]{
+  text-align:start;
+  unicode-bidi:plaintext;
+}
+body.admin-app input[dir="ltr"],
+body.admin-app textarea[dir="ltr"],
+body.admin-app select[dir="ltr"]{
+  direction:ltr;
+  text-align:left;
+  unicode-bidi:isolate;
+}
+body.admin-app .editor-grid label[dir="auto"],
+body.admin-app .content-field[dir="auto"]{
+  line-height:1.8;
+}
+body.admin-app .request .meta,
+body.admin-app .catalog-item .meta,
+body.admin-app .meta{
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:680px){
+ body.admin-app [dir="auto"]{line-height:1.85}
+ body.admin-app .admin-topbar .brand{white-space:nowrap}
+}

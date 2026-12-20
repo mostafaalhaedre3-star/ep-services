@@ -49,6 +49,11 @@ if (!sitemap.includes('<urlset') || !sitemap.includes('https://mostafaalhaedre3-
 const adminPage = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
 if (!/name=[\\"']robots[\\"'][^>]*noindex/i.test(adminPage)) problems.push('The admin page must be marked noindex.');
 
+const publicPage = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+if (!publicPage.includes('class="skip-link"') || !publicPage.includes('href="#app"')) problems.push('The public page must provide a keyboard skip link to main content.');
+const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+if (!styles.includes('prefers-reduced-motion:reduce')) problems.push('The public stylesheet must respect reduced-motion preferences.');
+
 const publicConfig = fs.readFileSync(path.join(root, 'js/admin-config.js'), 'utf8');
 if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
   problems.push('A server-only Supabase credential appears in the browser config.');

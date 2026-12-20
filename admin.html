@@ -22,13 +22,6 @@
 <div class="stats" id="stats"></div>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث برقم الطلب أو الاسم أو الهاتف أو البريد أو العنوان" aria-label="البحث في الطلبات"><select id="status-filter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="new">جديد</option><option value="reviewing">قيد المراجعة</option><option value="waiting_customer">بانتظار العميل</option><option value="accepted">مقبول</option><option value="in_progress">قيد التنفيذ</option><option value="rejected">مرفوض</option></select><select id="service-filter" aria-label="تصفية حسب الخدمة"><option value="">كل الخدمات</option><option value="reports">تقارير وبحوث</option><option value="projects">مشاريع تخرج</option><option value="sim">محاكاة وتصميم</option><option value="courses">دورات وتدريب</option></select><button id="export" class="secondary" type="button">تصدير CSV</button></div>
 <p id="result-count" class="result-count" role="status" aria-live="polite"></p><div id="request-list" class="request-list"></div><p id="dash-message" class="message" role="status"></p>
-</div>
-<section id="completed-view" class="completed-admin" aria-labelledby="completed-heading" hidden>
-<div class="completed-heading"><div><h2 id="completed-heading">سجل الأعمال المكتملة</h2><p class="muted">كل طلب يتم إتمامه ينتقل إلى هنا تلقائياً مع رقم توثيقه الداخلي.</p></div><button id="completed-refresh" class="secondary" type="button">تحديث السجل</button></div>
-<p id="completed-count" class="result-count" role="status" aria-live="polite"></p>
-<div id="completed-list" class="request-list"><div class="empty">جارٍ تحميل الأعمال المكتملة…</div></div>
-<p id="completed-message" class="message" role="status"></p>
-</section>
 <section class="catalog-admin">
 <div class="catalog-heading"><div><h2>مكتبة التقارير الجاهزة</h2><p class="muted">أضف مواضيع التقارير وحدد بياناتها وسعرها الأساسي، ثم انشرها للطلاب.</p></div><button id="new-report" class="secondary" type="button">إضافة تقرير جديد</button></div>
 <form id="report-form" class="report-editor" hidden>
@@ -58,6 +51,14 @@
 </form>
 <div id="catalog-list" class="catalog-list"><div class="empty">سيظهر هنا ما تضيفه من تقارير.</div></div>
 </section>
+</div>
+<section id="completed-view" class="completed-admin" aria-labelledby="completed-heading" hidden>
+<div class="completed-heading"><div><h2 id="completed-heading">سجل الأعمال المكتملة</h2><p class="muted">كل طلب يتم إتمامه ينتقل إلى هنا تلقائياً مع رقم توثيقه الداخلي.</p></div><button id="completed-refresh" class="secondary" type="button">تحديث السجل</button></div>
+<p id="completed-count" class="result-count" role="status" aria-live="polite"></p>
+<div id="completed-list" class="request-list"><div class="empty">جارٍ تحميل الأعمال المكتملة…</div></div>
+<p id="completed-message" class="message" role="status"></p>
+</section>
+
 </section>
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>

@@ -59,7 +59,7 @@ Legal names and supporting identity evidence are private. Public attribution may
 - version label/change summary;
 - private storage path (never a public bucket URL);
 - file name, MIME type, and size;
-- SHA-256 digest only when computed by a trusted backend or verified administrative process;
+- SHA-256 digest may be computed in the browser for preliminary file-integrity comparison only; it is not a trusted timestamp, independent attestation, or proof of authorship. A future trusted backend should recompute it.
 - recorded timestamp and recording administrator.
 
 ### `work_registry_events`
@@ -140,4 +140,10 @@ Do not launch the feature until all are true:
 
 ## Current implementation status
 
-This document defines the design only. No registry tables, public verification endpoint, consent workflow, or rights-report form are active yet. A separate reviewed SQL migration and application changes are required. The migration must be run in the Supabase SQL Editor by the project owner before the feature can operate.
+- `supabase/work-registry.sql` defines the private registry tables, admin-only RLS policies, and private storage bucket. The project owner has confirmed running this migration in Supabase.
+- The admin dashboard includes private work creation, internal registration approval, dispute marking, version upload/history, signed access to private versions, consent recording, and consent revocation.
+- Admin event logging is append-only at the database permission level. The dashboard checks event-write failures and reports when a primary change succeeded but its audit event could not be recorded; these operations are not yet wrapped in a single database transaction.
+- The browser computes a preliminary SHA-256 digest for uploaded files. This digest is useful for later comparison but is not a trusted timestamp or independent proof.
+- Public verification, consent-controlled publication, and a public rights-report intake/moderation workflow are not active. `rights_reports` is currently a private database table only.
+- The site has passed its latest recorded GitHub Actions static validation. Real end-to-end tests of creating a work, uploading/opening a version, consent/revocation, and anonymous-access denial remain release gates.
+- No legal conclusion is implied. Terms, privacy, takedown, and ownership processes require review under applicable Iraqi law before public launch.

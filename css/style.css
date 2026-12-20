@@ -1,13 +1,13 @@
-:root{--char:#20252B;--navy:#18212B;--silver:#C5CBD2;--light:#E8EBEF;--steel:#7893AA;--r:10px}
+:root{--char:#20252B;--navy:#18212B;--silver:#C5CBD2;--light:#E8EBEF;--steel:#7893AA;--r:10px;--page-width:1040px;--site-font:\"IBM Plex Sans Arabic\",Tahoma,system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.8 "IBM Plex Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--navy);background:#fff}
+body{margin:0;font:17px/1.8 var(--site-font);color:var(--navy);background:#fff}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--steel);outline-offset:3px}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.35;margin:0 0 16px}
 h2{font-size:1.5rem;line-height:1.4;margin:28px 0 12px}
 h3{margin:10px 0 6px}
-.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.w{max-width:var(--page-width,1040px);margin:0 auto;padding:0 20px}
 .narrow{max-width:760px}
 header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--silver)}
 .bar{display:flex;align-items:center;gap:10px;min-height:64px}
@@ -18,7 +18,7 @@ nav a[aria-current]{background:var(--char);color:#fff}
 body.open nav ul{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:var(--navy);padding:8px 20px 16px;border-top:1px solid #2c3845}
 .ctl{background:none;border:1px solid #3a4756;color:var(--silver);border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer}
 @media(min-width:900px){nav ul{display:flex;gap:2px}#menu{display:none}}
-.btn{display:inline-block;padding:11px 22px;border-radius:8px;border:1.5px solid var(--steel);background:var(--steel);color:var(--navy);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;padding:11px 22px;border-radius:var(--r);border:1.5px solid var(--steel);background:var(--steel);color:var(--navy);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn.sm{padding:6px 14px;font-size:.95rem}
 .btn.off{opacity:.6;cursor:default}

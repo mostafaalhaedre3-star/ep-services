@@ -121,7 +121,14 @@ show('dashboard');await load();await loadReports();
 }
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};
-$('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-refresh').onclick=load;
+$('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-list').addEventListener('click',async function(e){
+var file=e.target.closest('[data-file]');if(!file)return;e.preventDefault();
+var tab=window.open('about:blank','_blank');if(!tab){msg('completed-message','اسمح بالنوافذ المنبثقة لفتح المرفق.');return;}
+var r=await client.storage.from('ep-request-files').createSignedUrl(file.dataset.file,60);
+if(r.error){tab.close();msg('completed-message','تعذر فتح الملف: '+r.error.message);return;}
+tab.location.href=r.data.signedUrl;
+});
+$('completed-refresh').onclick=load;
 $('export').onclick=function(){var rows=filteredRows();if(!rows.length){msg('dash-message','لا توجد طلبات لتصديرها.');return}exportCsv(rows);msg('dash-message','تم تجهيز ملف CSV للطلبات الظاهرة حسب البحث والتصفية.')};
 async function ensureCompletedWork(requestId,requestRow){
 var userResult=await client.auth.getUser();

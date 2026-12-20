@@ -66,6 +66,22 @@ if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
   problems.push('A server-only Supabase credential appears in the browser config.');
 }
 
+
+const registrySql = fs.readFileSync(path.join(root, 'supabase/work-registry.sql'), 'utf8');
+for (const table of ['work_registry','work_registry_versions','work_registry_events','work_registry_consents','rights_reports']) {
+  if (!registrySql.includes(`create table if not exists public.${table}`)) problems.push(`Missing registry table: ${table}`);
+}
+if (!registrySql.includes('revoke all on public.work_registry') || /create policy[^;]+to anon/i.test(registrySql)) {
+  problems.push('Work registry tables must remain private with no anonymous policies.');
+}
+const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
+for (const feature of ['work_registry_versions','work_registry_consents','ep-registry-files','SHA-256','consent_revoked']) {
+  if (!adminSource.includes(feature)) problems.push(`Missing registry admin feature: ${feature}`);
+}
+if (!adminPage.includes('id="work-form"') || !adminPage.includes('id="version-form"') || !adminPage.includes('id="consent-form"')) {
+  problems.push('Admin dashboard must include the private work registry, version, and consent forms.');
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

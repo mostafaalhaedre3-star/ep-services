@@ -27,6 +27,11 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - Admins can add, edit, publish/unpublish, and delete catalogue topics from the admin center. The displayed price is a base price; final pricing is confirmed after review.
 - Apply `supabase/ready-reports.sql` once to the existing Supabase project before using the new catalogue.
 
+## Installable mobile experience
+- The public site includes a lightweight PWA manifest and app icon so supported mobile browsers can install it to the home screen.
+- The service worker caches only the public static shell for faster repeat visits and a basic offline fallback. It deliberately bypasses the admin page and all cross-origin Supabase requests; request data, authentication, and private files are never cached.
+- If an update appears delayed, close and reopen the site after the browser refreshes its service worker.
+
 ## Admin center
 - Supabase Auth sign-in plus the `public.admin_users` allow-list.
 - Search by sequential request number, customer name, phone, email, request title, or specialization. Manage ready-report topics in the catalogue editor.

@@ -17,6 +17,7 @@ Run the SQL files from the Supabase SQL Editor in this order:
 3. `table-grants.sql` — ensures the required table privileges are present.
 4. `request-numbering.sql` — adds the sequential customer-facing request number and the RPC used by the form.
 5. `ready-reports.sql` — adds the published report-topic catalogue and personalized student-order fields. Run this migration for the ready-reports feature.
+6. `work-registry.sql` — creates private admin-only work records, immutable version/event/consent records, rights-review cases, and a private storage bucket. This is a prepared foundation only; do not run it until you are ready to start using the registry. It does not publish a public verification endpoint.
 
 Then:
 1. Create an Auth user for the administrator in **Authentication → Users**.
@@ -33,6 +34,7 @@ Then:
 - WhatsApp receives the request summary and simple sequential number. WhatsApp itself cannot automatically attach local files; the files remain available in the admin center.
 - The report library displays published topics only. Each student order stores their full name, university ID, stage/section, study type, and custom requirements with the selected topic. The report topic price is a base price; the final quote is confirmed after review.
 - Full report files are not publicly downloadable. The public catalogue exposes only topic metadata and an optional HTTPS preview image.
+- The work-registry migration is separate and is not required for the existing website or ready-report orders. No public registry verification page is active.
 
 ## Security rules
 - The Supabase publishable key is designed for browser use; it is not an admin credential.

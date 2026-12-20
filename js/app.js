@@ -71,7 +71,7 @@
         '<p class="note">' + f.note + '</p><p class="policy-links"><a href="#/privacy">' + (lang === 'ar' ? 'راجع سياسة الخصوصية' : 'Review the Privacy Policy') + '</a> · <a href="#/terms">' + (lang === 'ar' ? 'راجع الشروط والأحكام' : 'Review the Terms of Service') + '</a></p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
     reports: function (t) {
-      return '<section class="sec"><div class="w"><h1>' + (lang === 'ar' ? 'مكتبة التقارير' : 'Ready Reports Library') + '</h1><p>' + (lang === 'ar' ? 'اختر موضوع التقرير المناسب. نُعدّ نسخة مستقلة لكل طالب وفق بياناته ومتطلباته الإضافية.' : 'Choose a report topic. A separate version is prepared for each student according to their details and additional requirements.') + '</p><div id="reports-list" class="grid"><div class="empty">' + (lang === 'ar' ? 'جارٍ تحميل المواضيع…' : 'Loading topics…') + '</div></div><p id="reports-message" class="note" role="status"></p></div></section>';
+      return '<section class="sec"><div class="w"><h1>' + (lang === 'ar' ? 'مكتبة التقارير' : 'Ready Reports Library') + '</h1><p>' + (lang === 'ar' ? 'اختر موضوع التقرير المناسب. نُعدّ نسخة مستقلة لكل طالب وفق بياناته ومتطلباته الإضافية.' : 'Choose a report topic. A separate version is prepared for each student according to their details and additional requirements.') + '</p><div class="fld"><label for="report-search">' + (lang === 'ar' ? 'ابحث باسم التقرير أو المادة أو القسم أو التدريسي' : 'Search by report, course, department, or lecturer') + '</label><input id="report-search" type="search" autocomplete="off"></div><div id="reports-list" class="grid"><div class="empty">' + (lang === 'ar' ? 'جارٍ تحميل المواضيع…' : 'Loading topics…') + '</div></div><p id="reports-message" class="note" role="status"></p></div></section>';
     },
     'report-order': function (t) {
       return '<section class="sec"><div class="w narrow"><div id="report-order-area"><div class="empty">' + (lang === 'ar' ? 'جارٍ تحميل تفاصيل التقرير…' : 'Loading report details…') + '</div></div></div></section>';
@@ -292,7 +292,14 @@
         };
       } else {
         if(!res.data || !res.data.length) { list.innerHTML='<div class="empty">'+(lang==='ar'?'لا توجد تقارير منشورة حالياً. ستظهر المواضيع هنا عند إضافتها من لوحة الإدارة.':'No published reports yet. Topics will appear here once added in the admin dashboard.')+'</div>'; return; }
-        list.innerHTML=res.data.map(function(r){var ar=lang==='ar',cur=r.currency==='USD'?'USD':'د.ع';return '<article class="card">'+(/^https:\/\//i.test(r.preview_image_url||'')?'<img src="'+htmlSafe(r.preview_image_url)+'" alt="'+htmlSafe(r.title)+'" loading="lazy">':'<div class="ph">'+ic('reports')+'</div>')+'<h3>'+htmlSafe(r.title)+'</h3><p class="report-meta">'+[r.university,r.department,r.course,r.lecturer,r.stage].filter(Boolean).map(htmlSafe).join(' · ')+'</p><p>'+htmlSafe(r.description)+'</p><p class="report-price">'+(ar?'السعر الأساسي: ':'Base price: ')+htmlSafe(r.base_price)+' '+cur+(r.pages?' · '+(ar?'الصفحات: ':'Pages: ')+r.pages:'')+'</p><a class="btn sm" href="#/report-order/'+encodeURIComponent(r.slug)+'">'+(ar?'اطلب نسختك الخاصة':'Order your copy')+'</a></article>';}).join('');
+        var rows=res.data;
+        function drawReports(term){
+          var q=(term||'').toLowerCase().trim(), filtered=rows.filter(function(r){return !q||[r.title,r.university,r.college,r.department,r.course,r.lecturer,r.stage,r.description].join(' ').toLowerCase().includes(q);});
+          if(!filtered.length){list.innerHTML='<div class="empty">'+(lang==='ar'?'لا توجد نتائج مطابقة لبحثك.':'No matching reports found.')+'</div>';return;}
+          list.innerHTML=filtered.map(function(r){var ar=lang==='ar',cur=r.currency==='USD'?'USD':'د.ع';return '<article class="card">'+(/^https:\/\//i.test(r.preview_image_url||'')?'<img src="'+htmlSafe(r.preview_image_url)+'" alt="'+htmlSafe(r.title)+'" loading="lazy">':'<div class="ph">'+ic('reports')+'</div>')+'<h3>'+htmlSafe(r.title)+'</h3><p class="report-meta">'+[r.university,r.department,r.course,r.lecturer,r.stage].filter(Boolean).map(htmlSafe).join(' · ')+'</p><p>'+htmlSafe(r.description)+'</p><p class="report-price">'+(ar?'السعر الأساسي: ':'Base price: ')+htmlSafe(r.base_price)+' '+cur+(r.pages?' · '+(ar?'الصفحات: ':'Pages: ')+r.pages:'')+(r.estimated_days?' · '+(ar?'التجهيز: ':'Est.: ')+r.estimated_days+(ar?' يوم':' days'):'')+'</p><a class="btn sm" href="#/report-order/'+encodeURIComponent(r.slug)+'">'+(ar?'اطلب نسختك الخاصة':'Order your copy')+'</a></article>';}).join('');
+        }
+        drawReports('');
+        document.getElementById('report-search').addEventListener('input',function(){drawReports(this.value);});
       }
     }).catch(function(err) {
       var target=ordering?area:list;

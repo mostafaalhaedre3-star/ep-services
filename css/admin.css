@@ -12,3 +12,5 @@ button:disabled{opacity:.6;cursor:wait}
 .customer-wa:hover{text-decoration:underline}
 .request-number{font-weight:700;color:var(--ink)}
 @media(max-width:680px){.toolbar{grid-template-columns:1fr}.toolbar button{width:100%}}
+
+.result-count{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:600}

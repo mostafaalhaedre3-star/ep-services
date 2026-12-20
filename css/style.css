@@ -81,3 +81,9 @@ input[type=file]{padding:9px;background:#fff}
 #report-order-form{margin-top:20px}
 #report-order-form .fld{margin-bottom:14px}
 #report-order-form small{color:#687684}
+
+
+/* Keyboard and reduced-motion accessibility */
+.skip-link{position:fixed;z-index:100;top:8px;inset-inline-start:8px;padding:8px 14px;background:#fff;color:var(--navy);border:2px solid var(--steel);border-radius:8px;transform:translateY(-160%);transition:transform .15s ease}
+.skip-link:focus{transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

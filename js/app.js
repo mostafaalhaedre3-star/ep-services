@@ -70,6 +70,12 @@
         fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
         '<p class="note">' + f.note + '</p><p class="policy-links"><a href="#/privacy">' + (lang === 'ar' ? 'راجع سياسة الخصوصية' : 'Review the Privacy Policy') + '</a> · <a href="#/terms">' + (lang === 'ar' ? 'راجع الشروط والأحكام' : 'Review the Terms of Service') + '</a></p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
+    reports: function (t) {
+      return '<section class="sec"><div class="w"><h1>' + (lang === 'ar' ? 'مكتبة التقارير' : 'Ready Reports Library') + '</h1><p>' + (lang === 'ar' ? 'اختر موضوع التقرير المناسب. نُعدّ نسخة مستقلة لكل طالب وفق بياناته ومتطلباته الإضافية.' : 'Choose a report topic. A separate version is prepared for each student according to their details and additional requirements.') + '</p><div id="reports-list" class="grid"><div class="empty">' + (lang === 'ar' ? 'جارٍ تحميل المواضيع…' : 'Loading topics…') + '</div></div><p id="reports-message" class="note" role="status"></p></div></section>';
+    },
+    'report-order': function (t) {
+      return '<section class="sec"><div class="w narrow"><div id="report-order-area"><div class="empty">' + (lang === 'ar' ? 'جارٍ تحميل تفاصيل التقرير…' : 'Loading report details…') + '</div></div></div></section>';
+    },
     contact: function (t) {
       var c = t.contact;
       var tg = CFG.telegram ? '<a class="btn ghost" href="' + CFG.telegram + '" target="_blank" rel="noopener">' + c.tg + '</a>' : '<span class="btn ghost off" aria-disabled="true">' + c.tg + ' (' + c.soon + ')</span>';
@@ -248,6 +254,52 @@
     };
   }
 
+  function htmlSafe(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]}); }
+  function bindReports(t, slug, ordering) {
+    var list = document.getElementById('reports-list'), area = document.getElementById('report-order-area');
+    if (!db) {
+      var target = ordering ? area : list;
+      if (target) target.innerHTML = '<div class="empty">' + (lang === 'ar' ? 'مكتبة التقارير غير متاحة حالياً. حاول لاحقاً.' : 'The report library is temporarily unavailable. Please try again later.') + '</div>';
+      return;
+    }
+    var query = db.from('ready_reports').select('id,slug,title,university,college,department,course,lecturer,stage,description,outline,pages,language,base_price,currency,estimated_days,preview_image_url').eq('is_published', true);
+    if (ordering) query = query.eq('slug', slug).maybeSingle();
+    else query = query.order('sort_order', {ascending:true}).order('created_at', {ascending:false});
+    query.then(function(res) {
+      if (res.error) throw res.error;
+      if (ordering) {
+        var r = res.data;
+        if (!r) { area.innerHTML = '<div class="empty">' + (lang === 'ar' ? 'هذا التقرير غير متاح أو لم يعد منشوراً.' : 'This report is unavailable or no longer published.') + '</div><a class="btn ghost" href="#/reports">' + (lang === 'ar' ? 'العودة للمكتبة' : 'Back to library') + '</a>'; return; }
+        var ar = lang === 'ar', currency = r.currency === 'USD' ? 'USD' : 'د.ع';
+        area.innerHTML = '<a href="#/reports">← ' + (ar ? 'مكتبة التقارير' : 'Reports library') + '</a><h1>' + htmlSafe(r.title) + '</h1><div class="report-meta">' + [r.university,r.college,r.department,r.course,r.lecturer,r.stage].filter(Boolean).map(htmlSafe).join(' · ') + '</div><p>' + htmlSafe(r.description) + '</p>' + (r.outline ? '<h2>' + (ar ? 'محتويات التقرير' : 'Report outline') + '</h2><div class="report-outline">' + htmlSafe(r.outline) + '</div>' : '') + '<p class="report-price">' + (ar ? 'السعر الأساسي: ' : 'Base price: ') + htmlSafe(r.base_price) + ' ' + currency + (r.pages ? ' · ' + (ar ? 'الصفحات: ' : 'Pages: ') + r.pages : '') + (r.estimated_days ? ' · ' + (ar ? 'مدة التجهيز: ' : 'Estimated: ') + r.estimated_days + (ar ? ' يوم' : ' days') : '') + '</p><p class="note">' + (ar ? 'هذا الموضوع هو الأساس العلمي، لكن كل طلب يُجهّز بصورة مستقلة باسم الطالب وبياناته، مع مراعاة الإضافات المطلوبة. السعر النهائي والمدة يؤكدان بعد مراجعة الطلب.' : 'This topic is the academic basis; each order is prepared separately with the student’s details and requested additions. Final price and timing are confirmed after review.') + '</p><h2>' + (ar ? 'بيانات الطالب وطلب النسخة الخاصة' : 'Student details and personalized copy') + '</h2><form id="report-order-form" data-report-id="' + htmlSafe(r.id) + '" data-report-title="' + htmlSafe(r.title) + '" data-report-dept="' + htmlSafe(r.department) + '"><div class="fld"><label for="ro-name">' + (ar ? 'الاسم الرباعي الكامل' : 'Full four-part name') + '</label><input id="ro-name" name="student_name" required minlength="8" maxlength="100" autocomplete="name"></div><div class="fld"><label for="ro-phone">' + (ar ? 'رقم الهاتف / واتساب' : 'Phone / WhatsApp') + '</label><input id="ro-phone" name="phone" required inputmode="tel" maxlength="20"></div><div class="fld"><label for="ro-email">' + (ar ? 'البريد الإلكتروني (اختياري)' : 'Email (optional)') + '</label><input id="ro-email" name="email" type="email" maxlength="120"></div><div class="fld"><label for="ro-uid">' + (ar ? 'الرقم الجامعي / رقم الطالب' : 'University student ID') + '</label><input id="ro-uid" name="university_id" required maxlength="80"></div><div class="fld"><label for="ro-study">' + (ar ? 'نوع الدراسة' : 'Study type') + '</label><select id="ro-study" name="study_type" required><option value="">' + (ar ? 'اختر نوع الدراسة' : 'Choose study type') + '</option><option value="morning">' + (ar ? 'صباحية' : 'Morning') + '</option><option value="evening">' + (ar ? 'مسائية' : 'Evening') + '</option><option value="other">' + (ar ? 'أخرى' : 'Other') + '</option></select></div><div class="fld"><label for="ro-section">' + (ar ? 'المرحلة والشعبة / المجموعة' : 'Stage and section / group') + '</label><input id="ro-section" name="student_section" required maxlength="80"></div><div class="fld"><label for="ro-extra">' + (ar ? 'إضافات أو تعليمات خاصة (اختياري)' : 'Additional instructions (optional)') + '</label><textarea id="ro-extra" name="custom_requirements" rows="4" maxlength="3000" placeholder="' + (ar ? 'مثلاً: عدد صفحات مختلف، لغة التقرير، تنسيق معين، مصادر محددة…' : 'For example: page count, language, formatting, specific sources…') + '"></textarea></div><div class="fld"><label for="ro-files">' + (ar ? 'ملف تعليمات الدكتور أو نموذج التقرير (اختياري)' : 'Lecturer instructions or report template (optional)') + '</label><input id="ro-files" name="files" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png"><small>' + (ar ? 'ملف واحد، بحد أقصى 20MB.' : 'One file, up to 20MB.') + '</small></div><p class="note">' + (ar ? 'تُستخدم بياناتك لتنفيذ الطلب والتواصل بشأنه فقط، وتبقى تفاصيل الطلب ضمن لوحة الإدارة.' : 'Your details are used only to process and discuss this order; order details remain in the private admin dashboard.') + '</p><button class="btn" type="submit">' + (ar ? 'تأكيد الطلب والمتابعة عبر واتساب' : 'Submit order and continue on WhatsApp') + '</button><p id="ro-status" role="status" aria-live="polite"></p></form>';
+        var form = document.getElementById('report-order-form');
+        form.onsubmit = async function(e) {
+          e.preventDefault();
+          var el=form.elements, status=document.getElementById('ro-status'), btn=form.querySelector('button'), phone=el.phone.value.trim(), name=el.student_name.value.trim(), uid=el.university_id.value.trim(), section=el.student_section.value.trim(), file=el.files.files[0];
+          if(name.split(/\\s+/).length < 4) { status.textContent=ar?'يرجى كتابة الاسم الرباعي كاملاً.':'Please enter your full four-part name.'; el.student_name.focus(); return; }
+          if(!/^\\+?[0-9\\s-]{8,16}$/.test(phone)) { status.textContent=ar?'يرجى إدخال رقم هاتف صحيح.':'Please enter a valid phone number.'; el.phone.focus(); return; }
+          if(file && (file.size>20*1024*1024 || !/\\.(pdf|doc|docx|ppt|pptx|jpe?g|png)$/i.test(file.name))) { status.textContent=ar?'الملف غير مدعوم أو يتجاوز 20MB.':'Unsupported file or larger than 20MB.'; return; }
+          btn.disabled=true; status.textContent=ar?'جارٍ حفظ الطلب…':'Saving your order…';
+          var requestId=makeId(), saved=await db.from('service_requests').insert({id:requestId,customer_name:name,phone:phone,email:el.email.value.trim()||null,service_type:'reports',academic_specialization:r.department||'غير محدد',request_title:r.title,description:(ar?'طلب نسخة مخصصة من التقرير: ':'Personalized report order: ')+r.title,software:null,deadline:null,status:'new',ready_report_id:r.id,student_section:section,university_id:uid,study_type:el.study_type.value,custom_requirements:el.custom_requirements.value.trim()||null});
+          if(saved.error) { status.textContent=(ar?'تعذر حفظ الطلب: ':'Could not save order: ')+saved.error.message; btn.disabled=false; return; }
+          var reqNo=null, nr=await db.rpc('ep_get_request_number',{p_request_id:requestId}); if(!nr.error) reqNo=nr.data;
+          var uploadError='';
+          if(file) { var path=requestId+'/'+makeId()+'_'+safeFileName(file.name), up=await db.storage.from('ep-request-files').upload(path,file,{cacheControl:'3600',upsert:false,contentType:fileMime(file)}); if(up.error) uploadError=up.error.message; else { var meta=await db.from('request_files').insert({request_id:requestId,storage_path:path,original_name:file.name,mime_type:fileMime(file),size_bytes:file.size}); if(meta.error) uploadError=meta.error.message; } }
+          var message=[ar?'طلب تقرير جاهز مخصص - EP Services':'Personalized ready report order - EP Services','', (ar?'رقم الطلب: ':'Request number: ')+(reqNo==null?requestId:reqNo), (ar?'التقرير: ':'Report: ')+r.title,(ar?'الاسم الرباعي: ':'Full name: ')+name,(ar?'الهاتف: ':'Phone: ')+phone,(ar?'الرقم الجامعي: ':'Student ID: ')+uid,(ar?'نوع الدراسة: ':'Study type: ')+el.study_type.options[el.study_type.selectedIndex].text,(ar?'المرحلة والشعبة: ':'Stage/section: ')+section,(ar?'الجامعة: ':'University: ')+r.university,(ar?'الكلية: ':'College: ')+r.college,(ar?'القسم: ':'Department: ')+r.department,(ar?'المادة: ':'Course: ')+r.course,(ar?'التدريسي: ':'Lecturer: ')+r.lecturer,(ar?'الإضافات: ':'Additional requirements: ')+(el.custom_requirements.value.trim()||'—'),(ar?'السعر الأساسي: ':'Base price: ')+r.base_price+' '+currency,uploadError?(ar?'تعذر رفع الملف، سأرسله هنا: ':'File upload failed; I will send it here: ')+uploadError:''].join('\\n');
+          status.textContent=ar?'تم حفظ طلبك. جارٍ فتح واتساب…':'Your order was saved. Opening WhatsApp…';
+          if(uploadError){status.textContent=ar?'تم حفظ الطلب، لكن تعذر رفع الملف. أرسله يدوياً عبر واتساب.':'Order saved, but file upload failed. Please send it manually via WhatsApp.';}
+          window.location.href='https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(message);
+        };
+      } else {
+        if(!res.data || !res.data.length) { list.innerHTML='<div class="empty">'+(lang==='ar'?'لا توجد تقارير منشورة حالياً. ستظهر المواضيع هنا عند إضافتها من لوحة الإدارة.':'No published reports yet. Topics will appear here once added in the admin dashboard.')+'</div>'; return; }
+        list.innerHTML=res.data.map(function(r){var ar=lang==='ar',cur=r.currency==='USD'?'USD':'د.ع';return '<article class="card">'+(r.preview_image_url?'<img src="'+htmlSafe(r.preview_image_url)+'" alt="'+htmlSafe(r.title)+'" loading="lazy">':'<div class="ph">'+ic('reports')+'</div>')+'<h3>'+htmlSafe(r.title)+'</h3><p class="report-meta">'+[r.university,r.department,r.course,r.lecturer,r.stage].filter(Boolean).map(htmlSafe).join(' · ')+'</p><p>'+htmlSafe(r.description)+'</p><p class="report-price">'+(ar?'السعر الأساسي: ':'Base price: ')+htmlSafe(r.base_price)+' '+cur+(r.pages?' · '+(ar?'الصفحات: ':'Pages: ')+r.pages:'')+'</p><a class="btn sm" href="#/report-order/'+encodeURIComponent(r.slug)+'">'+(ar?'اطلب نسختك الخاصة':'Order your copy')+'</a></article>';}).join('');
+      }
+    }).catch(function(err) {
+      var target=ordering?area:list;
+      if(target) target.innerHTML='<div class="empty">'+(lang==='ar'?'تعذر تحميل البيانات. تحقق من إعداد مكتبة التقارير في قاعدة البيانات.':'Could not load data. Please check the report library database setup.')+'</div>';
+    });
+  }
+
   /* ---- router, chrome ---- */
   function render() {
     var t = C[lang], route = location.hash.slice(1), h, name;
@@ -256,7 +308,7 @@
     h = route.split('/'); name = V[h[0]] ? h[0] : 'home';
     app.innerHTML = '<div class="view">' + V[name](t, h[1]) + '</div>';
     var s = name === 'service' && svc(t, h[1]);
-    document.title = (s ? s.t : name === 'privacy' ? (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') : name === 'terms' ? (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') : t.nav[name] || t.nav.home) + ' | EP Services';
+    document.title = (name === 'reports' ? (lang === 'ar' ? 'مكتبة التقارير' : 'Ready Reports') : name === 'report-order' ? (lang === 'ar' ? 'طلب تقرير مخصص' : 'Personalized Report Order') : s ? s.t : name === 'privacy' ? (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') : name === 'terms' ? (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') : t.nav[name] || t.nav.home) + ' | EP Services';
     Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
       var on = a.getAttribute('href') === '#/' + (name === 'service' ? 'services' : name);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -264,13 +316,14 @@
     document.body.classList.remove('open');
     document.getElementById('menu').setAttribute('aria-expanded', 'false');
     bindForm(t);
+    if (name === 'reports' || name === 'report-order') bindReports(t, h[1] || '', name === 'report-order');
     window.scrollTo(0, 0);
   }
   function chrome() {
     var t = C[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
-    nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('') + '<li><a href="#/privacy">' + (lang === 'ar' ? 'الخصوصية' : 'Privacy') + '</a></li><li><a href="#/terms">' + (lang === 'ar' ? 'الشروط' : 'Terms') + '</a></li>';
+    nav.innerHTML = ['home', 'about', 'services', 'reports', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('') + '<li><a href="#/privacy">' + (lang === 'ar' ? 'الخصوصية' : 'Privacy') + '</a></li><li><a href="#/terms">' + (lang === 'ar' ? 'الشروط' : 'Terms') + '</a></li>';
     document.getElementById('lang').textContent = t.other;
     document.getElementById('menu').setAttribute('aria-label', lang === 'ar' ? 'فتح القائمة' : 'Open menu');
     document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p>' + CFG.socials.filter(function (s) { return s.url; }).map(function (s) { return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + '</a>'; }).join(' | ') + '</p><p><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a> | <a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';

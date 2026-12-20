@@ -2,6 +2,23 @@
 'use strict';
 var cfg=window.EP_ADMIN_CONFIG||{}, client=null, current=[], customPagesWorking=[], customPageDraft=null, pagesDirty=false, pageBlocksWorking={}, pageElementsDraft=null, pageElementsDirty=false, activePageElementsKey='';
 var $=function(id){return document.getElementById(id)};
+
+function applyAdminBidi(root){
+ var scope=root||document,selector='h1,h2,h3,h4,p,label:not(.publish-toggle),button,.eyebrow,.meta,.details,.request-number,.pill,.empty,.message,.catalog-item b,.content-search-result small,.content-search-result em,.custom-page-block-top b,.custom-page-form-heading h3,.custom-page-blocks-heading h3,.content-field';
+ if(scope.matches&&scope.matches(selector)&&!scope.hasAttribute('dir'))scope.setAttribute('dir','auto');
+ if(scope.querySelectorAll)Array.prototype.forEach.call(scope.querySelectorAll(selector),function(el){if(!el.hasAttribute('dir'))el.setAttribute('dir','auto');});
+ if(scope.querySelectorAll)Array.prototype.forEach.call(scope.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select'),function(el){
+  if(el.hasAttribute('dir'))return;
+  var type=(el.getAttribute('type')||'').toLowerCase();
+  el.setAttribute('dir',['email','url','tel','number','date','time','datetime-local'].indexOf(type)>=0||el.inputMode==='numeric'?'ltr':'auto');
+ });
+ var brand=document.querySelector('.admin-topbar .brand');if(brand){brand.setAttribute('dir','ltr');brand.style.unicodeBidi='isolate';}
+}
+applyAdminBidi(document);
+if(window.MutationObserver){
+ var adminBidiObserver=new MutationObserver(function(records){records.forEach(function(record){Array.prototype.forEach.call(record.addedNodes,function(node){if(node.nodeType===1)applyAdminBidi(node);});});});
+ adminBidiObserver.observe(document.getElementById('dashboard')||document.body,{childList:true,subtree:true});
+}
 var labels={new:'جديد',reviewing:'قيد المراجعة',waiting_customer:'بانتظار العميل',accepted:'مقبول',in_progress:'قيد التنفيذ',completed:'مكتمل',rejected:'مرفوض'};
 var services={reports:'تقارير وبحوث',projects:'مشاريع تخرج',sim:'محاكاة وتصميم',courses:'دورات وتدريب'};
 function show(id){['setup','login','dashboard'].forEach(function(x){$(x).hidden=x!==id});$('logout').hidden=id!=='dashboard'}

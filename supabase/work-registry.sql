@@ -157,12 +157,13 @@ create policy "Registry admins manage rights reports"
   using (exists (select 1 from public.admin_users au where au.user_id = (select auth.uid())))
   with check (exists (select 1 from public.admin_users au where au.user_id = (select auth.uid())));
 
+revoke all on public.work_registry, public.work_registry_versions, public.work_registry_events, public.work_registry_consents, public.rights_reports from anon, public;
 grant usage on schema public to authenticated;
-grant select, insert, update, delete on public.work_registry to authenticated;
+grant select, insert, update on public.work_registry to authenticated;
 grant select, insert on public.work_registry_versions to authenticated;
 grant select, insert on public.work_registry_events to authenticated;
 grant select, insert on public.work_registry_consents to authenticated;
-grant select, insert, update, delete on public.rights_reports to authenticated;
+grant select, insert, update on public.rights_reports to authenticated;
 
 -- Private storage for registry versions and consent/dispute evidence.
 insert into storage.buckets (id, name, public, file_size_limit)
@@ -205,6 +206,7 @@ create policy "Registry admins delete private registry files"
     and exists (select 1 from public.admin_users au where au.user_id = (select auth.uid()))
   );
 
--- Important: versions, events, and consents intentionally have no UPDATE or
--- DELETE grants. Record corrections/revocations as new rows/events instead.
--- Rights reports remain private and are administrator-managed only.
+-- Important: work records and rights cases are not hard-deleted through the
+-- application. Mark works withdrawn and cases closed/dismissed instead.
+-- Versions, events, and consents intentionally have no UPDATE or DELETE grants.
+-- Record corrections/revocations as new rows/events instead.

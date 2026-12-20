@@ -422,7 +422,7 @@ footer .w{gap:12px 28px}
   text-align:start;
 }
 #app .hero .btn[dir="auto"],#app .cta [dir="auto"],#foot .row [dir="auto"]{text-align:center}
-#app input[dir="ltr],#app textarea[dir="ltr"],#app select[dir="ltr"]{
+#app input[dir="ltr"],#app textarea[dir="ltr"],#app select[dir="ltr"]{
   direction:ltr;
   text-align:left;
   unicode-bidi:isolate;
@@ -430,7 +430,7 @@ footer .w{gap:12px 28px}
 #app .num,#app a[href^="https://wa.me/"]{unicode-bidi:isolate}
 #app .brand{direction:ltr;unicode-bidi:isolate;text-align:left}
 #app .brand span{direction:ltr;unicode-bidi:isolate}
-#app .report-card-actions .btn{direction:auto;unicode-bidi:plaintext}
+#app .report-card-actions .btn{unicode-bidi:plaintext;text-align:center}
 #app .report-price,#app .report-meta{line-height:1.85}
 #app .card h3,#app .card p,#app .box h3,#app .box p{max-width:100%;overflow-wrap:anywhere}
 #app .sec>.w>h1,#app .sec>.w>h2,#app .sec>.w>p{max-width:100%}

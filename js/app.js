@@ -345,5 +345,5 @@
   topBtn.onclick = function () { window.scrollTo({ top: 0 }); };
   window.addEventListener('scroll', function () { topBtn.classList.toggle('show', window.scrollY > 500); });
   window.addEventListener('hashchange', render);
-  chrome(); render();
+  chrome(); render(); if(!adminPreview)loadManagedContent();
 })();

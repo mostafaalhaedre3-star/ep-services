@@ -113,3 +113,6 @@ button:disabled{opacity:.6;cursor:wait}
  .content-search-result{grid-template-columns:1fr}
  .content-search-input{align-items:stretch}.content-search-input button{flex:0 0 auto}
 }
+
+/* Dashboard navigation context */
+.welcome-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.welcome-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}#refresh[hidden]{display:none!important}

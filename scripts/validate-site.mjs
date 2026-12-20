@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const root = process.cwd();
-const htmlFiles = ['index.html', 'admin.html'];
+const htmlFiles = ['index.html', 'admin.html', 'offline.html'];
 const problems = [];
 
 for (const file of htmlFiles) {
@@ -25,6 +25,18 @@ for (const file of htmlFiles) {
   }
 }
 
+const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
+if (!manifest.name || !manifest.start_url || !manifest.scope || !Array.isArray(manifest.icons) || !manifest.icons.length) {
+  problems.push('The PWA manifest is missing required install metadata.');
+}
+for (const icon of manifest.icons || []) {
+  const iconPath = path.resolve(root, icon.src);
+  if (!iconPath.startsWith(root + path.sep) || !fs.existsSync(iconPath)) problems.push(`Missing or unsafe PWA icon: ${icon.src}`);
+}
+const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+if (/admin\\.html.*cache|cache.*admin\\.html/i.test(worker)) problems.push('The service worker must not cache the admin page.');
+if (!worker.includes('url.origin !== self.location.origin')) problems.push('The service worker must bypass cross-origin requests.');
+
 const publicConfig = fs.readFileSync(path.join(root, 'js/admin-config.js'), 'utf8');
 if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
   problems.push('A server-only Supabase credential appears in the browser config.');
@@ -35,4 +47,4 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log('Site validation passed: local page assets exist and browser config contains no server-only Supabase key.');
+console.log('Site validation passed: local assets, PWA manifest/icon, service-worker boundaries, and public Supabase configuration are valid.');

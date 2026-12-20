@@ -75,3 +75,15 @@ button:disabled{opacity:.6;cursor:wait}
 .ordered-editor{display:grid;gap:7px}.ordered-row{display:grid;grid-template-columns:1fr 36px auto;align-items:center;gap:10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px}
 .ordered-row label{display:flex;align-items:center;gap:8px;font-size:14px}.ordered-row input[type=checkbox]{width:17px;height:17px;accent-color:var(--navy)}
 .ordered-position{font-variant-numeric:tabular-nums;color:var(--muted);font-size:12px;text-align:center}.ordered-row>div{display:flex;gap:5px}.ordered-row button{min-width:34px;padding:4px 7px}
+
+.design-presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.design-presets button{font-size:13px;padding:7px 11px}
+.design-color-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.design-color-grid label{font-size:12px;min-width:0}
+.design-color-grid input[type=color]{height:44px;padding:4px;border-radius:8px;cursor:pointer}
+.design-range-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.design-range-grid label{font-size:13px}
+.design-range-grid output{float:inline-end;font-size:12px;color:var(--muted);font-weight:500}
+.design-range-grid input[type=range]{padding:0;accent-color:var(--navy)}
+.design-range-grid select{margin-top:5px}
+@media(max-width:600px){.design-color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.design-range-grid{grid-template-columns:1fr}}

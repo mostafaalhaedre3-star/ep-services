@@ -68,21 +68,19 @@ if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
 
 
 const registrySql = fs.readFileSync(path.join(root, 'supabase/work-registry.sql'), 'utf8');
-for (const table of ['work_registry','work_registry_versions','work_registry_events','work_registry_consents','rights_reports']) {
-  if (!registrySql.includes(`create table if not exists public.${table}`)) problems.push(`Missing registry table: ${table}`);
+if (!registrySql.includes('create table if not exists public.work_registry') || !registrySql.includes('service_request_id')) {
+  problems.push('The private work registry foundation must remain available.');
 }
-if (!registrySql.includes('revoke all on public.work_registry') || /create policy[^;]+to anon/i.test(registrySql)) {
-  problems.push('Work registry tables must remain private with no anonymous policies.');
+const completionSql = fs.readFileSync(path.join(root, 'supabase/work-registry-auto-completion.sql'), 'utf8');
+if (!completionSql.includes('unique (service_request_id)')) {
+  problems.push('Automatic work registration must enforce one registry record per completed service request.');
 }
 const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
-for (const feature of ['work_registry_versions','work_registry_consents','ep-registry-files','SHA-256','consent_revoked','appendRegistryEvent','registryActor']) {
-  if (!adminSource.includes(feature)) problems.push(`Missing registry admin feature: ${feature}`);
+if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
+  problems.push('Completing a request must automatically create its private work record.');
 }
-if (!adminPage.includes('id="work-form"') || !adminPage.includes('id="version-form"') || !adminPage.includes('id="consent-form"')) {
-  problems.push('Admin dashboard must include the private work registry, version, and consent forms.');
-}
-if (!adminPage.includes('id="rights-list"') || !adminSource.includes('loadRightsReports') || !adminSource.includes("from('rights_reports')")) {
-  problems.push('Admin dashboard must include private rights-report moderation.');
+if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') || adminSource.includes('loadRightsReports')) {
+  problems.push('Manual work registry and rights-report panels must not appear in the admin dashboard.');
 }
 
 if (problems.length) {

@@ -1,35 +1,41 @@
 # EP Services — Supabase setup
 
-This folder contains the Supabase backend schema and the live website intake integration.
+The live website uses Supabase for request intake, private attachments, and authenticated administration.
 
-## What this migration creates
-- `service_requests`: customer requests and their workflow status.
-- `request_files`: private file metadata linked to a request.
-- `admin_users`: explicit allow-list for dashboard access.
-- Private Storage bucket `ep-request-files`, limited to 20 MiB per object and the documented file types.
-- Row Level Security: visitors can submit but cannot read requests or download files. Only explicitly allow-listed authenticated admins can view/manage request data. Upload policies bind files to a newly created request UUID.
+## Database objects
+- `public.service_requests`: customer requests, sequential display number, status, and internal notes.
+- `public.request_files`: metadata for private uploaded attachments.
+- `public.admin_users`: explicit allow-list of admin Auth user IDs.
+- Private Storage bucket: `ep-request-files`.
 
-## Setup sequence
-1. Create a Supabase project in your own account.
-2. Open **SQL Editor → New query**.
-3. Copy and run `schema.sql`.
-4. In **Project Settings → API**, copy the Project URL and the publishable (or legacy anon) key. These are intended for browser use; never use the `service_role` / secret key in the website.
-5. Create your own user in **Authentication → Users**.
-6. Copy that user's UUID and run the one-time INSERT comment at the bottom of `schema.sql` after replacing the placeholder.
-7. Add the Project URL and publishable key to `js/admin-config.js` (already configured on the feature branch for the current project).
-8. Open `admin.html` to use the admin dashboard. Sign-in succeeds only for an Auth user whose UUID is present in `public.admin_users`.
-9. Run `intake-hardening.sql` in SQL Editor to tighten public upload policies (the initial schema includes the same hardened rules for new installations).
+## Fresh-project setup
+Run the SQL files from the Supabase SQL Editor in this order:
 
-## Important before going live
-- Keep the feature branch unmerged until the validation workflow and a real end-to-end test are successful.
-- The dashboard must use Supabase Auth and the `admin_users` allow-list. Hiding an admin link or using a secret URL is not security.
-- Public visitors can submit new requests, but cannot read or list them. File objects are private.
-- Add CAPTCHA / rate limiting before advertising the public request form widely.
-- The public request form now saves each request, uploads selected files to the private `ep-request-files` bucket, records file metadata, then opens WhatsApp with the request reference. If an upload fails, the WhatsApp message lists the files that need manual sending.
-- A browser upload can fail or be abandoned; the form reports database errors and file upload failures rather than claiming success.
+1. `schema.sql` — creates tables, indexes, RLS policies, storage bucket, and initial grants.
+2. `intake-hardening.sql` — applies the hardened visitor upload/request policies.
+3. `table-grants.sql` — ensures the required table privileges are present.
+4. `request-numbering.sql` — adds the sequential customer-facing request number and the RPC used by the form.
 
-## Credentials checklist
-- Supabase Project URL: configured on `feature/whatsapp-first-flow`
-- Supabase publishable key: configured on `feature/whatsapp-first-flow`
-- Admin Auth user: created and allow-listed by the project owner
-- Service role key: must never be added to this repository
+Then:
+1. Create an Auth user for the administrator in **Authentication → Users**.
+2. Copy that user's UUID and add it to `public.admin_users` using the admin allow-list SQL shown in `schema.sql`.
+3. Put the project URL and browser-safe publishable key in `js/admin-config.js`.
+4. Open `admin.html` and sign in with the allow-listed Auth user.
+
+## Current website behavior
+- Visitors can submit new requests but cannot list or read customer requests.
+- The form validates fields and attachments before submission.
+- Attachments are uploaded to the private bucket and linked to their request.
+- The admin dashboard retrieves requests only after authentication and allow-list verification.
+- Admin attachment links use short-lived signed URLs.
+- WhatsApp receives the request summary and simple sequential number. WhatsApp itself cannot automatically attach local files; the files remain available in the admin center.
+
+## Security rules
+- The Supabase publishable key is designed for browser use; it is not an admin credential.
+- Never put a `service_role` or `sb_secret_` key in HTML, JavaScript, GitHub, or a public repository.
+- Keep RLS enabled. Do not add anonymous SELECT permissions to customer requests or file metadata.
+- Admin access must remain protected by Supabase Auth and the `admin_users` allow-list.
+- Review upload limits and add CAPTCHA/rate limiting before broad advertising.
+
+## Existing project
+For the already-configured EP Services project, do not rerun setup scripts unnecessarily. Use the SQL Editor only when applying a missing migration or fixing a confirmed database issue. The sequential-number migration is `request-numbering.sql`.

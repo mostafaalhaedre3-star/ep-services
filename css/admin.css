@@ -90,3 +90,7 @@ button:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.design-color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.design-range-grid{grid-template-columns:1fr}}
 
 .ep-editable-media{cursor:pointer;outline:2px dashed rgba(197,203,210,.9);outline-offset:-7px}.ep-editable-media:hover{outline:3px solid var(--steel);}
+
+/* Persistent dashboard preview: compact without unloading its iframe. */
+.preview-title{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}.preview-title>div{min-width:0}.preview-title button{flex:0 0 auto;padding:6px 12px;font-size:12px}.dashboard-workspace.preview-collapsed{grid-template-columns:minmax(0,1fr) 230px}.content-preview-column.preview-collapsed{padding:9px 11px}.content-preview-column.preview-collapsed #preview-frame-wrap,.content-preview-column.preview-collapsed .preview-note,.content-preview-column.preview-collapsed .preview-controls{display:none}.content-preview-column.preview-collapsed .preview-toolbar{margin:0}.content-preview-column.preview-collapsed .preview-title{width:100%}
+@media(max-width:900px){.dashboard-workspace.preview-collapsed{grid-template-columns:1fr}.content-preview-column.preview-collapsed{position:sticky;top:8px}}

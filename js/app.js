@@ -159,20 +159,22 @@
       status.textContent = lang === 'ar' ? 'جارٍ حفظ الطلب ورفع الملفات بشكل آمن…' : 'Saving your request and securely uploading files…';
 
       if (db) {
-        var saved = await db.from('service_requests').insert(data);
-        if (saved.error) {
-          status.textContent = (lang === 'ar' ? 'تعذر حفظ الطلب في قاعدة البيانات: ' : 'Could not save the request: ') + saved.error.message + (lang === 'ar' ? ' يمكنك إعادة المحاولة أو التواصل عبر واتساب.' : ' Please retry or contact us on WhatsApp.');
+        try {
+          var saved = await db.from('service_requests').insert(data);
+          if (saved.error) throw new Error(saved.error.message);
+          for (var i = 0; i < files.length; i++) {
+            var file = files[i], path = requestId + '/' + makeId() + '_' + safeFileName(file.name);
+            var uploaded = await db.storage.from('ep-request-files').upload(path, file, { cacheControl: '3600', upsert: false, contentType: fileMime(file) });
+            if (uploaded.error) { uploadErrors.push(file.name + ' (' + uploaded.error.message + ')'); continue; }
+            var meta = await db.from('request_files').insert({
+              request_id: requestId, storage_path: path, original_name: file.name,
+              mime_type: fileMime(file), size_bytes: file.size
+            });
+            if (meta.error) uploadErrors.push(file.name + ' (' + meta.error.message + ')');
+          }
+        } catch (err) {
+          status.textContent = (lang === 'ar' ? 'تعذر حفظ الطلب أو الاتصال بالخادم: ' : 'Could not save the request or reach the server: ') + (err && err.message ? err.message : 'Network error') + (lang === 'ar' ? ' حاول مرة أخرى.' : ' Please try again.');
           sending = false; button.disabled = false; return;
-        }
-        for (var i = 0; i < files.length; i++) {
-          var file = files[i], path = requestId + '/' + makeId() + '_' + safeFileName(file.name);
-          var uploaded = await db.storage.from('ep-request-files').upload(path, file, { cacheControl: '3600', upsert: false, contentType: fileMime(file) });
-          if (uploaded.error) { uploadErrors.push(file.name + ' (' + uploaded.error.message + ')'); continue; }
-          var meta = await db.from('request_files').insert({
-            request_id: requestId, storage_path: path, original_name: file.name,
-            mime_type: fileMime(file), size_bytes: file.size
-          });
-          if (meta.error) uploadErrors.push(file.name + ' (' + meta.error.message + ')');
         }
         status.textContent = uploadErrors.length
           ? (lang === 'ar' ? 'حُفظ الطلب، لكن تعذر رفع بعض الملفات. ستُفتح واتساب لتتمكن من إرسالها يدوياً.' : 'Request saved, but some files failed to upload. WhatsApp will open so you can send them manually.')

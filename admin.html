@@ -65,6 +65,12 @@
 <div class="row"><button class="primary editor-save" type="submit">إنشاء سجل داخلي</button></div><p id="work-message" class="message" role="status"></p>
 </form>
 <div id="work-list" class="registry-list"><div class="empty">سجلات الأعمال ستظهر هنا بعد تفعيل قاعدة البيانات.</div></div>
+<section class="rights-admin">
+<div class="catalog-heading"><div><h3>بلاغات انتهاك الحقوق</h3><p class="muted">واجهة مراجعة داخلية للبلاغات الواردة. استقبال البلاغات للعامة غير مفعّل حالياً.</p></div><button id="rights-refresh" class="secondary" type="button">تحديث البلاغات</button></div>
+<div class="rights-filter"><label>تصفية الحالة<select id="rights-status-filter"><option value="">كل الحالات</option><option value="received">مستلم</option><option value="reviewing">قيد المراجعة</option><option value="need_information">بحاجة إلى معلومات</option><option value="resolved">تمت المعالجة</option><option value="dismissed">مرفوض</option><option value="closed">مغلق</option></select></label></div>
+<div id="rights-list" class="registry-list"><div class="empty">لا توجد بلاغات محمّلة.</div></div>
+<p id="rights-message" class="message" role="status"></p>
+</section>
 <div class="registry-tools">
 <form id="version-form" class="report-editor">
 <h3>إضافة إصدار إلى عمل مسجل</h3><div class="editor-grid">

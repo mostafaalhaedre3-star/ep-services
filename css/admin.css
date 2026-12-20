@@ -123,3 +123,14 @@ button:disabled{opacity:.6;cursor:wait}
 #content-text-mode[hidden],#settings-form[hidden]{display:none!important}
 #settings-form .dirty-state{display:block;margin:4px 0 12px}
 @media(max-width:600px){.content-mode-tabs{position:sticky;top:44px;z-index:20}.content-mode-tab{font-size:13px;padding:9px 6px}}
+
+/* Custom page builder */
+.pages-builder-layout{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.custom-pages-column{position:sticky;top:12px;min-width:0;background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:12px}
+.custom-pages-column h3{margin:0 0 10px}.custom-page-item{align-items:flex-start;flex-direction:column}.custom-page-item .catalog-actions{width:100%}
+.custom-page-form{min-width:0;margin:0}.custom-page-form-heading,.custom-page-blocks-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.custom-page-form-heading h3,.custom-page-blocks-heading h3{margin:0}.custom-page-form-heading .muted,.custom-page-blocks-heading .muted{margin:4px 0 0}
+.custom-page-publish-row{gap:18px;flex-wrap:wrap;margin:12px 0}.custom-page-publish-row .publish-toggle{margin:0}
+.custom-page-blocks-heading{margin:22px 0 12px;flex-wrap:wrap}.custom-page-add-block{display:flex;gap:7px;align-items:center}.custom-page-add-block select{padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.custom-page-blocks{display:grid;gap:12px}.custom-page-block{background:#f8fafb;border:1px solid var(--line);border-radius:12px;padding:14px}.custom-page-block-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:12px}.custom-page-block-top>div{display:flex;gap:5px}.custom-page-block-top button{padding:5px 9px}.custom-page-block-hint{margin:8px 0 0;color:var(--muted);font-size:12px}.custom-page-actions{margin-top:16px;align-items:center}.custom-page-actions .message{margin:0}.pages-builder-layout [hidden]{display:none!important}
+@media(max-width:900px){.pages-builder-layout{grid-template-columns:1fr}.custom-pages-column{position:relative;top:0}.custom-page-item{flex-direction:row;align-items:center}.custom-page-item .catalog-actions{width:auto}}
+@media(max-width:600px){.custom-page-form-heading,.custom-page-blocks-heading{align-items:stretch;flex-direction:column}.custom-page-add-block{width:100%}.custom-page-add-block select{flex:1;min-width:0}.custom-page-block-top{align-items:flex-start;flex-direction:column}.custom-page-block-top>div{width:100%;flex-wrap:wrap}.custom-page-block-top button{flex:1}}

@@ -8,7 +8,6 @@ window.EP_CONFIG = {
     { name: 'Instagram', url: '' },
     { name: 'YouTube', url: '' }
   ],
-  // Portfolio: cat = category index (0 reports, 1 electrical, 2 electronics, 3 simulation, 4 designs).
-  // Replace placeholders: put an image in assets/work/, then set img, title, desc (strings) and placeholder:false.
+  // Add verified portfolio entries only; each item needs cat, img, title, and desc.
   portfolio: []
 };

@@ -7,20 +7,6 @@
   try { lang = localStorage.getItem('ep_lang') || 'ar'; } catch (e) {}
   if (!C[lang]) lang = 'ar';
 
-  function applyPublicBidi(root){
-    var scope=root||document,selector='h1,h2,h3,h4,p,li,summary,label,button,.note,.report-meta,.report-price,.report-outline,.custom-page-kicker,.meta,.details,.num,.empty,#nav a,#foot p,#foot a';
-    if(scope.matches&&scope.matches(selector)&&!scope.hasAttribute('dir'))scope.setAttribute('dir','auto');
-    if(scope.querySelectorAll)Array.prototype.forEach.call(scope.querySelectorAll(selector),function(el){if(!el.hasAttribute('dir'))el.setAttribute('dir','auto');});
-    if(scope.querySelectorAll)Array.prototype.forEach.call(scope.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea,select'),function(el){
-      if(el.hasAttribute('dir'))return;
-      var type=(el.getAttribute('type')||'').toLowerCase();
-      el.setAttribute('dir',['email','url','tel','number','date','time','datetime-local'].indexOf(type)>=0||el.inputMode==='numeric'?'ltr':'auto');
-    });
-    var brand=document.querySelector('.brand');if(brand){brand.setAttribute('dir','ltr');brand.style.unicodeBidi='isolate';}
-  }
-  var publicBidiObserver=null;
-  if(window.MutationObserver&&app){publicBidiObserver=new MutationObserver(function(records){records.forEach(function(record){Array.prototype.forEach.call(record.addedNodes,function(node){if(node.nodeType===1)applyPublicBidi(node);});});});publicBidiObserver.observe(app,{childList:true,subtree:true});}
-
   var ICONS = {
     reports: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',
     projects: '<rect x="8" y="8" width="8" height="8"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>',
@@ -355,7 +341,7 @@
     route = route.split('?')[0].split('&')[0];
     h = route.split('/'); var customPage=null;if(h[0]==='page'){customPage=(CFG.customPages||[]).filter(function(p){return p.slug===h[1];})[0]||null;if(customPage&&(!customPage.published&&!adminPreview))customPage=null;name=customPage?'page':'home';}else{name=V[h[0]]?h[0]:'home';}
     var pageKey=name==='service'?'service/'+h[1]:name,pageMarkup=customPage?renderCustomPage(customPage):V[name](t,h[1]);app.innerHTML = '<div class="view">' + (customPage?'':renderManagedPageBlocks(pageKey,'before')) + pageMarkup + (customPage?'':renderManagedPageBlocks(pageKey,'after')) + '</div>';
-    var s=name==='service'&&svc(t,h[1]),rawService=name==='service'&&svc(rawT,h[1]);applyPublicBidi(app);
+    var s=name==='service'&&svc(t,h[1]),rawService=name==='service'&&svc(rawT,h[1]);
     var descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content',customPage&&customPage.description?customPage.description:(CFG.siteDescription||''));document.title=(customPage?(lang==='ar'||!customPage.titleEn?customPage.titleAr:customPage.titleEn):name==='reports'?rawT.reports.h:name==='report-order'?(lang==='ar'?'طلب تقرير مخصص':'Personalized Report Order'):rawService?rawService.t:name==='privacy'?rawT.privacy.h:name==='terms'?rawT.terms.h:rawT.nav[name]||rawT.nav.home)+' | '+(CFG.siteTitle||'EP Services');
     var currentHref=customPage?'#/page/'+customPage.slug:'#/'+(name==='service'?'services':name);Array.prototype.forEach.call(nav.querySelectorAll('a'),function(a){var on=a.getAttribute('href')===currentHref;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     document.body.classList.remove('open');
@@ -379,8 +365,11 @@
     nav.innerHTML=baseNav+rootPageNav+legalNav;
     document.getElementById('lang').textContent = t.other;
     document.getElementById('menu').setAttribute('aria-label', lang === 'ar' ? 'فتح القائمة' : 'Open menu');
-    document.getElementById('foot').innerHTML = '<div class="w"><p><b>' + htmlSafe(CFG.brandName || 'EP Services') + '</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p>' + CFG.socials.filter(function (s) { return s.url; }).map(function (s) { return '<a href="' + s.url + '" target="_blank" rel="noopener">' + s.name + '</a>'; }).join(' | ') + '</p><p><a href="#/privacy">' + t.privacy.nav + '</a> | <a href="#/terms">' + t.terms.nav + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';
-    applyPublicBidi(document.querySelector('header'));applyPublicBidi(document.getElementById('foot'));document.getElementById('top').setAttribute('aria-label', lang === 'ar' ? 'العودة للأعلى' : 'Back to top');var brand=document.querySelector('.brand span');if(brand&&CFG.brandName)brand.textContent=CFG.brandName;var logo=document.querySelector('.brand img');if(logo&&CFG.logoUrl)logo.src=CFG.logoUrl;
+    var footerDir=lang==='ar'?'rtl':'ltr';
+    var footerAssoc=htmlSafe(t.foot.assoc).replace(/EP Services/g,'<bdi dir="ltr">EP Services</bdi>').replace(/The Electric Pulse/g,'<bdi dir="ltr">The Electric Pulse</bdi>');
+    var footerSocials=CFG.socials.filter(function(s){return s.url;}).map(function(s){return '<a href="'+s.url+'" target="_blank" rel="noopener"><bdi dir="auto">'+htmlSafe(s.name)+'</bdi></a>';}).join(' | ');
+    document.getElementById('foot').innerHTML='<div class="w" dir="'+footerDir+'"><p dir="'+footerDir+'"><bdi dir="ltr"><b>'+htmlSafe(CFG.brandName||'EP Services')+'</b></bdi><br>'+htmlSafe(t.tag)+'</p><p dir="'+footerDir+'">'+footerAssoc+'</p><p dir="'+footerDir+'"><a href="https://wa.me/'+CFG.whatsapp+'" target="_blank" rel="noopener"><bdi dir="ltr">WhatsApp</bdi></a> | <a href="#/faq">'+htmlSafe(t.nav.faq)+'</a> | <a href="#/contact">'+htmlSafe(t.nav.contact)+'</a></p><p dir="'+footerDir+'">'+footerSocials+'</p><p dir="'+footerDir+'"><a href="#/privacy">'+htmlSafe(t.privacy.nav)+'</a> | <a href="#/terms">'+htmlSafe(t.terms.nav)+'</a></p><p dir="'+footerDir+'"><bdi dir="ltr">© EP Services</bdi>. '+htmlSafe(t.foot.rights)+'</p></div>';
+    document.getElementById('top').setAttribute('aria-label', lang === 'ar' ? 'العودة للأعلى' : 'Back to top');var brand=document.querySelector('.brand span');if(brand&&CFG.brandName)brand.textContent=CFG.brandName;var logo=document.querySelector('.brand img');if(logo&&CFG.logoUrl)logo.src=CFG.logoUrl;
   }
 
   document.getElementById('lang').onclick = function () {

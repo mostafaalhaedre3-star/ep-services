@@ -22,7 +22,7 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 
 ## Admin center
 - Supabase Auth sign-in plus the `public.admin_users` allow-list.
-- Search by customer, phone, request title, or specialization.
+- Search by sequential request number, customer name, phone, email, request title, or specialization.
 - Filter by workflow status.
 - View sequential request numbers and submitted details.
 - Open private attachments through short-lived signed URLs.

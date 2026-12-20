@@ -27,6 +27,10 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - Admins can add, edit, publish/unpublish, and delete catalogue topics from the admin center. The displayed price is a base price; final pricing is confirmed after review.
 - Apply `supabase/ready-reports.sql` once to the existing Supabase project before using the new catalogue.
 
+## Work registry and rights verification
+- The design for a private work registry, version history, consent-controlled public verification, and reviewed infringement reports is documented in [docs/RIGHTS-REGISTRY-SPEC.md](docs/RIGHTS-REGISTRY-SPEC.md).
+- This is a specification only; no registry database tables or public verification endpoint are active yet. A reviewed Supabase migration and application implementation are still required.
+
 ## Installable mobile experience
 - The public site includes a lightweight PWA manifest and app icon so supported mobile browsers can install it to the home screen.
 - The service worker caches only the public static shell for faster repeat visits and a basic offline fallback. It deliberately bypasses the admin page and all cross-origin Supabase requests; request data, authentication, and private files are never cached.

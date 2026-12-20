@@ -17,7 +17,7 @@ Run the SQL files from the Supabase SQL Editor in this order:
 3. `table-grants.sql` — ensures the required table privileges are present.
 4. `request-numbering.sql` — adds the sequential customer-facing request number and the RPC used by the form.
 5. `ready-reports.sql` — adds the published report-topic catalogue and personalized student-order fields. Run this migration for the ready-reports feature.
-6. `work-registry.sql` — creates private admin-only work records, immutable version/event/consent records, rights-review cases, and a private storage bucket. Run only when ready to activate the admin registry controls. It does not publish a public verification endpoint.
+6. `work-registry.sql` — creates the private work-record table and supporting internal audit structures (legacy foundation).\n7. `work-registry-auto-completion.sql` — adds one-record-per-request protection for automatic documentation when an administrator completes a request.
 
 Then:
 1. Create an Auth user for the administrator in **Authentication → Users**.
@@ -34,7 +34,7 @@ Then:
 - WhatsApp receives the request summary and simple sequential number. WhatsApp itself cannot automatically attach local files; the files remain available in the admin center.
 - The report library displays published topics only. Each student order stores their full name, university ID, stage/section, study type, and custom requirements with the selected topic. The report topic price is a base price; the final quote is confirmed after review.
 - Full report files are not publicly downloadable. The public catalogue exposes only topic metadata and an optional HTTPS preview image.
-- The work-registry migration is separate and is not required for existing requests or ready-report orders. The admin registry UI supports work creation, registration approval, version uploads, consent recording/revocation, and private signed version access after the migration is applied. No public registry verification page is active.
+- When an administrator marks a request as completed, the dashboard automatically creates a private work record linked to that request. The database migration adds a unique constraint so repeated saves do not create duplicate records. No manual registry interface or public verification page is exposed.
 
 ## Security rules
 - The Supabase publishable key is designed for browser use; it is not an admin credential.

@@ -31,6 +31,52 @@ var res=await client.from('service_requests').select('*,request_files(*)').order
 if(res.error){msg('dash-message','تعذر تحميل الطلبات: '+res.error.message);return}
 current=res.data||[];stats(current);render();msg('dash-message','');
 }
+var reportRows=[];
+function reportVal(id){return $(id).value.trim()}
+function reportPayload(){return {
+ slug:reportVal('rp-slug').toLowerCase().replace(/[^a-z0-9-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,''),
+ title:reportVal('rp-title'),university:reportVal('rp-university'),college:reportVal('rp-college'),
+ department:reportVal('rp-department'),course:reportVal('rp-course'),lecturer:reportVal('rp-lecturer'),
+ stage:reportVal('rp-stage'),description:reportVal('rp-description'),outline:reportVal('rp-outline'),
+ pages:$('rp-pages').value?Number($('rp-pages').value):null,language:$('rp-language').value,
+ base_price:Number($('rp-price').value||0),currency:$('rp-currency').value,
+ estimated_days:$('rp-days').value?Number($('rp-days').value):null,
+ preview_image_url:reportVal('rp-image')||null,is_published:$('rp-published').checked,
+ sort_order:Number($('rp-sort').value||0),updated_at:new Date().toISOString()
+};}
+function clearReportForm(){ $('report-form').reset();$('report-id').value='';$('rp-price').value='0';$('rp-sort').value='0';$('report-form').hidden=true;msg('report-message',''); }
+function renderReports(){
+ var root=$('catalog-list');
+ if(!reportRows.length){root.innerHTML='<div class="empty">لا توجد مواضيع بعد. أضف أول موضوع من النموذج أعلاه.</div>';return;}
+ root.innerHTML=reportRows.map(function(r){return '<article class="catalog-item"><div><b>'+escapeHtml(r.title)+'</b><div class="meta">'+escapeHtml([r.university,r.department,r.course,r.lecturer,r.stage].filter(Boolean).join(' · '))+'</div><div class="meta">السعر: '+escapeHtml(r.base_price)+' '+(r.currency==='USD'?'USD':'د.ع')+' · '+(r.is_published?'منشور':'مسودة')+'</div></div><div class="catalog-actions"><button type="button" class="secondary" data-report-edit="'+escapeHtml(r.id)+'">تعديل</button><button type="button" class="secondary" data-report-toggle="'+escapeHtml(r.id)+'">'+(r.is_published?'إلغاء النشر':'نشر')+'</button><button type="button" class="danger" data-report-delete="'+escapeHtml(r.id)+'">حذف</button></div></article>';}).join('');
+}
+async function loadReports(){
+ msg('report-message','جارٍ تحميل مكتبة التقارير…');
+ var res=await client.from('ready_reports').select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:false}).limit(300);
+ if(res.error){msg('report-message','تعذر تحميل المكتبة. تأكد من تنفيذ ملف supabase/ready-reports.sql.');$('catalog-list').innerHTML='<div class="empty">لم يتم تفعيل قاعدة بيانات مكتبة التقارير بعد.</div>';return;}
+ reportRows=res.data||[];renderReports();msg('report-message','');
+}
+$('new-report').onclick=function(){clearReportForm();$('report-form').hidden=false;$('rp-title').focus();};
+$('cancel-report').onclick=clearReportForm;
+$('rp-title').addEventListener('input',function(){if(!$('report-id').value||!$('rp-slug').dataset.edited){$('rp-slug').value=this.value.toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}});
+$('rp-slug').addEventListener('input',function(){this.dataset.edited='1';});
+$('report-form').addEventListener('submit',async function(e){
+ e.preventDefault();var payload=reportPayload(),id=$('report-id').value;
+ if(!payload.slug||!payload.title){msg('report-message','أدخل عنوان التقرير ورابطاً مختصراً صالحاً باللغة الإنجليزية.');return;}
+ var btn=$('report-form').querySelector('[type=submit]');btn.disabled=true;msg('report-message','جارٍ حفظ بيانات التقرير…');
+ var res=id?await client.from('ready_reports').update(payload).eq('id',id):await client.from('ready_reports').insert(payload);
+ btn.disabled=false;
+ if(res.error){msg('report-message','تعذر الحفظ: '+res.error.message);return;}
+ clearReportForm();await loadReports();msg('report-message','تم حفظ بيانات التقرير بنجاح.');
+});
+$('catalog-list').addEventListener('click',async function(e){
+ var edit=e.target.closest('[data-report-edit]'),toggle=e.target.closest('[data-report-toggle]'),del=e.target.closest('[data-report-delete]');
+ if(edit){var r=reportRows.find(function(x){return x.id===edit.dataset.reportEdit;});if(!r)return;
+ $('report-id').value=r.id;[['title','title'],['slug','slug'],['university','university'],['college','college'],['department','department'],['course','course'],['lecturer','lecturer'],['stage','stage'],['pages','pages'],['price','base_price'],['currency','currency'],['language','language'],['days','estimated_days'],['sort','sort_order'],['image','preview_image_url'],['description','description'],['outline','outline']].forEach(function(pair){$('rp-'+pair[0]).value=r[pair[1]]==null?'':r[pair[1]];});
+ $('rp-published').checked=!!r.is_published;$('rp-slug').dataset.edited='1';$('report-form').hidden=false;$('rp-title').focus();return;}
+ if(toggle){var row=reportRows.find(function(x){return x.id===toggle.dataset.reportToggle;});if(!row)return;var tr=await client.from('ready_reports').update({is_published:!row.is_published,updated_at:new Date().toISOString()}).eq('id',row.id);if(tr.error){msg('report-message','تعذر تغيير حالة النشر: '+tr.error.message);return;}await loadReports();return;}
+ if(del){if(!window.confirm('هل أنت متأكد من حذف هذا الموضوع من المكتبة؟'))return;var dr=await client.from('ready_reports').delete().eq('id',del.dataset.reportDelete);if(dr.error){msg('report-message','تعذر الحذف: '+dr.error.message);return;}await loadReports();}
+});
 async function boot(){
 if(!cfg.supabaseUrl||!cfg.publishableKey||!window.supabase){show('setup');return}
 client=window.supabase.createClient(cfg.supabaseUrl,cfg.publishableKey);
@@ -43,7 +89,7 @@ var u=await client.auth.getUser();
 if(!u.data.user){show('login');return}
 var m=await client.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();
 if(m.error||!m.data){await client.auth.signOut();show('login');msg('login-message','هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.');return}
-show('dashboard');await load();
+show('dashboard');await load();await loadReports();
 }
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};

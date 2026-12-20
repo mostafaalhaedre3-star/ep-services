@@ -605,7 +605,7 @@ body.admin-app{background:#f4f6f8;color:var(--admin-ink)}
 
 
 /* Bidirectional typography for mixed Arabic/English administration content. */
-body.admin-app [dir="auto]{
+body.admin-app [dir="auto"]{
   unicode-bidi:plaintext;
   text-align:start;
 }

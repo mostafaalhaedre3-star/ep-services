@@ -17,7 +17,7 @@
 <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
 <section id="dashboard" hidden>
 <div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1>إدارة الطلبات</h1><p class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><button id="refresh" class="secondary">تحديث القائمة</button></div>
-<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button></nav>
+<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
 <div id="requests-view">
 <div class="stats" id="stats"></div>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث برقم الطلب أو الاسم أو الهاتف أو البريد أو العنوان" aria-label="البحث في الطلبات"><select id="status-filter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="new">جديد</option><option value="reviewing">قيد المراجعة</option><option value="waiting_customer">بانتظار العميل</option><option value="accepted">مقبول</option><option value="in_progress">قيد التنفيذ</option><option value="rejected">مرفوض</option></select><select id="service-filter" aria-label="تصفية حسب الخدمة"><option value="">كل الخدمات</option><option value="reports">تقارير وبحوث</option><option value="projects">مشاريع تخرج</option><option value="sim">محاكاة وتصميم</option><option value="courses">دورات وتدريب</option></select><button id="export" class="secondary" type="button">تصدير CSV</button></div>
@@ -78,9 +78,14 @@
 </form>
 <div id="portfolio-list" class="catalog-list"><div class="empty">لا توجد أعمال مضافة بعد.</div></div>
 </section>
+<section id="content-view" class="catalog-admin" hidden aria-labelledby="content-heading">
+<div class="catalog-heading"><div><h2 id="content-heading">إدارة محتوى الموقع</h2><p class="muted">عدّل النصوص والأقسام الظاهرة للطلاب، ثم احفظ لنشر التغييرات.</p></div><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div>
+<nav id="content-tabs" class="admin-tabs content-tabs" aria-label="أقسام محتوى الموقع"></nav>
+<form id="content-form" class="report-editor"><div id="content-fields" class="editor-grid"></div><div class="row"><button class="primary editor-save" type="submit">حفظ ونشر التغييرات</button><button id="content-reset" class="secondary" type="button">إعادة تحميل المحفوظ</button></div><p id="content-message" class="message" role="status"></p></form>
+</section>
 
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/admin.js?v=20261220-32"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-01"></script><script src="js/admin.js?v=20261221-01"></script>
 </body></html>

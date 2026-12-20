@@ -51,3 +51,7 @@ button:disabled{opacity:.6;cursor:wait}
 
 /* Portfolio management view */
 .portfolio-admin-note{color:var(--muted)}
+
+/* Keep dashboard views independently toggleable across browsers */
+#dashboard [hidden]{display:none!important}
+#dashboard .catalog-admin:not([hidden]){display:block}

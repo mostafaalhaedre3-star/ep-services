@@ -70,3 +70,5 @@ footer a{color:#fff}
 input[type=file]{padding:9px;background:#fff}
 
 .legal-section{padding:2px 0 14px;border-bottom:1px solid var(--silver)}.legal-section:last-of-type{border-bottom:0}.legal-section h2{font-size:1.2rem;margin:18px 0 6px}.legal-section p{margin:0}
+
+.policy-links{margin-top:20px;font-size:.95rem}.policy-links a{font-weight:600;color:#315c7b;text-underline-offset:3px}

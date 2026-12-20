@@ -146,7 +146,8 @@
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';
         if (r.indexOf('r') > -1 && !val) msg = t.f.req;
         else if ((n === 'name' || n === 'spec' || n === 'title') && val.length < 2) msg = t.f.min2;
-        else if (n === 'desc' && val.length < 5) msg = t.f.min5;\n        else if (n === 'date' && val && val < today) msg = t.f.past;
+        else if (n === 'desc' && val.length < 5) msg = t.f.min5;
+        else if (n === 'date' && val && val < today) msg = t.f.past;
         else if (r === 'rp' && !/^\+?[0-9\s-]{8,16}$/.test(val)) msg = t.f.ph;
         else if (r === 'e' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = t.f.em;
         document.getElementById('e-' + n).textContent = msg;

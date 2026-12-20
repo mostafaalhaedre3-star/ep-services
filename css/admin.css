@@ -32,3 +32,14 @@ button:disabled{opacity:.6;cursor:wait}
 .catalog-actions button{font-size:13px;padding:7px 10px}
 .danger{border:1px solid #c98b8b;color:var(--red);background:white;border-radius:8px;padding:8px 14px;cursor:pointer}
 @media(max-width:680px){.catalog-heading,.catalog-item{align-items:stretch;flex-direction:column}.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}.catalog-actions button{flex:1}}
+
+.registry-admin{margin-top:42px;padding-top:28px;border-top:2px solid var(--line)}
+.registry-admin h2{margin:0;font-size:22px}.registry-admin h3{margin:0 0 14px;font-size:17px}
+.registry-list{display:grid;gap:10px;margin:14px 0}
+.registry-item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
+.registry-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.registry-tools .report-editor{margin:0}
+.consent-confirm{grid-column:1/-1;display:flex!important;align-items:center;gap:8px}
+.consent-confirm input{width:auto!important}
+@media(max-width:800px){.registry-tools{grid-template-columns:1fr}}
+@media(max-width:680px){.registry-item{align-items:stretch;flex-direction:column}}

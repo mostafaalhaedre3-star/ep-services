@@ -326,6 +326,9 @@
 
   function bindPortfolio(t){var root=document.getElementById('portfolio-public-list');if(!root)return;if(!db){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}db.from('portfolio_works').select('title,category,description,image_url').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false}).then(function(res){if(res.error)throw res.error;var rows=res.data||[];if(!rows.length){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}root.innerHTML='<div class="grid">'+rows.map(function(w){var cat=t.port.cats[w.category]||'';var image=w.image_url&&/^https:\/\//i.test(w.image_url)?'<img src="'+htmlSafe(w.image_url)+'" alt="'+htmlSafe(w.title)+'" loading="lazy">':'<div class="ph">'+ic('projects')+'</div>';return '<article class="card">'+image+'<h3>'+htmlSafe(w.title)+'</h3><p>'+htmlSafe(w.description||t.port.phd)+'</p><small>'+htmlSafe(cat)+'</small></article>';}).join('')+'</div>';}).catch(function(){root.innerHTML='<p class="note">'+t.port.empty+'</p>';});}
 
+  async function loadManagedContent(){if(!db)return;try{var r=await db.from('site_content').select('locale,content');if(r.error)return;(r.data||[]).forEach(function(row){if(C[row.locale]&&row.content)C[row.locale]=mergePublicContent(C[row.locale],row.content);});chrome();render();}catch(e){}}
+  function mergePublicContent(base,over){Object.keys(over||{}).forEach(function(k){if(over[k]&&typeof over[k]==='object'&&!Array.isArray(over[k])){base[k]=mergePublicContent(base[k]&&typeof base[k]==='object'?base[k]:{},over[k]);}else base[k]=over[k];});return base;}
+
   /* ---- router, chrome ---- */
   function render() {
     var t = C[lang], route = location.hash.slice(1), h, name;
@@ -360,7 +363,7 @@
   document.getElementById('lang').onclick = function () {
     lang = lang === 'ar' ? 'en' : 'ar';
     try { localStorage.setItem('ep_lang', lang); } catch (e) {}
-    chrome(); render();
+    chrome(); render(); loadManagedContent();
   };
   document.getElementById('menu').onclick = function () {
     var o = document.body.classList.toggle('open');

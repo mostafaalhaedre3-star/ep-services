@@ -33,26 +33,3 @@ button:disabled{opacity:.6;cursor:wait}
 .danger{border:1px solid #c98b8b;color:var(--red);background:white;border-radius:8px;padding:8px 14px;cursor:pointer}
 @media(max-width:680px){.catalog-heading,.catalog-item{align-items:stretch;flex-direction:column}.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}.catalog-actions button{flex:1}}
 
-.registry-admin{margin-top:42px;padding-top:28px;border-top:2px solid var(--line)}
-.registry-admin h2{margin:0;font-size:22px}.registry-admin h3{margin:0 0 14px;font-size:17px}
-.registry-list{display:grid;gap:10px;margin:14px 0}
-.registry-item{display:flex;align-items:center;justify-content:space-between;gap:14px;background:white;border:1px solid var(--line);border-radius:12px;padding:15px}
-.registry-tools{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.registry-tools .report-editor{margin:0}
-.consent-confirm{grid-column:1/-1;display:flex!important;align-items:center;gap:8px}
-.consent-confirm input{width:auto!important}
-@media(max-width:800px){.registry-tools{grid-template-columns:1fr}}
-@media(max-width:680px){.registry-item{align-items:stretch;flex-direction:column}}
-
-.version-history{margin-top:12px;padding:12px;background:#f7f9fb;border:1px solid var(--line);border-radius:9px}.version-row{padding:10px 0;border-bottom:1px solid var(--line)}.version-row:last-child{border-bottom:0}.version-row button{margin-top:7px}
-
-/* Rights case moderation */
-.rights-admin{margin-top:28px;padding-top:24px;border-top:1px solid var(--line,#ddd)}
-.rights-filter{max-width:280px;margin:14px 0}
-.rights-case p{white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
-.rights-edit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.rights-edit label{display:grid;gap:6px;font-size:.9rem}
-.rights-edit label:nth-child(3){grid-column:1/-1}
-.rights-edit textarea{width:100%;min-height:68px;resize:vertical}
-.rights-edit button{justify-self:start}
-@media(max-width:640px){.rights-edit{grid-template-columns:1fr}.rights-edit label:nth-child(3){grid-column:auto}}

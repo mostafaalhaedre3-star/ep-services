@@ -6,3 +6,9 @@
 .pill.in_progress{color:#315c7b;background:#e8eff5}
 button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+
+.toolbar{grid-template-columns:minmax(180px,1fr) minmax(150px,210px) auto}
+.customer-wa{display:inline-block;margin-inline-start:8px;color:#315c7b;text-decoration:none;font-weight:600}
+.customer-wa:hover{text-decoration:underline}
+.request-number{font-weight:700;color:var(--ink)}
+@media(max-width:680px){.toolbar{grid-template-columns:1fr}.toolbar button{width:100%}}

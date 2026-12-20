@@ -79,14 +79,27 @@
 <div id="portfolio-list" class="catalog-list"><div class="empty">لا توجد أعمال مضافة بعد.</div></div>
 </section>
 <section id="content-view" class="catalog-admin" hidden aria-labelledby="content-heading">
-<div class="catalog-heading"><div><h2 id="content-heading">إدارة محتوى الموقع</h2><p class="muted">عدّل النصوص والأقسام الظاهرة للطلاب، ثم احفظ لنشر التغييرات.</p></div><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div>
+<div class="catalog-heading"><div><h2 id="content-heading">محرر الموقع المرئي</h2><p class="muted">عدّل المحتوى وشاهد النتيجة فوراً. اضغط على أي نص في المعاينة للانتقال إلى الحقل المسؤول عنه.</p></div><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div>
+<div class="content-studio"><div class="content-editor-column">
 <nav id="content-tabs" class="admin-tabs content-tabs" aria-label="أقسام محتوى الموقع"></nav>
 <form id="content-form" class="report-editor"><div id="content-fields" class="editor-grid"></div><div class="row"><button class="primary editor-save" type="submit">حفظ ونشر التغييرات</button><button id="content-reset" class="secondary" type="button">إعادة تحميل المحفوظ</button></div><p id="content-message" class="message" role="status"></p></form>
-<form id="settings-form" class="report-editor"><h3>إعدادات التواصل والروابط</h3><p class="muted">هذه الإعدادات مشتركة بين العربية والإنجليزية.</p><div class="editor-grid"><label>رقم واتساب الدولي (964...)<input id="set-whatsapp" inputmode="numeric" required></label><label>رقم الهاتف الظاهر<input id="set-phone" inputmode="tel" required></label><label>رابط تيليغرام<input id="set-telegram" type="url"></label><label>رابط فيسبوك<input id="set-facebook" type="url"></label><label>رابط إنستغرام<input id="set-instagram" type="url"></label><label>رابط يوتيوب<input id="set-youtube" type="url"></label><label>قناة Electric Pulse على تيليغرام<input id="set-ep-telegram" type="url"></label><label>قناة EP Services على تيليغرام<input id="set-services-telegram" type="url"></label></div><button class="primary editor-save" type="submit">حفظ إعدادات التواصل</button><p id="settings-message" class="message" role="status"></p></form>
+<form id="settings-form" class="report-editor"><h3>إعدادات الهوية والتواصل</h3><p class="muted">إعدادات مشتركة بين اللغتين. يمكنك تغيير الشعار وبيانات التواصل وروابط الحسابات.</p><div class="editor-grid">
+<label>اسم المنصة<input id="set-brand-name" maxlength="80"></label><label>عنوان الموقع للمتصفح<input id="set-site-title" maxlength="120"></label>
+<label class="wide">وصف الموقع لمحركات البحث<textarea id="set-site-description" rows="2" maxlength="300"></textarea></label>
+<label class="wide">رابط الشعار الحالي (HTTPS)<input id="set-logo-url" type="url" maxlength="1000"></label><label class="wide">رفع شعار جديد<input id="set-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG أو JPG أو WEBP، بحد أقصى 8MB.</small></label>
+<label>رقم واتساب الدولي (964...)<input id="set-whatsapp" inputmode="numeric" required></label><label>رقم الهاتف الظاهر<input id="set-phone" inputmode="tel" required></label><label>رابط تيليغرام الرئيسي<input id="set-telegram" type="url"></label><label>رابط فيسبوك<input id="set-facebook" type="url"></label><label>رابط إنستغرام<input id="set-instagram" type="url"></label><label>رابط يوتيوب<input id="set-youtube" type="url"></label><label>قناة Electric Pulse على تيليغرام<input id="set-ep-telegram" type="url"></label><label>قناة EP Services على تيليغرام<input id="set-services-telegram" type="url"></label>
+</div><button class="primary editor-save" type="submit">حفظ إعدادات الموقع</button><p id="settings-message" class="message" role="status"></p></form>
+</div><aside class="content-preview-column">
+<div class="preview-toolbar"><div><b>معاينة مباشرة</b><small>التغييرات تظهر هنا قبل الحفظ</small></div><div class="preview-controls">
+<select id="content-preview-route" aria-label="الصفحة المعروضة"><option value="home">الرئيسية</option><option value="about">من نحن</option><option value="services">خدماتنا</option><option value="service/reports">تفاصيل خدمة التقارير</option><option value="portfolio">أعمالنا</option><option value="reports">مكتبة التقارير</option><option value="request">نموذج الطلب</option><option value="contact">التواصل</option><option value="faq">الأسئلة الشائعة</option><option value="privacy">الخصوصية</option><option value="terms">الشروط</option></select>
+<button id="preview-desktop" class="secondary active" type="button">سطح المكتب</button><button id="preview-mobile" class="secondary" type="button">الهاتف</button></div></div>
+<div class="preview-note">معاينة إدارية فقط. اضغط على النصوص المحددة لفتح حقل تعديلها. لا يُنشر شيء قبل الحفظ.</div>
+<div id="preview-frame-wrap"><iframe id="content-preview-frame" title="معاينة الموقع"></iframe></div>
+</aside></div>
 </section>
 
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-03"></script><script src="js/admin.js?v=20261221-03"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-04"></script><script src="js/admin.js?v=20261221-04"></script>
 </body></html>

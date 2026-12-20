@@ -20,9 +20,16 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 4. Selected files are uploaded to the private `ep-request-files` bucket; their metadata is linked to the request.
 5. WhatsApp opens with the request details and reference number. WhatsApp links cannot attach files automatically; files are securely available in the admin center. If an upload fails, the message identifies files that need manual follow-up.
 
+## Ready reports library
+- Students browse published report topics and see their academic metadata, outline, base price, language, and estimated preparation time.
+- Each student orders a separately prepared version and provides their full four-part name, university ID, study type, stage/section, and optional custom requirements or lecturer instructions.
+- Orders are stored as private service requests and appear in the admin dashboard with the student-specific fields and attachments.
+- Admins can add, edit, publish/unpublish, and delete catalogue topics from the admin center. The displayed price is a base price; final pricing is confirmed after review.
+- Apply `supabase/ready-reports.sql` once to the existing Supabase project before using the new catalogue.
+
 ## Admin center
 - Supabase Auth sign-in plus the `public.admin_users` allow-list.
-- Search by sequential request number, customer name, phone, email, request title, or specialization.
+- Search by sequential request number, customer name, phone, email, request title, or specialization. Manage ready-report topics in the catalogue editor.
 - Filter by workflow status.
 - View sequential request numbers and submitted details.
 - Open private attachments through short-lived signed URLs.

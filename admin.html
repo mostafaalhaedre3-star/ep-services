@@ -90,7 +90,7 @@
 <label>عنوان الصفحة بالعربية<input id="custom-page-title-ar" maxlength="120" required placeholder="مثلاً: خدماتنا المتقدمة"></label>
 <label>عنوان الصفحة بالإنكليزية<input id="custom-page-title-en" maxlength="120" placeholder="Page title"></label>
 <label>رابط الصفحة (بالإنكليزية، دون مسافات)<input id="custom-page-slug" maxlength="48" pattern="[a-z0-9][a-z0-9-]{1,47}" required placeholder="advanced-services"></label>
-<label class="wide">وصف مختصر لمحركات البحث<input id="custom-page-description" maxlength="240" placeholder="وصف مختصر يظهر في نتائج البحث"></label>
+<label class="wide">وصف مختصر لمحركات البحث<input id="custom-page-description" maxlength="240" placeholder="وصف مختصر يظهر في نتائج البحث"></label><label>نوع الصفحة<select id="custom-page-placement"><option value="main">صفحة رئيسية</option><option value="sub">صفحة فرعية</option></select><small>الصفحة الرئيسية تظهر بشكل مستقل، والفرعية تندرج تحت صفحة رئيسية.</small></label><label id="custom-page-parent-wrap" hidden>تندرج تحت الصفحة الرئيسية<select id="custom-page-parent"><option value="">اختر الصفحة الرئيسية التابعة لها…</option></select></label><label>ترتيب الصفحة<input id="custom-page-order" type="number" min="1" max="999" step="1" value="1"><small>الترتيب داخل مجموعة الصفحات التابعة لنفس الصفحة.</small></label>
 </div>
 <div class="row custom-page-publish-row"><label class="publish-toggle"><input id="custom-page-published" type="checkbox"> نشر الصفحة للزوار</label><label class="publish-toggle"><input id="custom-page-show-nav" type="checkbox" checked> إظهار الصفحة في القائمة العلوية</label></div>
 <div class="custom-page-blocks-heading"><div><h3>محتويات الصفحة</h3><p class="muted">رتّب الأقسام كما تريد، وكل قسم تگدر تعدّل نصوصه وصورته وزره.</p></div>
@@ -146,5 +146,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-28"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-29"></script>
 </body></html>

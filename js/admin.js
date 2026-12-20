@@ -13,10 +13,10 @@ function csvCell(v){var s=String(v==null?'':v).replace(/\r?\n/g,' ');if(/^[=+@-]
 function exportCsv(rows){var heads=['رقم الطلب','تاريخ الاستلام','الاسم','الهاتف','البريد','الخدمة','التخصص','العنوان','الوصف','الرقم الجامعي','المرحلة والشعبة','نوع الدراسة','الإضافات المطلوبة','البرنامج','الموعد','الحالة','ملاحظات الإدارة'];var data=rows.map(function(r){return [r.request_number,r.created_at,r.customer_name,r.phone,r.email,services[r.service_type]||r.service_type,r.academic_specialization,r.request_title,r.description,r.university_id,r.student_section,r.study_type,r.custom_requirements,r.software,r.deadline,labels[r.status]||r.status,r.admin_notes]});var csv='\uFEFF'+[heads].concat(data).map(function(row){return row.map(csvCell).join(',')}).join('\r\n');var blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ep-services-requests-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
 
 function stats(rows){var total=rows.length, fresh=rows.filter(x=>x.status==='new').length, active=rows.filter(x=>['reviewing','accepted','in_progress','waiting_customer'].includes(x.status)).length, done=rows.filter(x=>x.status==='completed').length;$('stats').innerHTML=[['كل الطلبات',total],['جديدة',fresh],['قيد المتابعة',active],['مكتملة',done]].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')}
-function filteredRows(){var q=$('search').value.trim().toLowerCase(),st=$('status-filter').value,sv=$('service-filter').value;return current.filter(function(r){return(!st||r.status===st)&&(!sv||r.service_type===sv)&&(!q||[r.request_number,r.customer_name,r.phone,r.email,r.request_title,r.academic_specialization,r.description,r.software,r.admin_notes,r.university_id,r.student_section,r.custom_requirements].join(' ').toLowerCase().includes(q))})}
+function filteredRows(){var q=$('search').value.trim().toLowerCase(),st=$('status-filter').value,sv=$('service-filter').value;return current.filter(function(r){return r.status!=='completed'&&(!st||r.status===st)&&(!sv||r.service_type===sv)&&(!q||[r.request_number,r.customer_name,r.phone,r.email,r.request_title,r.academic_specialization,r.description,r.software,r.admin_notes,r.university_id,r.student_section,r.custom_requirements].join(' ').toLowerCase().includes(q))})}
 function render(){
 var rows=filteredRows();
-$('result-count').textContent='عرض '+rows.length+' من '+current.length+' طلب';
+$('result-count').textContent='عرض '+rows.length+' من '+current.filter(function(x){return x.status!=='completed'}).length+' طلب غير مكتمل';
 if(!rows.length){$('request-list').innerHTML='<div class="empty">لا توجد طلبات مطابقة حالياً.</div>';return}
 $('request-list').innerHTML=rows.map(function(r){
 var options=Object.keys(labels).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+labels[k]+'</option>'}).join('');
@@ -29,7 +29,34 @@ async function load(){
 msg('dash-message','جارٍ تحميل الطلبات…');
 var res=await client.from('service_requests').select('*,request_files(*)').order('created_at',{ascending:false}).limit(200);
 if(res.error){msg('dash-message','تعذر تحميل الطلبات: '+res.error.message);return}
-current=res.data||[];stats(current);render();msg('dash-message','');
+current=res.data||[];stats(current);render();await loadCompletedWorks();msg('dash-message','');
+}
+
+var completedRegistry=[];
+function completedSearchRows(){
+ var q=$('search').value.trim().toLowerCase(),sv=$('service-filter').value;
+ return current.filter(function(r){return r.status==='completed'&&(!sv||r.service_type===sv)&&(!q||[r.request_number,r.customer_name,r.phone,r.email,r.request_title,r.academic_specialization,r.description,r.admin_notes].join(' ').toLowerCase().includes(q));});
+}
+async function loadCompletedWorks(){
+ var root=$('completed-list'),rows=current.filter(function(r){return r.status==='completed';});
+ msg('completed-message','جارٍ تحميل سجل الأعمال المكتملة…');
+ if(!rows.length){completedRegistry=[];root.innerHTML='<div class="empty">لا توجد أعمال مكتملة حتى الآن.</div>';$('completed-count').textContent='0 عمل مكتمل';msg('completed-message','');return;}
+ var ids=rows.map(function(r){return r.id;});
+ var wr=await client.from('work_registry').select('id,registry_number,title,service_request_id,created_at').in('service_request_id',ids);
+ if(wr.error){completedRegistry=[];msg('completed-message','تعذر تحميل أرقام توثيق الأعمال: '+wr.error.message);}
+ else{completedRegistry=wr.data||[];msg('completed-message','');}
+ renderCompletedWorks();
+}
+function renderCompletedWorks(){
+ var rows=completedSearchRows(),root=$('completed-list');
+ $('completed-count').textContent='عرض '+rows.length+' من '+current.filter(function(r){return r.status==='completed';}).length+' عمل مكتمل';
+ if(!rows.length){root.innerHTML='<div class="empty">لا توجد أعمال مكتملة مطابقة للبحث.</div>';return;}
+ root.innerHTML=rows.map(function(r){
+  var work=completedRegistry.find(function(w){return w.service_request_id===r.id;});
+  var files=(r.request_files||[]).map(function(f){return '<a href="#" data-file="'+escapeHtml(f.storage_path)+'" data-name="'+escapeHtml(f.original_name)+'">'+escapeHtml(f.original_name)+'</a>';}).join('');
+  var ref=work?'رقم العمل: EP-W-'+String(work.registry_number).padStart(6,'0'):'رقم التوثيق: بانتظار التسجيل';
+  return '<article class="request completed-request"><div class="request-top"><div><div class="meta request-number">'+ref+'</div><h2>'+escapeHtml(r.request_title)+'</h2><div class="meta">رقم الطلب: '+escapeHtml(r.request_number==null?'—':r.request_number)+' · '+escapeHtml(r.customer_name)+' · '+escapeHtml(r.phone)+' · أُنجز في: '+date(work?work.created_at:(r.updated_at||r.created_at))+'</div></div><span class="pill completed">مكتمل</span></div><div class="details">'+escapeHtml(services[r.service_type]||r.service_type)+' · '+escapeHtml(r.academic_specialization)+'\\n'+escapeHtml(r.description)+'</div>'+(r.admin_notes?'<div class="meta">ملاحظات الإدارة: '+escapeHtml(r.admin_notes)+'</div>':'')+(files?'<div class="files">'+files+'</div>':'')+'</article>';
+ }).join('');
 }
 var reportRows=[];
 function reportVal(id){return $(id).value.trim()}
@@ -94,7 +121,7 @@ show('dashboard');await load();await loadReports();
 }
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};
-$('refresh').onclick=load;$('search').oninput=render;$('status-filter').onchange=render;$('service-filter').onchange=render;
+$('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-refresh').onclick=load;
 $('export').onclick=function(){var rows=filteredRows();if(!rows.length){msg('dash-message','لا توجد طلبات لتصديرها.');return}exportCsv(rows);msg('dash-message','تم تجهيز ملف CSV للطلبات الظاهرة حسب البحث والتصفية.')};
 async function ensureCompletedWork(requestId,requestRow){
 var userResult=await client.auth.getUser();

@@ -91,12 +91,12 @@
     }
   } catch (e) { db = null; }
 
-  function buildMessage(t, el, requestId, uploadErrors) {
+  function buildMessage(t, el, requestNumber, uploadErrors) {
     var l = t.f.l, sv = svc(t, el.service.value), names = Array.prototype.map.call(el.files.files, function (x) { return x.name; });
     var v = function (n) { return el[n].value.trim() || t.f.none; };
     return [t.f.mh, '', l.name + ': ' + v('name'), l.phone + ': ' + v('phone'), l.email.replace(/ \(.*\)/, '') + ': ' + v('email'), l.service + ': ' + sv.t,
       l.spec + ': ' + v('spec'), l.title + ': ' + v('title'), l.desc + ': ' + v('desc'), l.soft.replace(/ \(.*\)/, '') + ': ' + v('soft'), l.date + ': ' + v('date'),
-      (lang === 'ar' ? 'رقم الطلب' : 'Request reference') + ': ' + (requestId || (lang === 'ar' ? 'لم يُحفظ بعد' : 'Not saved')),
+      (lang === 'ar' ? 'رقم الطلب' : 'Request reference') + ': ' + (requestNumber != null ? String(requestNumber) : (lang === 'ar' ? 'سيظهر في مركز الطلبات' : 'Available in the request center')),
       t.f.mf + ': ' + (names.length ? names.join(', ') : t.f.none),
       uploadErrors && uploadErrors.length ? (lang === 'ar' ? 'تعذر رفع بعض الملفات: ' : 'Some files could not be uploaded: ') + uploadErrors.join(', ') : ''].filter(Boolean).join('\n');
   }
@@ -149,7 +149,7 @@
       if (first) { first.focus(); return; }
 
       var status = document.getElementById('st'), button = form.querySelector('[type="submit"]');
-      var requestId = makeId(), files = Array.prototype.slice.call(fi.files), uploadErrors = [];
+      var requestId = makeId(), requestNumber = null, files = Array.prototype.slice.call(fi.files), uploadErrors = [];
       var data = {
         id: requestId, customer_name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(),
         email: form.elements.email.value.trim() || null, service_type: form.elements.service.value,
@@ -164,6 +164,8 @@
         try {
           var saved = await db.from('service_requests').insert(data);
           if (saved.error) throw new Error(saved.error.message);
+          var numberResult = await db.rpc('ep_get_request_number', { p_request_id: requestId });
+          if (!numberResult.error && numberResult.data != null) requestNumber = numberResult.data;
           for (var i = 0; i < files.length; i++) {
             var file = files[i], path = requestId + '/' + makeId() + '_' + safeFileName(file.name);
             var uploaded = await db.storage.from('ep-request-files').upload(path, file, { cacheControl: '3600', upsert: false, contentType: fileMime(file) });
@@ -184,7 +186,7 @@
       } else {
         status.textContent = lang === 'ar' ? 'الاتصال بقاعدة البيانات غير متاح حالياً؛ سيُرسل الطلب عبر واتساب فقط.' : 'Database connection is unavailable; the request will be sent through WhatsApp only.';
       }
-      var message = buildMessage(t, form.elements, db ? requestId : null, uploadErrors);
+      var message = buildMessage(t, form.elements, requestNumber, uploadErrors);
       if (uploadErrors.length) {
         status.textContent = (lang === 'ar' ? 'حُفظ الطلب، لكن فشل رفع/تسجيل الملف. التفاصيل: ' : 'Request saved, but file upload/registration failed. Details: ') + uploadErrors.join('؛ ') + (lang === 'ar' ? ' — لم نفقد الطلب. أرسل الملف يدوياً عبر واتساب من الرابط أدناه.' : ' — Your request is safe. Send the file manually through WhatsApp using the link below.');
         var waLink = document.createElement('a');

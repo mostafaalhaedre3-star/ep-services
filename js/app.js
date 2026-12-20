@@ -167,12 +167,12 @@
           for (var i = 0; i < files.length; i++) {
             var file = files[i], path = requestId + '/' + makeId() + '_' + safeFileName(file.name);
             var uploaded = await db.storage.from('ep-request-files').upload(path, file, { cacheControl: '3600', upsert: false, contentType: fileMime(file) });
-            if (uploaded.error) { uploadErrors.push(file.name + ' (' + uploaded.error.message + ')'); continue; }
+            if (uploaded.error) { uploadErrors.push(file.name + ' (Storage: ' + uploaded.error.message + ')'); continue; }
             var meta = await db.from('request_files').insert({
               request_id: requestId, storage_path: path, original_name: file.name,
               mime_type: fileMime(file), size_bytes: file.size
             });
-            if (meta.error) uploadErrors.push(file.name + ' (' + meta.error.message + ')');
+            if (meta.error) uploadErrors.push(file.name + ' (file record: ' + meta.error.message + ')');
           }
         } catch (err) {
           status.textContent = (lang === 'ar' ? 'تعذر حفظ الطلب أو الاتصال بالخادم: ' : 'Could not save the request or reach the server: ') + (err && err.message ? err.message : 'Network error') + (lang === 'ar' ? ' حاول مرة أخرى.' : ' Please try again.');
@@ -185,6 +185,17 @@
         status.textContent = lang === 'ar' ? 'الاتصال بقاعدة البيانات غير متاح حالياً؛ سيُرسل الطلب عبر واتساب فقط.' : 'Database connection is unavailable; the request will be sent through WhatsApp only.';
       }
       var message = buildMessage(t, form.elements, db ? requestId : null, uploadErrors);
+      if (uploadErrors.length) {
+        status.textContent = (lang === 'ar' ? 'حُفظ الطلب، لكن فشل رفع/تسجيل الملف. التفاصيل: ' : 'Request saved, but file upload/registration failed. Details: ') + uploadErrors.join('؛ ') + (lang === 'ar' ? ' — لم نفقد الطلب. أرسل الملف يدوياً عبر واتساب من الرابط أدناه.' : ' — Your request is safe. Send the file manually through WhatsApp using the link below.');
+        var waLink = document.createElement('a');
+        waLink.href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(message);
+        waLink.target = '_blank'; waLink.rel = 'noopener';
+        waLink.textContent = lang === 'ar' ? 'متابعة الطلب وإرسال الملف عبر واتساب' : 'Continue and send the file via WhatsApp';
+        status.appendChild(document.createElement('br'));
+        status.appendChild(waLink);
+        button.disabled = true;
+        return;
+      }
       window.location.href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(message);
     };
   }

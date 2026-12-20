@@ -42,6 +42,13 @@ EP Services is an independent academic and engineering services platform connect
 - Give educators/partners explicit publishing permissions and attribution controls.
 - Add audit history for material changes and publication events.
 
+### Work registry and rights verification
+- Keep registration records private by default and separate from public verification.
+- Capture explicit, scoped consent before publishing attribution or work metadata.
+- Maintain append-only audit events and per-version history; never expose student identifiers or private deliverables.
+- Treat timestamps and hashes as supporting evidence, not as legal registration or conclusive proof of authorship.
+- Require reviewed RLS, private storage, abuse controls, and a human dispute-review process before release. See [RIGHTS-REGISTRY-SPEC.md](RIGHTS-REGISTRY-SPEC.md).
+
 ### Engineering learning tools
 - Prioritize tools with clear educational value: calculators, reference sheets, guided simulations, and explainers.
 - Label assumptions, units, limitations, and source references.

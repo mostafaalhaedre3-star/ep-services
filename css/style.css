@@ -87,3 +87,5 @@ input[type=file]{padding:9px;background:#fff}
 .skip-link{position:fixed;z-index:100;top:8px;inset-inline-start:8px;padding:8px 14px;background:#fff;color:var(--navy);border:2px solid var(--steel);border-radius:8px;transform:translateY(-160%);transition:transform .15s ease}
 .skip-link:focus{transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.ep-editable{cursor:pointer;outline:1px dashed rgba(79,116,145,.58);outline-offset:3px;border-radius:2px}.ep-editable:hover{outline:2px solid #587c98;background:rgba(110,145,170,.08)}

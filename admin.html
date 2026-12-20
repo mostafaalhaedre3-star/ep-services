@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261220-29">
+<link rel="stylesheet" href="css/admin.css?v=20261220-30">
 </head>
 <body>
 <header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -69,7 +69,7 @@
 <label>عنوان العمل<input id="wk-title" required maxlength="180"></label>
 <label>التصنيف<select id="wk-category"><option value="0">تقارير أكاديمية</option><option value="1">مشاريع كهربائية</option><option value="2">مشاريع إلكترونية</option><option value="3">محاكاة هندسية</option><option value="4">تصاميم فنية</option></select></label>
 <label class="wide">وصف العمل<textarea id="wk-description" rows="4" maxlength="3000"></textarea></label>
-<label class="wide">رابط صورة العمل (HTTPS)<input id="wk-image" type="url" maxlength="1000" placeholder="https://..."></label>
+<label class="wide">رفع صورة العمل من جهازك (PNG / JPG / WEBP)<input id="wk-image-file" type="file" accept="image/png,image/jpeg,image/webp"><small>اختياري، بحد أقصى 8MB. ستظهر الصورة للطلاب عند نشر العمل.</small></label><label class="wide">أو رابط صورة خارجي (HTTPS)<input id="wk-image" type="url" maxlength="1000" placeholder="https://..."></label>
 <label>ترتيب العرض<input id="wk-sort" type="number" value="0"></label>
 </div>
 <label class="publish-toggle"><input id="wk-published" type="checkbox"> منشور في الموقع</label>
@@ -82,5 +82,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/admin.js?v=20261220-31"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/admin.js?v=20261220-32"></script>
 </body></html>

@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261221-22">
+<link rel="stylesheet" href="css/admin.css?v=20261221-23">
 </head>
 <body>
 <header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -17,7 +17,7 @@
 <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
 <section id="dashboard" hidden>
 <div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1 id="dashboard-view-title">الطلبات الحالية</h1><p id="dashboard-view-subtitle" class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><div class="welcome-actions"><a class="secondary" href="./index.html" target="_blank" rel="noopener">فتح الموقع</a><button id="refresh" class="secondary">تحديث الطلبات</button></div></div>
-<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">الصفحات الجديدة</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
+<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">صفحات الموقع</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
 <div id="dashboard-workspace" class="dashboard-workspace"><div class="dashboard-main-views">
 <div id="requests-view">
 <div class="stats" id="stats"></div>
@@ -80,9 +80,9 @@
 <div id="portfolio-list" class="catalog-list"><div class="empty">لا توجد أعمال مضافة بعد.</div></div>
 </section>
 <section id="pages-view" class="catalog-admin" hidden aria-labelledby="pages-heading">
-<div class="catalog-heading"><div><h2 id="pages-heading">منشئ صفحات الموقع</h2><p class="muted">أنشئ صفحات جديدة وصمّم أقسامها، ثم عاينها وانشرها برابط مستقل.</p></div><button id="new-custom-page" class="secondary" type="button">إنشاء صفحة جديدة</button></div>
+<div class="catalog-heading"><div><h2 id="pages-heading">صفحات الموقع</h2><p class="muted">كل صفحات الموقع في مكان واحد. اختر أي صفحة للدخول إلى محرر محتواها ومعاينتها، أو أنشئ صفحة جديدة بتصميم مستقل.</p></div><button id="new-custom-page" class="secondary" type="button">إنشاء صفحة جديدة</button></div>
 <div class="pages-builder-layout">
-<div class="custom-pages-column"><h3>صفحاتك</h3><div id="custom-pages-list" class="catalog-list"><div class="empty">جارٍ تحميل الصفحات…</div></div></div>
+<div class="custom-pages-column"><h3>كل الصفحات</h3><label class="site-pages-search">بحث في صفحات الموقع<input id="site-pages-search" type="search" placeholder="ابحث باسم الصفحة أو نوعها..." autocomplete="off"></label><div id="custom-pages-list" class="catalog-list"><div class="empty">جارٍ تحميل الصفحات…</div></div></div>
 <form id="custom-page-form" class="report-editor custom-page-form" hidden>
 <div class="custom-page-form-heading"><div><h3 id="custom-page-form-title">إنشاء صفحة</h3><p class="muted">عدّل التفاصيل وأضف الأقسام التي تريدها. تظهر تغييراتك في المعاينة.</p></div><button id="cancel-custom-page" class="secondary" type="button">إغلاق</button></div>
 <input id="custom-page-id" type="hidden">
@@ -101,7 +101,7 @@
 </div>
 </section>
 <section id="content-view" class="catalog-admin" hidden aria-labelledby="content-heading">
-<div class="catalog-heading"><div><h2 id="content-heading">محرر الموقع المرئي</h2><p class="muted">عدّل المحتوى وشاهد النتيجة فوراً. اضغط على أي نص في المعاينة للانتقال إلى الحقل المسؤول عنه.</p></div><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div>
+<div class="catalog-heading"><div><h2 id="content-heading">محرر الموقع المرئي</h2><p id="content-heading-description" class="muted">عدّل المحتوى وشاهد النتيجة فوراً. اضغط على أي نص في المعاينة للانتقال إلى الحقل المسؤول عنه.</p></div><div class="content-heading-actions"><button id="content-back-to-pages" class="secondary" type="button" hidden>العودة إلى صفحات الموقع</button><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div></div>
 <div class="content-studio"><div class="content-editor-column">
 <nav class="content-mode-tabs" aria-label="أدوات تحرير الموقع"><button id="content-mode-text" class="content-mode-tab active" type="button" aria-pressed="true">تحرير محتوى الصفحات</button><button id="content-mode-settings" class="content-mode-tab" type="button" aria-pressed="false">الهوية والإعدادات</button></nav>
 <div id="content-text-mode">
@@ -136,7 +136,7 @@
 </section>
 </div><aside id="site-preview-panel" class="content-preview-column">
 <div class="preview-toolbar"><div class="preview-title"><div><b>معاينة مباشرة</b><small>تبقى ظاهرة أثناء التنقل بين أقسام الإدارة</small></div><button id="preview-collapse" class="secondary" type="button" aria-expanded="true">تصغير</button></div><div class="preview-controls">
-<select id="content-preview-route" aria-label="الصفحة المعروضة"><option value="home">الرئيسية</option><option value="about">من نحن</option><option value="services">خدماتنا</option><option value="service/reports">تفاصيل خدمة التقارير</option><option value="portfolio">أعمالنا</option><option value="reports">مكتبة التقارير</option><option value="request">نموذج الطلب</option><option value="contact">التواصل</option><option value="faq">الأسئلة الشائعة</option><option value="privacy">الخصوصية</option><option value="terms">الشروط</option></select>
+<select id="content-preview-route" aria-label="الصفحة المعروضة"><option value="home">الرئيسية</option><option value="about">من نحن</option><option value="services">خدماتنا</option><option value="service/reports">تفاصيل خدمة التقارير</option><option value="report-order">طلب نسخة من تقرير</option><option value="portfolio">أعمالنا</option><option value="reports">مكتبة التقارير</option><option value="request">نموذج الطلب</option><option value="contact">التواصل</option><option value="faq">الأسئلة الشائعة</option><option value="privacy">الخصوصية</option><option value="terms">الشروط</option></select>
 <button id="preview-desktop" class="secondary active" type="button">سطح المكتب</button><button id="preview-mobile" class="secondary" type="button">الهاتف</button></div></div>
 <div class="preview-note">معاينة إدارية فقط. اضغط على النصوص المحددة لفتح حقل تعديلها. لا يُنشر شيء قبل الحفظ.</div>
 <div id="preview-frame-wrap"><iframe id="content-preview-frame" title="معاينة الموقع"></iframe></div>
@@ -146,5 +146,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-25"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-26"></script>
 </body></html>

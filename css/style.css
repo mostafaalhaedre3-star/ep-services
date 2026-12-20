@@ -265,3 +265,5 @@ footer p{margin:4px 0}
  html{scroll-behavior:auto!important}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
+
+@supports(padding:max(0px)){footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}#top{inset-block-end:max(14px,calc(env(safe-area-inset-bottom) + 10px))}}

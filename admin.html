@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261220-10">
+<link rel="stylesheet" href="css/admin.css?v=20261220-16">
 </head>
 <body>
 <header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -20,9 +20,38 @@
 <div class="stats" id="stats"></div>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث برقم الطلب أو الاسم أو الهاتف أو البريد أو العنوان" aria-label="البحث في الطلبات"><select id="status-filter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="new">جديد</option><option value="reviewing">قيد المراجعة</option><option value="waiting_customer">بانتظار العميل</option><option value="accepted">مقبول</option><option value="in_progress">قيد التنفيذ</option><option value="completed">مكتمل</option><option value="rejected">مرفوض</option></select><select id="service-filter" aria-label="تصفية حسب الخدمة"><option value="">كل الخدمات</option><option value="reports">تقارير وبحوث</option><option value="projects">مشاريع تخرج</option><option value="sim">محاكاة وتصميم</option><option value="courses">دورات وتدريب</option></select><button id="export" class="secondary" type="button">تصدير CSV</button></div>
 <p id="result-count" class="result-count" role="status" aria-live="polite"></p><div id="request-list" class="request-list"></div><p id="dash-message" class="message" role="status"></p>
+<section class="catalog-admin">
+<div class="catalog-heading"><div><h2>مكتبة التقارير الجاهزة</h2><p class="muted">أضف مواضيع التقارير وحدد بياناتها وسعرها الأساسي، ثم انشرها للطلاب.</p></div><button id="new-report" class="secondary" type="button">إضافة تقرير جديد</button></div>
+<form id="report-form" class="report-editor" hidden>
+<input type="hidden" id="report-id">
+<div class="editor-grid">
+<label>عنوان التقرير<input id="rp-title" required maxlength="180"></label>
+<label>الرابط المختصر (Slug)<input id="rp-slug" required maxlength="100" placeholder="example-report"></label>
+<label>الجامعة<input id="rp-university" maxlength="160"></label>
+<label>الكلية<input id="rp-college" maxlength="160"></label>
+<label>القسم<input id="rp-department" maxlength="160"></label>
+<label>المادة<input id="rp-course" maxlength="160"></label>
+<label>اسم التدريسي<input id="rp-lecturer" maxlength="160"></label>
+<label>المرحلة<input id="rp-stage" maxlength="80"></label>
+<label>عدد الصفحات<input id="rp-pages" type="number" min="1" max="500"></label>
+<label>السعر الأساسي<input id="rp-price" type="number" min="0" step="0.01" required value="0"></label>
+<label>العملة<select id="rp-currency"><option value="IQD">دينار عراقي</option><option value="USD">دولار</option></select></label>
+<label>لغة التقرير<select id="rp-language"><option value="Arabic">عربي</option><option value="English">إنكليزي</option><option value="Both">عربي وإنكليزي</option></select></label>
+<label>مدة التجهيز التقديرية (يوم)<input id="rp-days" type="number" min="1" max="90"></label>
+<label>ترتيب العرض<input id="rp-sort" type="number" value="0"></label>
+<label class="wide">رابط صورة المعاينة (اختياري)<input id="rp-image" type="url" maxlength="1000"></label>
+<label class="wide">وصف التقرير<textarea id="rp-description" rows="3" maxlength="3000"></textarea></label>
+<label class="wide">المحتويات / المحاور<textarea id="rp-outline" rows="5" maxlength="5000"></textarea></label>
+</div>
+<label class="publish-toggle"><input id="rp-published" type="checkbox"> منشور للطلاب</label>
+<div class="row"><button class="primary editor-save" type="submit">حفظ التقرير</button><button id="cancel-report" class="secondary" type="button">إلغاء</button></div>
+<p id="report-message" class="message" role="status"></p>
+</form>
+<div id="catalog-list" class="catalog-list"><div class="empty">سيظهر هنا ما تضيفه من تقارير.</div></div>
+</section>
 </section>
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-10"></script><script src="js/admin.js?v=20261220-10"></script>
+<script src="js/admin-config.js?v=20261220-16"></script><script src="js/admin.js?v=20261220-16"></script>
 </body></html>

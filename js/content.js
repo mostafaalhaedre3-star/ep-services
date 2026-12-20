@@ -2,7 +2,7 @@
 window.EP_CONTENT = {
 ar: {
  dir: 'rtl', other: 'English', tag: 'معك في كل خطوة نحو التميز الهندسي.',
- nav: { home: 'الرئيسية', about: 'من نحن', services: 'خدماتنا', portfolio: 'أعمالنا', request: 'قدّم طلبك', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة' },
+ nav: { home: 'الرئيسية', about: 'من نحن', services: 'خدماتنا', reports: 'مكتبة التقارير', portfolio: 'أعمالنا', request: 'قدّم طلبك', contact: 'تواصل معنا', faq: 'الأسئلة الشائعة' },
  hero: { h: 'نحوّل أفكارك إلى إنجاز.', s: 'خدمات أكاديمية وهندسية منظمة، من الفكرة إلى التنفيذ.', b1: 'استكشف خدماتنا', b2: 'قدّم طلبك' },
  intro: { h: 'عن EP Services', p: 'منصة خدمات أكاديمية وهندسية تقدّم دعمًا منظمًا ومهنيًا في البحوث الأكاديمية، ومشاريع الهندسة الكهربائية والإلكترونية، والمحاكاة الهندسية، والتدريب التقني. نهدف إلى تحويل الأفكار والمتطلبات إلى عمل منظم واحترافي.' },
  why: { h: 'لماذا EP Services', i: [['تنظيم ووضوح', 'نطاق العمل والمتطلبات تُحدَّد قبل البدء.'], ['مراجعة أولية', 'نراجع كل طلب لتحديد إمكانية تنفيذه وتوفّر الخدمة.'], ['إشراف مختص', 'المشاريع الهندسية تُنفَّذ بإشراف مهندس مختص.'], ['تواصل مباشر', 'تتابع طلبك مباشرة عبر واتساب.']] },
@@ -29,7 +29,7 @@ ar: {
 },
 en: {
  dir: 'ltr', other: 'العربية', tag: 'Academic & Engineering Services',
- nav: { home: 'Home', about: 'About Us', services: 'Services', portfolio: 'Our Work', request: 'Request', contact: 'Contact', faq: 'FAQ' },
+ nav: { home: 'Home', about: 'About Us', services: 'Services', reports: 'Reports Library', portfolio: 'Our Work', request: 'Request', contact: 'Contact', faq: 'FAQ' },
  hero: { h: 'Turning Ideas Into Achievement.', s: 'Professional academic and engineering services, from concept to execution.', b1: 'Explore Our Services', b2: 'Submit a Request' },
  intro: { h: 'About EP Services', p: 'An academic and engineering services platform offering organized, professional support in academic research, electrical and electronics engineering projects, engineering simulation, and technical training. We turn ideas and requirements into structured, professional work.' },
  why: { h: 'Why EP Services', i: [['Organized and clear', 'Scope and requirements are defined before work starts.'], ['Initial review', 'Every request is reviewed for feasibility and availability.'], ['Specialist supervision', 'Engineering projects are handled under a specialized engineer.'], ['Direct contact', 'Follow your request directly on WhatsApp.']] },

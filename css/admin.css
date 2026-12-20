@@ -147,3 +147,9 @@ button:disabled{opacity:.6;cursor:wait}
 .content-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .content-heading-actions label{display:flex;align-items:center;gap:8px}
 @media(max-width:680px){.content-heading-actions{width:100%;align-items:stretch;flex-direction:column}.content-heading-actions label{justify-content:space-between}.site-page-item .catalog-actions button{flex:1}}
+
+/* Hierarchy cues inside the Pages directory */
+.custom-page-nested{margin-inline-start:clamp(12px,calc(var(--page-depth,1)*24px),56px);border-inline-start:3px solid var(--steel);background:rgba(120,147,170,.045)}
+.custom-page-item .meta{line-height:1.8}
+#custom-page-parent-wrap[hidden]{display:none}
+.site-page-item+.custom-page-nested{margin-top:-2px}

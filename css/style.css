@@ -95,3 +95,5 @@ input[type=file]{padding:9px;background:#fff}
 .custom-page-hero:after{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:34px 34px}
 .custom-page-hero .w{position:relative;z-index:1}.custom-page-hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.25;margin:12px 0}.custom-page-hero p{max-width:760px;color:#e2e8ef;font-size:1.08rem}.custom-page-kicker{color:var(--silver);font-size:.85rem;font-weight:700;letter-spacing:.04em}
 .custom-page-image{display:block;width:100%;max-height:620px;object-fit:cover;border-radius:var(--r);margin:16px auto}.custom-page-features .grid{margin-top:18px}.custom-page-features .box{height:100%}.custom-page-cta .w{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.custom-page-cta h2,.custom-page-cta p{margin:0}
+
+.custom-page-hero .btn{margin-top:12px}.custom-page-hero .ep-editable{color:inherit}

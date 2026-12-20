@@ -5,7 +5,7 @@ var $=function(id){return document.getElementById(id)};
 var labels={new:'جديد',reviewing:'قيد المراجعة',waiting_customer:'بانتظار العميل',accepted:'مقبول',in_progress:'قيد التنفيذ',completed:'مكتمل',rejected:'مرفوض'};
 var services={reports:'تقارير وبحوث',projects:'مشاريع تخرج',sim:'محاكاة وتصميم',courses:'دورات وتدريب'};
 function show(id){['setup','login','dashboard'].forEach(function(x){$(x).hidden=x!==id});$('logout').hidden=id!=='dashboard'}
-function showAdminView(view){var completed=view==='completed';$('requests-view').hidden=completed;$('completed-view').hidden=!completed;$('tab-requests').classList.toggle('active',!completed);$('tab-completed').classList.toggle('active',completed);$('tab-requests').setAttribute('aria-pressed',String(!completed));$('tab-completed').setAttribute('aria-pressed',String(completed));}
+function showAdminView(view){var requests=view==='requests',completed=view==='completed',reports=view==='reports';$('requests-view').hidden=!requests;$('completed-view').hidden=!completed;$('reports-view').hidden=!reports;[['tab-requests',requests],['tab-completed',completed],['tab-reports',reports]].forEach(function(x){$(x[0]).classList.toggle('active',x[1]);$(x[0]).setAttribute('aria-pressed',String(x[1]));});}
 function msg(id,s){$(id).textContent=s||''}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function date(s){return s?new Date(s).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):'—'}
@@ -130,7 +130,7 @@ if(r.error){tab.close();msg('completed-message','تعذر فتح الملف: '+r
 tab.location.href=r.data.signedUrl;
 });
 $('completed-refresh').onclick=load;
-$('tab-requests').onclick=function(){showAdminView('requests')};$('tab-completed').onclick=function(){showAdminView('completed')};
+$('tab-requests').onclick=function(){showAdminView('requests')};$('tab-completed').onclick=function(){showAdminView('completed')};$('tab-reports').onclick=function(){showAdminView('reports')};
 $('export').onclick=function(){var rows=filteredRows();if(!rows.length){msg('dash-message','لا توجد طلبات لتصديرها.');return}exportCsv(rows);msg('dash-message','تم تجهيز ملف CSV للطلبات الظاهرة حسب البحث والتصفية.')};
 async function ensureCompletedWork(requestId,requestRow){
 var userResult=await client.auth.getUser();

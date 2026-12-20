@@ -30,6 +30,7 @@
         '<section class="sec alt"><div class="w"><h2>' + t.nav.services + '</h2>' + cards(t) + '</div></section>' +
         '<section class="sec"><div class="w"><h2>' + t.why.h + '</h2><div class="grid">' + t.why.i.map(box).join('') + '</div></div></section>' +
         '<section class="sec alt"><div class="w"><h2>' + t.flow.h + '</h2>' + steps(t.flow.s) + '</div></section>' +
+        '<section class="sec"><div class="w"><h2>' + t.preflight.h + '</h2><div class="grid">' + t.preflight.i.map(box).join('') + '</div><p class="policy-links"><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a><span aria-hidden="true"> · </span><a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p></div></section>' +
         '<section class="cta"><div class="w"><h2>' + t.cta.h + '</h2><p>' + t.cta.p + '</p><a class="btn" href="#/request">' + t.hero.b2 + '</a></div></section>';
     },
     about: function (t) {

@@ -76,6 +76,43 @@
       return '<section class="sec"><div class="w narrow"><h1>' + c.h + '</h1><p>' + c.p + '</p><div class="row"><a class="btn" href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">' + c.wa + '</a>' + tg + '<a class="btn ghost" href="#/request">' + c.req + '</a></div>' +
         '<p dir="ltr" class="num">' + CFG.phoneDisplay + '</p>' + (soc ? '<h2>' + c.soc + '</h2><div class="row">' + soc + '</div>' : '') + '</div></section>';
     },
+
+    privacy: function (t) {
+      var ar = lang === 'ar', title = ar ? 'سياسة الخصوصية' : 'Privacy Policy';
+      var intro = ar ? 'نوضح البيانات التي تُجمع عند تقديم طلب خدمة وكيفية استخدامها وحمايتها.' : 'This page explains what information is collected when you submit a service request and how it is used and protected.';
+      var sections = ar ? [
+        ['البيانات التي تقدمها', 'قد نجمع الاسم ورقم الهاتف والبريد الإلكتروني الاختياري والتخصص ونوع الخدمة والعنوان والوصف والموعد النهائي والملفات التي تختار إرفاقها.'],
+        ['استخدام البيانات', 'تُستخدم البيانات لمراجعة طلبك والتواصل معك وتحديد نطاق الخدمة والموعد والتكلفة وإدارة الطلب.'],
+        ['التخزين والحماية', 'تُحفظ الطلبات في قاعدة بيانات مخصصة، وتُرفع المرفقات إلى مساحة تخزين خاصة. الوصول الإداري مخصص للحسابات المخوّلة. لا ترفع كلمات مرور أو بيانات مصرفية أو معلومات شديدة الحساسية.'],
+        ['واتساب والخدمات الخارجية', 'قد يفتح الموقع واتساب برسالة جهزها النموذج، ولا تُرسل الرسالة إلا عند إتمامك الإرسال داخل واتساب. يخضع استخدام واتساب لسياسة الخصوصية وشروط Meta. كما يستخدم الموقع خدمات استضافة وخطوط ويب ومكتبات تقنية خارجية.'],
+        ['الاحتفاظ وطلبات الخصوصية', 'نحتفظ بالبيانات ما دام ذلك ضروريًا لمراجعة الطلب وإدارته. لطلب تصحيح بياناتك أو الاستفسار عن حذفها، تواصل معنا عبر واتساب مع ذكر رقم الطلب إن توفر.']
+      ] : [
+        ['Information you provide', 'We may collect your name, phone number, optional email, academic specialization, service type, title, description, deadline, and files you choose to attach.'],
+        ['How information is used', 'Information is used to review your request, contact you, define the service scope, timing and cost, and manage the request.'],
+        ['Storage and protection', 'Requests are stored in a dedicated database and attachments are uploaded to private storage. Administrative access is limited to authorized accounts. Do not upload passwords, banking details, or highly sensitive information.'],
+        ['WhatsApp and third-party services', 'The site may open WhatsApp with a message prepared by the form. The message is not sent until you choose to send it in WhatsApp. WhatsApp is subject to Meta terms and privacy policy. The site also uses hosting, web-font, and technical library providers.'],
+        ['Retention and privacy requests', 'Information is retained as needed to review and manage requests. To request a correction or ask about deletion, contact us through WhatsApp and include your request number if available.']
+      ];
+      return '<section class="sec"><div class="w narrow"><h1>' + title + '</h1><p>' + intro + '</p>' + sections.map(function(x){return '<article class="legal-section"><h2>' + x[0] + '</h2><p>' + x[1] + '</p></article>';}).join('') + '<p class="note">' + (ar ? 'استفسارات الخصوصية: ' : 'Privacy enquiries: ') + '<a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>.</p></div></section>';
+    },
+    terms: function (t) {
+      var ar = lang === 'ar', title = ar ? 'الشروط والأحكام' : 'Terms of Service';
+      var intro = ar ? 'يرجى قراءة الشروط التالية عند استخدام الموقع أو طلب إحدى خدمات EP Services.' : 'Please review these terms when using the website or requesting an EP Services offering.';
+      var sections = ar ? [
+        ['نطاق الخدمات', 'نستقبل التقارير والبحوث الأكاديمية من مختلف التخصصات. تقتصر مشاريع التخرج والمشاريع الهندسية على الهندسة الكهربائية والإلكترونية. وتقدم المحاكاة والتصميم والتدريب بحسب التوفر.'],
+        ['مراجعة الطلب', 'إرسال النموذج لا يعني قبول الطلب أو بدء التنفيذ. نراجع المتطلبات والملفات أولًا، ثم نتفق على نطاق العمل والموعد والتكلفة قبل التأكيد.'],
+        ['مسؤولية المعلومات والملفات', 'أنت مسؤول عن دقة معلومات التواصل والمتطلبات، وعن امتلاك الحق في مشاركة الملفات والمراجع. لا ترسل مواد غير قانونية أو بيانات شخصية تخص الآخرين دون موافقتهم.'],
+        ['النزاهة الأكاديمية', 'تُقدّم الخدمات للدعم التعليمي والتوجيه الفني والتصميم والمحاكاة. تقع عليك مسؤولية الالتزام بتعليمات مؤسستك وقواعد النزاهة الأكاديمية. لا نضمن درجات أو قبولًا أو نتائج محددة.'],
+        ['التكلفة والتسليم', 'لا توجد أسعار ثابتة معلنة؛ تُحدد التكلفة والموعد ونطاق التسليم بعد مراجعة الطلب والاتفاق عليه. قد تتطلب التغييرات الجوهرية إعادة الاتفاق.']
+      ] : [
+        ['Service scope', 'Academic reports and research are accepted across disciplines. Graduation and engineering projects are limited to Electrical and Electronics Engineering. Simulation, design, and training depend on availability.'],
+        ['Request review', 'Submitting the form does not mean a request is accepted or work has started. Requirements and files are reviewed first; scope, deadline, and cost are agreed before confirmation.'],
+        ['Your information and files', 'You are responsible for accurate contact details and requirements, and for having the right to share submitted files and references. Do not submit unlawful material or another person’s personal information without permission.'],
+        ['Academic integrity', 'Services are intended for educational support, technical guidance, design, and simulation. You remain responsible for following your institution’s rules and academic-integrity requirements. No particular grade, approval, or outcome is guaranteed.'],
+        ['Fees and delivery', 'There are no fixed published prices. Cost, deadline, and deliverables are determined after reviewing and agreeing on each request. Material changes may require a revised agreement.']
+      ];
+      return '<section class="sec"><div class="w narrow"><h1>' + title + '</h1><p>' + intro + '</p>' + sections.map(function(x){return '<article class="legal-section"><h2>' + x[0] + '</h2><p>' + x[1] + '</p></article>';}).join('') + '<p class="note">' + (ar ? 'للاستفسارات: ' : 'Questions: ') + '<a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>.</p></div></section>';
+    },
     faq: function (t) {
       return '<section class="sec"><div class="w narrow"><h1>' + t.faq.h + '</h1>' + t.faq.i.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</div></section>';
     }
@@ -232,7 +269,7 @@
     nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('');
     document.getElementById('lang').textContent = t.other;
     document.getElementById('menu').setAttribute('aria-label', 'Menu');
-    document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';
+    document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a> | <a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';
     document.getElementById('top').setAttribute('aria-label', lang === 'ar' ? 'العودة للأعلى' : 'Back to top');
   }
 

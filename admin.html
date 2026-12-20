@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18212B"><title>EP Services | لوحة الإدارة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
+<main>
+<section id="setup" class="panel" hidden><div class="symbol">EP</div><h1>لوحة الإدارة جاهزة للربط</h1><p>تم تجهيز الواجهة. حتى نفعّل تسجيل الدخول والطلبات بأمان، أضف بيانات مشروع Supabase إلى ملف الإعدادات بعد إنشائه.</p><p class="muted">لن تظهر أي طلبات تجريبية أو بيانات وهمية هنا.</p></section>
+<section id="login" class="panel" hidden><div class="symbol">EP</div><h1>تسجيل دخول الإدارة</h1><p class="muted">الدخول مخصص للحسابات المضافة مسبقاً إلى قائمة مديري EP Services.</p>
+<form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
+<section id="dashboard" hidden>
+<div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1>إدارة الطلبات</h1><p class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><button id="refresh" class="secondary">تحديث القائمة</button></div>
+<div class="stats" id="stats"></div>
+<div class="toolbar"><input id="search" type="search" placeholder="ابحث بالاسم أو الهاتف أو عنوان الطلب"><select id="status-filter" aria-label="تصفية حسب الحالة"><option value="">كل الحالات</option><option value="new">جديد</option><option value="reviewing">قيد المراجعة</option><option value="waiting_customer">بانتظار العميل</option><option value="accepted">مقبول</option><option value="in_progress">قيد التنفيذ</option><option value="completed">مكتمل</option><option value="rejected">مرفوض</option></select></div>
+<div id="request-list" class="request-list"></div><p id="dash-message" class="message" role="status"></p>
+</section>
+</main>
+<footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/admin-config.js"></script><script src="js/admin.js"></script>
+</body></html>

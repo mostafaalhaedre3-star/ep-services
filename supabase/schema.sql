@@ -1,8 +1,8 @@
 -- EP Services / Supabase foundation
 -- Apply this file in Supabase SQL Editor after creating a project.
 -- Security model: anonymous visitors may create requests and upload files,
--- but cannot read requests or list/download private files. Only users explicitly
--- listed in public.admin_users can access the admin data.
+-- but cannot read requests or list/download private files. Only listed admins
+-- can access request data and private uploads.
 
 create extension if not exists pgcrypto;
 
@@ -50,13 +50,11 @@ alter table public.service_requests enable row level security;
 alter table public.request_files enable row level security;
 alter table public.admin_users enable row level security;
 
--- Admin identity lookup: users can only see their own membership row.
 drop policy if exists "Admins can read own membership" on public.admin_users;
 create policy "Admins can read own membership"
   on public.admin_users for select to authenticated
   using (user_id = (select auth.uid()));
 
--- Public request intake: insert only. No anonymous read/update/delete.
 drop policy if exists "Visitors can submit service requests" on public.service_requests;
 create policy "Visitors can submit service requests"
   on public.service_requests for insert to anon, authenticated
@@ -66,7 +64,6 @@ create policy "Visitors can submit service requests"
     and whatsapp_opened_at is null
   );
 
--- Admins can view and update requests. Status/notes are managed in dashboard.
 drop policy if exists "Admins can view service requests" on public.service_requests;
 create policy "Admins can view service requests"
   on public.service_requests for select to authenticated
@@ -84,17 +81,39 @@ create policy "Admins can update service requests"
     select 1 from public.admin_users au where au.user_id = (select auth.uid())
   ));
 
--- A narrowly scoped SECURITY DEFINER helper lets storage policies verify
--- that an upload belongs to a newly-created request without exposing request rows.
+-- Verify that a UUID folder belongs to a newly-created request without
+-- granting anonymous users permission to read the request table.
 create or replace function public.ep_request_folder_exists(folder text)
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select case
-    when folder ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+    when folder ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+    then exists (
+      select 1
+      from public.service_requests r
+      where r.id = folder::uuid
+        and r.status = 'new'
+        and r.admin_notes is null
+        and r.whatsapp_opened_at is null
+    )
+    else false
+  end;
+$$;
+
+revoke all on function public.ep_request_folder_exists(text) from public;
+grant execute on function public.ep_request_folder_exists(text) to anon, authenticated;
+
+drop policy if exists "Visitors can add file metadata" on public.request_files;
+create policy "Visitors can add file metadata"
+  on public.request_files for insert to anon, authenticated
+  with check (
+    public.ep_request_folder_exists(request_id::text)
+    and storage_path like request_id::text || '/%'
+  );
 
 drop policy if exists "Admins can view file metadata" on public.request_files;
 create policy "Admins can view file metadata"
@@ -103,7 +122,6 @@ create policy "Admins can view file metadata"
     select 1 from public.admin_users au where au.user_id = (select auth.uid())
   ));
 
--- Private bucket. Maximum file size is 20 MiB; MIME allow-list mirrors the website.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values (
   'ep-request-files',
@@ -132,8 +150,6 @@ on conflict (id) do update set
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
 
--- Visitors may upload only into a UUID folder for an existing new request.
--- The bucket is private; public users cannot read, update, or delete objects.
 drop policy if exists "Visitors can upload request files" on storage.objects;
 create policy "Visitors can upload request files"
   on storage.objects for insert to anon, authenticated
@@ -152,89 +168,5 @@ create policy "Admins can read request files"
     )
   );
 
--- IMPORTANT: after creating your own account in Supabase Auth, run this once
--- in SQL Editor using your actual Auth user UUID:
--- insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
--- Never put a service_role key in website code or GitHub.
-
-    then exists (
-      select 1 from public.service_requests r
-      where r.id = folder::uuid and r.status = 'new'
-        and r.admin_notes is null and r.whatsapp_opened_at is null
-    )
-    else false
-  end;
-$;
-revoke all on function public.ep_request_folder_exists(text) from public;
-grant execute on function public.ep_request_folder_exists(text) to anon, authenticated;
-
--- File metadata: visitors can attach files only under their new request UUID.
--- Only admins can read metadata. Storage objects remain private.
-drop policy if exists "Visitors can add file metadata" on public.request_files;
-create policy "Visitors can add file metadata"
-  on public.request_files for insert to anon, authenticated
-  with check (
-    public.ep_request_folder_exists(request_id::text)
-    and storage_path like request_id::text || '/%'
-  );
-
-drop policy if exists "Admins can view file metadata" on public.request_files;
-create policy "Admins can view file metadata"
-  on public.request_files for select to authenticated
-  using (exists (
-    select 1 from public.admin_users au where au.user_id = (select auth.uid())
-  ));
-
--- Private bucket. Maximum file size is 20 MiB; MIME allow-list mirrors the website.
-insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values (
-  'ep-request-files',
-  'ep-request-files',
-  false,
-  20971520,
-  array[
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    'application/vnd.ms-powerpoint',
-    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-    'application/vnd.ms-excel',
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    'application/zip',
-    'application/x-rar-compressed',
-    'application/vnd.rar',
-    'image/jpeg',
-    'image/png',
-    'image/gif',
-    'image/webp'
-  ]
-)
-on conflict (id) do update set
-  public = false,
-  file_size_limit = excluded.file_size_limit,
-  allowed_mime_types = excluded.allowed_mime_types;
-
--- Visitors may upload into a UUID-named request folder only.
--- The bucket is private; public users cannot read, update, or delete objects.
-drop policy if exists "Visitors can upload request files" on storage.objects;
-create policy "Visitors can upload request files"
-  on storage.objects for insert to anon, authenticated
-  with check (
-    bucket_id = 'ep-request-files'
-    and (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-  );
-
-drop policy if exists "Admins can read request files" on storage.objects;
-create policy "Admins can read request files"
-  on storage.objects for select to authenticated
-  using (
-    bucket_id = 'ep-request-files'
-    and exists (
-      select 1 from public.admin_users au where au.user_id = (select auth.uid())
-    )
-  );
-
--- IMPORTANT: after creating your own account in Supabase Auth, run this once
--- in SQL Editor using your actual Auth user UUID:
--- insert into public.admin_users (user_id) values ('YOUR-AUTH-USER-UUID');
+-- Add your own Supabase Auth user UUID to public.admin_users separately.
 -- Never put a service_role key in website code or GitHub.

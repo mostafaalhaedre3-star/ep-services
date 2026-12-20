@@ -152,7 +152,7 @@ var u=await client.auth.getUser();
 if(!u.data.user){show('login');return}
 var m=await client.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();
 if(m.error||!m.data){await client.auth.signOut();show('login');msg('login-message','هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.');return}
-show('dashboard');await load();await loadReports();await loadPortfolioAdmin();await loadSiteContentAdmin();
+show('dashboard');await load();await loadReports();await loadPortfolioAdmin();await loadSiteContentAdmin();await loadSiteSettingsAdmin();
 }
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};

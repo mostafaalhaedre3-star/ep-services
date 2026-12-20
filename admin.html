@@ -7,10 +7,10 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261221-29">
+<link rel="stylesheet" href="css/admin.css?v=20261221-30">
 </head>
 <body class="admin-app">
-<header class="admin-topbar"><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
+<header class="admin-topbar"><a href="./#/home" class="brand"><span>EP Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
 <main class="admin-main">
 <section id="setup" class="panel" hidden><div class="symbol">EP</div><h1>لوحة الإدارة جاهزة للربط</h1><p>تم تجهيز الواجهة. أضف إعدادات مشروع Supabase العامة إلى ملف الإعدادات لتفعيل تسجيل الدخول والطلبات بأمان.</p><p class="muted">لن تظهر أي طلبات تجريبية أو بيانات وهمية هنا.</p></section>
 <section id="login" class="panel" hidden><div class="symbol">EP</div><h1>تسجيل دخول الإدارة</h1><p class="muted">الدخول مخصص للحسابات المضافة مسبقاً إلى قائمة مديري EP Services.</p>
@@ -142,7 +142,7 @@
 </div></div>
 </section>
 </div><aside id="site-preview-panel" class="content-preview-column">
-<div class="preview-toolbar"><div class="preview-title"><div><b>معاينة مباشرة</b><small>تبقى ظاهرة أثناء التنقل بين أقسام الإدارة</small></div><button id="preview-collapse" class="secondary" type="button" aria-expanded="true">تصغير</button></div><div class="preview-controls">
+<div class="preview-toolbar"><div class="preview-title"><div><b>معاينة مباشرة</b><small>تظهر في صفحات الموقع ومحرر المحتوى فقط</small></div><button id="preview-collapse" class="secondary" type="button" aria-expanded="true">تصغير</button></div><div class="preview-controls">
 <select id="content-preview-route" aria-label="الصفحة المعروضة"><option value="home">الرئيسية</option><option value="about">من نحن</option><option value="services">خدماتنا</option><option value="service/reports">تفاصيل خدمة التقارير</option><option value="report-order">طلب نسخة من تقرير</option><option value="portfolio">أعمالنا</option><option value="reports">مكتبة التقارير</option><option value="request">نموذج الطلب</option><option value="contact">التواصل</option><option value="faq">الأسئلة الشائعة</option><option value="privacy">الخصوصية</option><option value="terms">الشروط</option></select>
 <button id="preview-desktop" class="secondary active" type="button">سطح المكتب</button><button id="preview-mobile" class="secondary" type="button">الهاتف</button></div></div>
 <div class="preview-note">معاينة إدارية فقط. اضغط على النصوص المحددة لفتح حقل تعديلها. لا يُنشر شيء قبل الحفظ.</div>

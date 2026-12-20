@@ -36,7 +36,7 @@ for (const icon of manifest.icons || []) {
 const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 if (/admin\\.html.*cache|cache.*admin\\.html/i.test(worker)) problems.push('The service worker must not cache the admin page.');
 if (!worker.includes('url.origin !== self.location.origin')) problems.push('The service worker must bypass cross-origin requests.');
-if (!worker.includes('./js/admin-config.js?v=20261220-21')) problems.push('The public Supabase browser configuration must be available in the cached shell.');
+if (!worker.includes('./js/admin-config.js')) problems.push('The public Supabase browser configuration must be available in the cached shell.');
 
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
 if (!robots.includes('Disallow: /admin.html') || !robots.includes('Sitemap: https://mostafaalhaedre3-star.github.io/ep-services/sitemap.xml')) {

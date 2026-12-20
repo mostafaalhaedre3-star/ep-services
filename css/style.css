@@ -61,3 +61,10 @@ footer a{color:#fff}
 .view{animation:in .25s ease}
 @keyframes in{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
+
+/* Request form feedback and attachment list */
+#fl{margin-top:8px;padding:8px 10px;border-radius:6px;background:var(--light);overflow-wrap:anywhere;font-size:.9rem}
+#fl:empty{display:none}
+#fl[aria-invalid=true]{color:#8b2929;border:1px solid #9b3b3b;background:#fff5f5}
+#st{min-height:1.5em}
+input[type=file]{padding:9px;background:#fff}

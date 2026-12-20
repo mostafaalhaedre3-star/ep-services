@@ -414,3 +414,28 @@ footer .w{gap:12px 28px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
+
+
+/* Bidirectional typography: each text block follows its own first strong character. */
+#app [dir="auto"],header [dir="auto"],#foot [dir="auto"]{
+  unicode-bidi:plaintext;
+  text-align:start;
+}
+#app .hero .btn[dir="auto"],#app .cta [dir="auto"],#foot .row [dir="auto"]{text-align:center}
+#app input[dir="ltr],#app textarea[dir="ltr"],#app select[dir="ltr"]{
+  direction:ltr;
+  text-align:left;
+  unicode-bidi:isolate;
+}
+#app .num,#app a[href^="https://wa.me/"]{unicode-bidi:isolate}
+#app .brand{direction:ltr;unicode-bidi:isolate;text-align:left}
+#app .brand span{direction:ltr;unicode-bidi:isolate}
+#app .report-card-actions .btn{direction:auto;unicode-bidi:plaintext}
+#app .report-price,#app .report-meta{line-height:1.85}
+#app .card h3,#app .card p,#app .box h3,#app .box p{max-width:100%;overflow-wrap:anywhere}
+#app .sec>.w>h1,#app .sec>.w>h2,#app .sec>.w>p{max-width:100%}
+@media(max-width:600px){
+ #app [dir="auto"]{line-height:1.85}
+ #app .hero .row .btn{width:100%}
+ #nav a[dir="auto"]{text-align:start}
+}

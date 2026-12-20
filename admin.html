@@ -98,6 +98,13 @@
 <div id="custom-page-blocks" class="custom-page-blocks"></div>
 <div class="row custom-page-actions"><button class="primary editor-save" type="submit">حفظ الصفحة</button><button id="cancel-custom-page-bottom" class="secondary" type="button">إلغاء</button><span id="custom-page-dirty-state" class="dirty-state" aria-live="polite">كل الصفحات محفوظة</span><span id="custom-page-message" class="message" role="status"></span></div>
 </form>
+<form id="page-elements-form" class="report-editor page-elements-form" hidden>
+<div class="custom-page-form-heading"><div><h3 id="page-elements-title">إضافات صفحة الموقع</h3><p class="muted">أضف حقول محتوى ونصوصاً وصوراً وأقساماً جديدة إلى هذه الصفحة دون تغيير محتواها الأصلي.</p></div><button id="page-elements-cancel" class="secondary" type="button">إغلاق</button></div>
+<input id="page-elements-key" type="hidden">
+<div class="custom-page-blocks-heading"><div><h3>العناصر الإضافية</h3><p class="muted">أضف ما تحتاجه، رتّب العناصر، واختر ظهورها قبل المحتوى الأصلي أو بعده.</p></div><div class="custom-page-add-block"><select id="page-elements-type" aria-label="نوع العنصر الإضافي"><option value="text">حقل نصي / محتوى</option><option value="hero">عنوان بارز</option><option value="image">صورة</option><option value="features">قائمة / مميزات</option><option value="cta">زر / دعوة لاتخاذ إجراء</option></select><button id="page-elements-add" class="secondary" type="button">إضافة عنصر</button></div></div>
+<div id="page-elements-blocks" class="custom-page-blocks"></div>
+<div class="row custom-page-actions"><button class="primary editor-save" type="submit">حفظ إضافات الصفحة</button><span id="page-elements-dirty" class="dirty-state" aria-live="polite">كل الإضافات محفوظة</span><span id="page-elements-message" class="message" role="status"></span></div>
+</form>
 </div>
 </section>
 <section id="content-view" class="catalog-admin" hidden aria-labelledby="content-heading">
@@ -146,5 +153,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-30"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-31"></script>
 </body></html>

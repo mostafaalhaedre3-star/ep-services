@@ -61,13 +61,13 @@
       function fld(n, inner) { return '<div class="fld"><label for="' + n + '">' + l[n] + '</label>' + inner + '<small class="err" id="e-' + n + '" role="alert"></small></div>'; }
       function inp(n, type, extra) { return fld(n, '<input id="' + n + '" name="' + n + '" type="' + (type || 'text') + '" ' + (extra || '') + '>'); }
       var opts = '<option value="">' + f.pre + '</option>' + t.services.map(function (s) { return '<option value="' + s.id + '"' + (s.id === pre ? ' selected' : '') + '>' + s.t + '</option>'; }).join('');
-      var today = new Date().toISOString().slice(0, 10);
+      var now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       return '<section class="sec"><div class="w narrow"><h1>' + f.h + '</h1><p>' + f.intro + '</p><form id="rf" novalidate>' +
-        inp('name', 'text', 'autocomplete="name"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel"') + inp('email', 'email', 'autocomplete="email"') +
-        fld('service', '<select id="service" name="service">' + opts + '</select>') + inp('spec') + inp('title') +
-        fld('desc', '<textarea id="desc" name="desc" rows="5"></textarea>') + inp('soft') + inp('date', 'date', 'min="' + today + '"') +
+        inp('name', 'text', 'autocomplete="name" required maxlength="100"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel" required maxlength="20"') + inp('email', 'email', 'autocomplete="email" maxlength="120"') +
+        fld('service', '<select id="service" name="service" required>' + opts + '</select>') + inp('spec', 'text', 'required maxlength="120"') + inp('title', 'text', 'required maxlength="160"') +
+        fld('desc', '<textarea id="desc" name="desc" rows="5" required maxlength="3000"></textarea>') + inp('soft', 'text', 'maxlength="160"') + inp('date', 'date', 'min="' + today + '" required') +
         fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
-        '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status"></p></form></div></section>';
+        '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
     contact: function (t) {
       var c = t.contact;
@@ -99,13 +99,13 @@
     fi.onchange = function () {
       var files = Array.prototype.slice.call(fi.files), total = files.reduce(function (n, x) { return n + x.size; }, 0);
       fileError = files.length > 10 ? t.f.fileCount : total > 20 * 1024 * 1024 ? t.f.fileSize : files.some(function (x) { return !allowed.test(x.name); }) ? t.f.fileType : '';
-      fl.textContent = files.map(function (x) { return x.name; }).join(', ') + (fileError ? ' — ' + fileError : '');
+      fl.textContent = files.map(function (x) { return x.name + ' (' + (x.size / 1024 / 1024).toFixed(2) + ' MB)'; }).join('، ') + (fileError ? ' — ' + fileError : '');
       fl.setAttribute('role', 'status');
       fi.setAttribute('aria-invalid', fileError ? 'true' : 'false');
     };
     form.onsubmit = function (e) {
       e.preventDefault();
-      if (fileError) { fi.focus(); return; }
+      if (fileError) { fl.textContent = fileError; fi.focus(); return; }
       var first = null;
       Object.keys(RULES).forEach(function (n) {
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';

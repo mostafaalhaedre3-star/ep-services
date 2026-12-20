@@ -177,6 +177,7 @@ function focusContentPath(path,locale){if(locale&&locale!==contentLocale){conten
 $('content-preview-frame').addEventListener('load',sendContentPreview);
 $('content-preview-frame').src='./index.html?ep_admin_preview=1#/home';
 $('content-preview-route').onchange=function(){var frame=$('content-preview-frame');if(frame.contentWindow)frame.contentWindow.location.hash='#/'+this.value;sendContentPreview();};
+$('preview-collapse').onclick=function(){var panel=$('site-preview-panel'),workspace=$('dashboard-workspace'),collapsed=panel.classList.toggle('preview-collapsed');workspace.classList.toggle('preview-collapsed',collapsed);this.textContent=collapsed?'إظهار المعاينة':'تصغير';this.setAttribute('aria-expanded',String(!collapsed));};
 $('preview-desktop').onclick=function(){$('preview-frame-wrap').classList.remove('preview-mobile');this.classList.add('active');$('preview-mobile').classList.remove('active');};
 $('preview-mobile').onclick=function(){$('preview-frame-wrap').classList.add('preview-mobile');this.classList.add('active');$('preview-desktop').classList.remove('active');};
 $('content-fields').addEventListener('click',function(e){if(e.target.id==='content-manage-portfolio')showAdminView('portfolio');});

@@ -16,7 +16,7 @@ This folder prepares the backend foundation. It does not connect the live websit
 4. In **Project Settings → API**, copy the Project URL and the publishable (or legacy anon) key. These are intended for browser use; never use the `service_role` / secret key in the website.
 5. Create your own user in **Authentication → Users**.
 6. Copy that user's UUID and run the one-time INSERT comment at the bottom of `schema.sql` after replacing the placeholder.
-7. Keep the project URL and publishable key ready for the next integration step.
+7. Add the Project URL and publishable key to `js/admin-config.js` (the file contains empty placeholders).\n8. Open `admin.html` to use the admin dashboard. Sign-in succeeds only for an Auth user whose UUID is present in `public.admin_users`.
 
 ## Important before going live
 - Do not merge this branch or publish until the frontend integration is completed and tested.

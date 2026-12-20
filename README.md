@@ -27,9 +27,13 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - Admins can add, edit, publish/unpublish, and delete catalogue topics from the admin center. The displayed price is a base price; final pricing is confirmed after review.
 - Apply `supabase/ready-reports.sql` once to the existing Supabase project before using the new catalogue.
 
-## Work registry and rights verification
-- The design for a private work registry, version history, consent-controlled public verification, and reviewed infringement reports is documented in [docs/RIGHTS-REGISTRY-SPEC.md](docs/RIGHTS-REGISTRY-SPEC.md).
-- The security specification is in [docs/RIGHTS-REGISTRY-SPEC.md](docs/RIGHTS-REGISTRY-SPEC.md). A private admin-only database foundation is prepared in `supabase/work-registry.sql`. The admin dashboard now includes internal work registration, registration approval, private version uploads with SHA-256 metadata, signed version access, consent records, and consent revocation. The migration has not been applied to Supabase yet, so these controls remain inactive until the project owner runs it. No public verification endpoint is active.
+## Automatic work documentation
+- Manual registry, version-management, consent, and rights-report panels are intentionally not exposed in the admin dashboard.
+- When an administrator marks a service request as completed, the system automatically creates one private work record linked to that request, with its sequential internal reference and completion timestamp.
+- The database enforces one registry record per service request, so saving an already-completed request cannot create duplicates.
+- The registry is internal documentation only; it does not claim to be formal legal copyright registration or prevent copying by itself.
+- Apply `supabase/work-registry-auto-completion.sql` once to the existing Supabase project to enable the automatic link and duplicate protection.
+
 
 ## Installable mobile experience
 - The public site includes a lightweight PWA manifest and app icon so supported mobile browsers can install it to the home screen.
@@ -52,7 +56,7 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - `js/content.js`: Arabic and English website content.
 - `js/config.js`: WhatsApp number, optional social links, and verified portfolio items.
 - `js/admin-config.js`: Supabase URL and browser-safe publishable key only.
-- `js/admin.js`: authenticated request dashboard, ready-report catalogue management, and private work-registry administration.
+- `js/admin.js`: authenticated request dashboard, ready-report catalogue management, and automatic private work documentation.
 - `supabase/`: database schema, security policies, grants, and request-number migration.
 - `scripts/validate-site.mjs`: static asset and HTML reference checks.
 

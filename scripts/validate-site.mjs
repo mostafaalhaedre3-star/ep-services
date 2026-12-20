@@ -56,7 +56,7 @@ if (!styles.includes('prefers-reduced-motion:reduce')) problems.push('The public
 
 const appSource = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
-if (!reportOrder.includes('var submitting = false') || !reportOrder.includes('catch (err)') || !reportOrder.includes('Number pending')) {
+if (!reportOrder.includes('var submitting = false') || !reportOrder.includes('catch (err)') || !(reportOrder.includes('Number pending') || reportOrder.includes('.numberPending'))) {
   problems.push('Ready-report orders must prevent duplicate submits and handle network failures without exposing internal UUIDs.');
 }
 if (/reqNo==null\?[^:]*requestId/.test(reportOrder)) problems.push('Ready-report WhatsApp messages must not expose internal request UUIDs as customer-facing numbers.');

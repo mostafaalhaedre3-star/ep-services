@@ -54,6 +54,13 @@ if (!publicPage.includes('class="skip-link"') || !publicPage.includes('href="#ap
 const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 if (!styles.includes('prefers-reduced-motion:reduce')) problems.push('The public stylesheet must respect reduced-motion preferences.');
 
+const appSource = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
+if (!reportOrder.includes('var submitting = false') || !reportOrder.includes('catch (err)') || !reportOrder.includes('Number pending')) {
+  problems.push('Ready-report orders must prevent duplicate submits and handle network failures without exposing internal UUIDs.');
+}
+if (/reqNo==null\?[^:]*requestId/.test(reportOrder)) problems.push('Ready-report WhatsApp messages must not expose internal request UUIDs as customer-facing numbers.');
+
 const publicConfig = fs.readFileSync(path.join(root, 'js/admin-config.js'), 'utf8');
 if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
   problems.push('A server-only Supabase credential appears in the browser config.');

@@ -95,7 +95,7 @@
     var form = document.getElementById('rf');
     if (!form) return;
     var fi = document.getElementById('files'), fl = document.getElementById('fl'), fileError = '';
-    var allowed = /\\.(pdf|doc|docx|ppt|pptx|xls|xlsx|zip|rar|jpe?g|png|gif|webp)$/i;
+    var allowed = /\.(pdf|doc|docx|ppt|pptx|xls|xlsx|zip|rar|jpe?g|png|gif|webp)$/i;
     fi.onchange = function () {
       var files = Array.prototype.slice.call(fi.files), total = files.reduce(function (n, x) { return n + x.size; }, 0);
       fileError = files.length > 10 ? t.f.fileCount : total > 20 * 1024 * 1024 ? t.f.fileSize : files.some(function (x) { return !allowed.test(x.name); }) ? t.f.fileType : '';

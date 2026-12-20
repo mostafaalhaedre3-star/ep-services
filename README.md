@@ -52,7 +52,7 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - `js/content.js`: Arabic and English website content.
 - `js/config.js`: WhatsApp number, optional social links, and verified portfolio items.
 - `js/admin-config.js`: Supabase URL and browser-safe publishable key only.
-- `js/admin.js`: authenticated request dashboard.
+- `js/admin.js`: authenticated request dashboard, ready-report catalogue management, and private work-registry administration.
 - `supabase/`: database schema, security policies, grants, and request-number migration.
 - `scripts/validate-site.mjs`: static asset and HTML reference checks.
 

@@ -88,13 +88,13 @@
       var ar = lang === 'ar', title = ar ? 'سياسة الخصوصية' : 'Privacy Policy';
       var intro = ar ? 'نوضح البيانات التي تُجمع عند تقديم طلب خدمة وكيفية استخدامها وحمايتها.' : 'This page explains what information is collected when you submit a service request and how it is used and protected.';
       var sections = ar ? [
-        ['البيانات التي تقدمها', 'قد نجمع الاسم ورقم الهاتف والبريد الإلكتروني الاختياري والتخصص ونوع الخدمة والعنوان والوصف والموعد النهائي والملفات التي تختار إرفاقها.'],
+        ['البيانات التي تقدمها', 'قد نجمع الاسم ورقم الهاتف والبريد الإلكتروني الاختياري والتخصص ونوع الخدمة والعنوان والوصف والموعد النهائي والملفات التي تختار إرفاقها. وعند طلب تقرير من المكتبة قد نجمع الاسم الرباعي والرقم الجامعي والمرحلة والشعبة ونوع الدراسة والإضافات المطلوبة.'],
         ['استخدام البيانات', 'تُستخدم البيانات لمراجعة طلبك والتواصل معك وتحديد نطاق الخدمة والموعد والتكلفة وإدارة الطلب. كما يحفظ المتصفح تفضيل اللغة محليًا لتذكّره في الزيارة التالية.'],
         ['التخزين والحماية', 'تُحفظ الطلبات في قاعدة بيانات مخصصة، وتُرفع المرفقات إلى مساحة تخزين خاصة. الوصول الإداري مخصص للحسابات المخوّلة. لا ترفع كلمات مرور أو بيانات مصرفية أو معلومات شديدة الحساسية.'],
         ['واتساب والخدمات الخارجية', 'قد يفتح الموقع واتساب برسالة جهزها النموذج، ولا تُرسل الرسالة إلا عند إتمامك الإرسال داخل واتساب. يخضع استخدام واتساب لسياسة الخصوصية وشروط Meta. كما يستخدم الموقع خدمات استضافة وخطوط ويب ومكتبات تقنية خارجية.'],
         ['الاحتفاظ وطلبات الخصوصية', 'نحتفظ بالبيانات ما دام ذلك ضروريًا لمراجعة الطلب وإدارته. لطلب تصحيح بياناتك أو الاستفسار عن حذفها، تواصل معنا عبر واتساب مع ذكر رقم الطلب إن توفر.']
       ] : [
-        ['Information you provide', 'We may collect your name, phone number, optional email, academic specialization, service type, title, description, deadline, and files you choose to attach.'],
+        ['Information you provide', 'We may collect your name, phone number, optional email, academic specialization, service type, title, description, deadline, and files you choose to attach. For a library report order, we may also collect your full name, university ID, stage and section, study type, and requested additions.'],
         ['How information is used', 'Information is used to review your request, contact you, define the service scope, timing and cost, and manage the request. Your language preference is also stored locally in your browser for your next visit.'],
         ['Storage and protection', 'Requests are stored in a dedicated database and attachments are uploaded to private storage. Administrative access is limited to authorized accounts. Do not upload passwords, banking details, or highly sensitive information.'],
         ['WhatsApp and third-party services', 'The site may open WhatsApp with a message prepared by the form. The message is not sent until you choose to send it in WhatsApp. WhatsApp is subject to Meta terms and privacy policy. The site also uses hosting, web-font, and technical library providers.'],
@@ -110,13 +110,13 @@
         ['مراجعة الطلب', 'إرسال النموذج لا يعني قبول الطلب أو بدء التنفيذ. نراجع المتطلبات والملفات أولًا، ثم نتفق على نطاق العمل والموعد والتكلفة قبل التأكيد.'],
         ['مسؤولية المعلومات والملفات', 'أنت مسؤول عن دقة معلومات التواصل والمتطلبات، وعن امتلاك الحق في مشاركة الملفات والمراجع. لا ترسل مواد غير قانونية أو بيانات شخصية تخص الآخرين دون موافقتهم.'],
         ['النزاهة الأكاديمية', 'تُقدّم الخدمات للدعم التعليمي والتوجيه الفني والتصميم والمحاكاة. تقع عليك مسؤولية الالتزام بتعليمات مؤسستك وقواعد النزاهة الأكاديمية. لا نضمن درجات أو قبولًا أو نتائج محددة.'],
-        ['التكلفة والتسليم', 'لا توجد أسعار ثابتة معلنة؛ تُحدد التكلفة والموعد ونطاق التسليم بعد مراجعة الطلب والاتفاق عليه. قد تتطلب التغييرات الجوهرية إعادة الاتفاق.']
+        ['التكلفة والتسليم', 'قد تعرض مكتبة التقارير سعراً أساسياً للموضوع، لكنه لا يمثل بالضرورة السعر النهائي للنسخة المخصصة. تُراجع الإضافات والموعد والتكلفة النهائية قبل التأكيد، وقد تتطلب التغييرات الجوهرية إعادة الاتفاق.']
       ] : [
         ['Service scope', 'Academic reports and research are accepted across disciplines. Graduation and engineering projects are limited to Electrical and Electronics Engineering. Simulation, design, and training depend on availability.'],
         ['Request review', 'Submitting the form does not mean a request is accepted or work has started. Requirements and files are reviewed first; scope, deadline, and cost are agreed before confirmation.'],
         ['Your information and files', 'You are responsible for accurate contact details and requirements, and for having the right to share submitted files and references. Do not submit unlawful material or another person’s personal information without permission.'],
         ['Academic integrity', 'Services are intended for educational support, technical guidance, design, and simulation. You remain responsible for following your institution’s rules and academic-integrity requirements. No particular grade, approval, or outcome is guaranteed.'],
-        ['Fees and delivery', 'There are no fixed published prices. Cost, deadline, and deliverables are determined after reviewing and agreeing on each request. Material changes may require a revised agreement.']
+        ['Fees and delivery', 'The report library may show a base price for a topic; this is not necessarily the final price for a personalized copy. Additional requirements, timing, and final cost are reviewed before confirmation. Material changes may require a revised agreement.']
       ];
       return '<section class="sec"><div class="w narrow"><h1>' + title + '</h1><p>' + intro + '</p>' + sections.map(function(x){return '<article class="legal-section"><h2>' + x[0] + '</h2><p>' + x[1] + '</p></article>';}).join('') + '<p class="note">' + (ar ? 'للاستفسارات: ' : 'Questions: ') + '<a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a>.</p></div></section>';
     },

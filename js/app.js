@@ -267,7 +267,7 @@
     var t = C[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
-    nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '\">' + t.nav[k] + '</a></li>'; }).join('') + '<li><a href="#/privacy">' + (lang === 'ar' ? 'الخصوصية' : 'Privacy') + '</a></li><li><a href="#/terms">' + (lang === 'ar' ? 'الشروط' : 'Terms') + '</a></li>'; }).join('');
+    nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('') + '<li><a href="#/privacy">' + (lang === 'ar' ? 'الخصوصية' : 'Privacy') + '</a></li><li><a href="#/terms">' + (lang === 'ar' ? 'الشروط' : 'Terms') + '</a></li>';
     document.getElementById('lang').textContent = t.other;
     document.getElementById('menu').setAttribute('aria-label', lang === 'ar' ? 'فتح القائمة' : 'Open menu');
     document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a> | <a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';

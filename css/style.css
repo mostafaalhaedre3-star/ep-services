@@ -58,8 +58,8 @@ footer{background:var(--navy);color:var(--silver);padding:36px 0 20px;font-size:
 footer a{color:#fff}
 #top{position:fixed;inset-block-end:20px;inset-inline-end:20px;display:none;background:var(--navy);width:44px;height:44px}
 #top.show{display:block}
-.view{animation:in .25s ease}
-@keyframes in{from{opacity:0}}
+.view{animation:page-enter .34s cubic-bezier(.2,.7,.2,1) both}
+@keyframes page-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.view{animation:none}html{scroll-behavior:auto}}
 
 /* Request form feedback and attachment list */
@@ -115,3 +115,22 @@ input[type=file]{padding:9px;background:#fff}
  #nav .nav-submenu{position:absolute;top:calc(100% + 4px);inset-inline-start:0}
  #nav .nav-parent:hover>.nav-submenu,#nav .nav-parent:focus-within>.nav-submenu{display:flex}
 }
+/* Polished page additions and calmer interaction motion */
+a,button,.btn,.ctl,input,textarea,select,.card,.box,details{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .2s ease,transform .2s ease}
+.btn:hover:not(.off){transform:translateY(-1px);filter:brightness(1.035)}
+.card:hover,.box:hover{border-color:rgba(120,147,170,.72);box-shadow:0 9px 24px rgba(24,33,43,.09);transform:translateY(-2px)}
+input:hover,textarea:hover,select:hover{border-color:#9eafbd}
+header nav a{transition:background-color .18s ease,color .18s ease}
+.page-extra-hero{background:linear-gradient(135deg,#eef2f5,#fff);border-block:1px solid rgba(120,147,170,.2)}
+.page-extra-hero .w{padding-block:30px}
+.page-extra-hero .custom-page-kicker{color:var(--steel)}
+.page-extra-hero h2{margin-top:8px}
+.page-extra-text .w,.page-extra-image .w,.page-extra-features .w{max-width:var(--page-width)}
+.page-extra-image .custom-page-image{max-height:560px}
+.page-extra-features .grid{margin-top:18px}
+.page-extra-features .box{height:100%}
+.page-extra-cta .w{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.page-extra-cta h2,.page-extra-cta p{margin:0}
+.page-extra-cta .btn{margin-top:8px}
+.page-extra-text .btn,.page-extra-image .btn{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.view{animation:none!important}a,button,.btn,.ctl,input,textarea,select,.card,.box,details{transition:none!important}}

@@ -16,6 +16,7 @@ function stats(rows){var total=rows.length, fresh=rows.filter(x=>x.status==='new
 function render(){
 var q=$('search').value.trim().toLowerCase(), st=$('status-filter').value;
 var rows=current.filter(function(r){return(!st||r.status===st)&&(!q||[r.request_number,r.customer_name,r.phone,r.email,r.request_title,r.academic_specialization].join(' ').toLowerCase().includes(q))});
+$('result-count').textContent='عرض '+rows.length+' من '+current.length+' طلب';
 if(!rows.length){$('request-list').innerHTML='<div class="empty">لا توجد طلبات مطابقة حالياً.</div>';return}
 $('request-list').innerHTML=rows.map(function(r){
 var options=Object.keys(labels).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+labels[k]+'</option>'}).join('');

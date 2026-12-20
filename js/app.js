@@ -68,7 +68,7 @@
         fld('service', '<select id="service" name="service" required>' + opts + '</select>') + inp('spec', 'text', 'required minlength="2" maxlength="120"') + inp('title', 'text', 'required minlength="2" maxlength="160"') +
         fld('desc', '<textarea id="desc" name="desc" rows="5" required minlength="5" maxlength="3000"></textarea>') + inp('soft', 'text', 'maxlength="160"') + inp('date', 'date', 'min="' + today + '" required') +
         fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
-        '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
+        '<p class="note">' + f.note + '</p><p class="policy-links"><a href="#/privacy">' + (lang === 'ar' ? 'راجع سياسة الخصوصية' : 'Review the Privacy Policy') + '</a> · <a href="#/terms">' + (lang === 'ar' ? 'راجع الشروط والأحكام' : 'Review the Terms of Service') + '</a></p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
     contact: function (t) {
       var c = t.contact;
@@ -269,7 +269,7 @@
     document.documentElement.dir = t.dir;
     nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('');
     document.getElementById('lang').textContent = t.other;
-    document.getElementById('menu').setAttribute('aria-label', 'Menu');
+    document.getElementById('menu').setAttribute('aria-label', lang === 'ar' ? 'فتح القائمة' : 'Open menu');
     document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a> | <a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';
     document.getElementById('top').setAttribute('aria-label', lang === 'ar' ? 'العودة للأعلى' : 'Back to top');
   }

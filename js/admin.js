@@ -152,18 +152,18 @@ $('settings-form').addEventListener('submit',async function(e){e.preventDefault(
 var CUSTOM_PAGE_TYPES=[{value:'hero',label:'واجهة رئيسية'},{value:'text',label:'قسم نصي'},{value:'image',label:'صورة'},{value:'features',label:'مميزات وقائمة'},{value:'cta',label:'دعوة لاتخاذ إجراء'}];
 var CUSTOM_PAGE_RESERVED=['home','about','services','service','report-order','reports','portfolio','request','contact','faq','privacy','terms','page'];
 var BUILTIN_SITE_PAGES=[
- {key:'home',title:'الرئيسية',description:'الواجهة الرئيسية، المقدمة، المميزات والدعوة إلى التواصل.',route:'home',section:'home',group:'الصفحات الأساسية'},
- {key:'about',title:'من نحن',description:'التعريف بالمنصة والرؤية والرسالة والقيم والجودة.',route:'about',section:'about',group:'الصفحات الأساسية'},
- {key:'services',title:'الخدمات',description:'تفاصيل الخدمات الأربعة وما تتضمنه والمتطلبات.',route:'services',section:'services',group:'الصفحات الأساسية'},
- {key:'service-details',title:'تفاصيل الخدمة',description:'صفحة تفاصيل كل خدمة وآلية عرض نطاقها ومتطلباتها.',route:'service/reports',section:'services',group:'الصفحات الأساسية'},
+ {key:'home',title:'الرئيسية',description:'الواجهة الرئيسية، المقدمة، المميزات والدعوة إلى التواصل.',route:'home',section:'home',group:'الصفحات الرئيسية'},
+ {key:'about',title:'من نحن',description:'التعريف بالمنصة والرؤية والرسالة والقيم والجودة.',route:'about',section:'about',group:'الصفحات الرئيسية'},
+ {key:'services',title:'الخدمات',description:'تفاصيل الخدمات الأربعة وما تتضمنه والمتطلبات.',route:'services',section:'services',group:'الصفحات الرئيسية'},
+ {key:'service-details',title:'تفاصيل الخدمة',description:'صفحة تفاصيل كل خدمة وآلية عرض نطاقها ومتطلباتها.',route:'service/reports',section:'services',group:'الصفحات الرئيسية'},
  {key:'process',title:'آلية العمل',description:'خطوات العمل والإرشادات المعروضة ضمن الصفحة الرئيسية.',route:'home',section:'process',group:'أقسام الصفحة الرئيسية'},
  {key:'interface',title:'رسائل النماذج والتنبيهات',description:'التسميات العامة ورسائل التحقق والتنبيهات التي تظهر داخل النماذج.',route:'request',section:'interface',group:'عناصر مشتركة'},
- {key:'portfolio',title:'أعمالنا',description:'مقدمة المعرض وتصنيفاته، مع إدارة الأعمال المنشورة وصورها.',route:'portfolio',section:'portfolio',group:'الصفحات الأساسية',manager:'portfolio'},
- {key:'reports',title:'مكتبة التقارير',description:'محتوى المكتبة والبحث، إضافة التقارير الجاهزة وأسعارها وتفاصيلها.',route:'reports',section:'reports',group:'الصفحات الأساسية',manager:'reports'},
- {key:'report-order',title:'طلب نسخة من تقرير',description:'نموذج الطلب المرتبط بكل تقرير؛ اختر تقريراً من المكتبة لفتح نموذج النسخة المخصصة.',route:'reports',section:'reports',group:'الصفحات الأساسية'},
- {key:'request',title:'تقديم طلب خدمة',description:'مقدمة النموذج وحقوله ورسائل الإرشاد ورفع الملفات.',route:'request',section:'request',group:'الصفحات الأساسية'},
- {key:'contact',title:'تواصل معنا',description:'بيانات التواصل وأزرار واتساب وتيليغرام وروابط الحسابات.',route:'contact',section:'contact',group:'الصفحات الأساسية'},
- {key:'faq',title:'الأسئلة الشائعة',description:'عنوان الصفحة والأسئلة والأجوبة.',route:'faq',section:'faq',group:'الصفحات الأساسية'},
+ {key:'portfolio',title:'أعمالنا',description:'مقدمة المعرض وتصنيفاته، مع إدارة الأعمال المنشورة وصورها.',route:'portfolio',section:'portfolio',group:'الصفحات الرئيسية',manager:'portfolio'},
+ {key:'reports',title:'مكتبة التقارير',description:'محتوى المكتبة والبحث، إضافة التقارير الجاهزة وأسعارها وتفاصيلها.',route:'reports',section:'reports',group:'الصفحات الرئيسية',manager:'reports'},
+ {key:'report-order',title:'طلب نسخة من تقرير',description:'نموذج الطلب المرتبط بكل تقرير؛ اختر تقريراً من المكتبة لفتح نموذج النسخة المخصصة.',route:'reports',section:'reports',group:'الصفحات الرئيسية'},
+ {key:'request',title:'تقديم طلب خدمة',description:'مقدمة النموذج وحقوله ورسائل الإرشاد ورفع الملفات.',route:'request',section:'request',group:'الصفحات الرئيسية'},
+ {key:'contact',title:'تواصل معنا',description:'بيانات التواصل وأزرار واتساب وتيليغرام وروابط الحسابات.',route:'contact',section:'contact',group:'الصفحات الرئيسية'},
+ {key:'faq',title:'الأسئلة الشائعة',description:'عنوان الصفحة والأسئلة والأجوبة.',route:'faq',section:'faq',group:'الصفحات الرئيسية'},
  {key:'privacy',title:'سياسة الخصوصية',description:'المقدمة وفقرات سياسة الخصوصية.',route:'privacy',section:'legal',group:'الصفحات القانونية'},
  {key:'terms',title:'الشروط والأحكام',description:'مقدمة الشروط والأحكام وفقراتها.',route:'terms',section:'legal',group:'الصفحات القانونية'},
  {key:'site-footer',title:'التذييل والقوائم',description:'أسماء روابط التنقل والنص التعريفي والتذييل والعبارة التعريفية.',route:'home',section:'footer',group:'عناصر مشتركة'}

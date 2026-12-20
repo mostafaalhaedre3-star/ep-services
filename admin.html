@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261220-24">
+<link rel="stylesheet" href="css/admin.css?v=20261220-25">
 </head>
 <body>
 <header><a href="./#/home" class="brand">EP <span>Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -48,54 +48,10 @@
 <p id="report-message" class="message" role="status"></p>
 </form>
 <div id="catalog-list" class="catalog-list"><div class="empty">سيظهر هنا ما تضيفه من تقارير.</div></div>
-<section class="registry-admin">
-<div class="catalog-heading"><div><h2>سجل الأعمال والحقوق الفكرية</h2><p class="muted">سجّل الأعمال، أصدِر مرجعاً داخلياً، واحفظ الإصدارات والموافقات. التسجيل خاص ولا ينشر العمل.</p></div><button id="registry-refresh" class="secondary" type="button">تحديث السجل</button></div>
-<form id="work-form" class="report-editor">
-<h3>تسجيل عمل جديد</h3><div class="editor-grid">
-<label>عنوان العمل<input id="wr-title" required maxlength="240"></label>
-<label>نوع العمل<select id="wr-type"><option value="report">تقرير</option><option value="research">بحث</option><option value="graduation_project">مشروع تخرج</option><option value="engineering_design">تصميم هندسي</option><option value="simulation">محاكاة</option><option value="other">أخرى</option></select></label>
-<label>التخصص<input id="wr-discipline" maxlength="160"></label>
-<label>اللغة<select id="wr-language"><option value="Arabic">عربي</option><option value="English">إنكليزي</option><option value="Both">عربي وإنكليزي</option><option value="Other">أخرى</option></select></label>
-<label>اسم مقدم العمل<input id="wr-submitter" maxlength="200" required></label>
-<label>وسيلة التواصل<input id="wr-contact" maxlength="200" required></label>
-<label class="wide">بيانات المؤلف / المساهمين (خاصة)<textarea id="wr-authors" rows="2" maxlength="2000"></textarea></label>
-<label class="wide">صاحب الحقوق (خاص)<textarea id="wr-owner" rows="2" maxlength="2000"></textarea></label>
-<label class="wide">ملخص العمل<input id="wr-abstract" maxlength="5000"></label>
-</div>
-<div class="row"><button class="primary editor-save" type="submit">إنشاء سجل داخلي</button></div><p id="work-message" class="message" role="status"></p>
-</form>
-<div id="work-list" class="registry-list"><div class="empty">سجلات الأعمال ستظهر هنا بعد تفعيل قاعدة البيانات.</div></div>
-<section class="rights-admin">
-<div class="catalog-heading"><div><h3>بلاغات انتهاك الحقوق</h3><p class="muted">واجهة مراجعة داخلية للبلاغات الواردة. استقبال البلاغات للعامة غير مفعّل حالياً.</p></div><button id="rights-refresh" class="secondary" type="button">تحديث البلاغات</button></div>
-<div class="rights-filter"><label>تصفية الحالة<select id="rights-status-filter"><option value="">كل الحالات</option><option value="received">مستلم</option><option value="reviewing">قيد المراجعة</option><option value="need_information">بحاجة إلى معلومات</option><option value="resolved">تمت المعالجة</option><option value="dismissed">مرفوض</option><option value="closed">مغلق</option></select></label></div>
-<div id="rights-list" class="registry-list"><div class="empty">لا توجد بلاغات محمّلة.</div></div>
-<p id="rights-message" class="message" role="status"></p>
-</section>
-<div class="registry-tools">
-<form id="version-form" class="report-editor">
-<h3>إضافة إصدار إلى عمل مسجل</h3><div class="editor-grid">
-<label>العمل<select id="version-work" required><option value="">اختر العمل</option></select></label>
-<label>ملف الإصدار<input id="version-file" type="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,.jpg,.jpeg,.png,.webp"></label>
-<label>اسم الإصدار<input id="version-label" maxlength="160" placeholder="الإصدار الأول"></label>
-<label class="wide">ملخص التغييرات<textarea id="version-summary" rows="2" maxlength="3000"></textarea></label>
-</div><button class="primary editor-save" type="submit">رفع وحفظ الإصدار</button><p id="version-message" class="message" role="status"></p>
-</form>
-<form id="consent-form" class="report-editor">
-<h3>تسجيل موافقة صاحب الحقوق</h3><div class="editor-grid">
-<label>العمل<select id="consent-work" required><option value="">اختر العمل</option></select></label>
-<label>اسم صاحب الموافقة<input id="consent-party" required maxlength="200"></label>
-<label>صفته بالنسبة للعمل<input id="consent-role" maxlength="160" placeholder="المؤلف / صاحب الحقوق"></label>
-<label class="wide">نطاق الموافقة<input id="consent-scope" required maxlength="2000" placeholder="الموافقة على عرض عنوان العمل ورقمه وتاريخ تسجيله فقط"></label>
-<label class="wide">الحقول المسموح بعرضها<input id="consent-fields" maxlength="300" placeholder="رقم التسجيل، العنوان، تاريخ التسجيل"></label>
-<label class="consent-confirm"><input id="consent-confirm" type="checkbox" required> أؤكد أن الموافقة الصريحة موثقة لدينا وأن صاحبها مخوّل بمنحها.</label>
-</div><button class="primary editor-save" type="submit">حفظ سجل الموافقة</button><p id="consent-message" class="message" role="status"></p>
-</form>
-</div>
-</section>
 </section>
 </section>
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-24"></script><script src="js/admin.js?v=20261220-24"></script>
+<script src="js/admin-config.js?v=20261220-25"></script><script src="js/admin.js?v=20261220-25"></script>
 </body></html>

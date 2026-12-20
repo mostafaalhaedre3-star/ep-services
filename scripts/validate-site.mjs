@@ -37,6 +37,17 @@ const worker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 if (/admin\\.html.*cache|cache.*admin\\.html/i.test(worker)) problems.push('The service worker must not cache the admin page.');
 if (!worker.includes('url.origin !== self.location.origin')) problems.push('The service worker must bypass cross-origin requests.');
 
+const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
+if (!robots.includes('Disallow: /admin.html') || !robots.includes('Sitemap: https://mostafaalhaedre3-star.github.io/ep-services/sitemap.xml')) {
+  problems.push('Crawler rules must exclude the admin page and point to the public sitemap.');
+}
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+if (!sitemap.includes('<urlset') || !sitemap.includes('https://mostafaalhaedre3-star.github.io/ep-services/')) {
+  problems.push('The public sitemap is missing its site URL.');
+}
+const adminPage = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');
+if (!/name=[\\"']robots[\\"'][^>]*noindex/i.test(adminPage)) problems.push('The admin page must be marked noindex.');
+
 const publicConfig = fs.readFileSync(path.join(root, 'js/admin-config.js'), 'utf8');
 if (/sb_secret_|service_role\s*:/i.test(publicConfig)) {
   problems.push('A server-only Supabase credential appears in the browser config.');

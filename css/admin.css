@@ -48,3 +48,6 @@ button:disabled{opacity:.6;cursor:wait}
 
 /* Three independent admin sections */
 @media(max-width:680px){.admin-tabs{grid-template-columns:1fr}.admin-tab{width:100%}}
+
+/* Portfolio management view */
+.portfolio-admin-note{color:var(--muted)}

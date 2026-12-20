@@ -55,3 +55,4 @@ button:disabled{opacity:.6;cursor:wait}
 /* Keep dashboard views independently toggleable across browsers */
 #dashboard [hidden]{display:none!important}
 #dashboard .catalog-admin:not([hidden]){display:block}
+\n.content-tabs{margin:12px 0}.content-field{display:block;font-weight:600}.content-field input,.content-field textarea{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.content-field textarea{min-height:90px;resize:vertical}.content-field small{display:block;color:var(--muted);font-weight:400}.content-field{grid-column:span 1}\n

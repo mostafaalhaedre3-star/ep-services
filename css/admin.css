@@ -190,7 +190,7 @@ header{position:sticky;top:0;z-index:60;height:68px;background:rgba(24,33,43,.96
 .head-actions{gap:9px}
 .head-actions a,.head-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 13px;border:1px solid rgba(212,223,232,.24);border-radius:10px;background:rgba(255,255,255,.055);color:#e9eff4;text-decoration:none;font-size:13px}
 .head-actions a:hover,.head-actions button:hover{background:rgba(255,255,255,.12)}
-main{width:min(100% - 40px,1320px);max-width:1320px;margin:28px auto 52px;padding:0;min-height:72vh}
+main{width:calc(100% - 40px);max-width:1320px;margin:28px auto 52px;padding:0;min-height:72vh}
 .welcome{padding:22px 24px;margin-bottom:18px;border:1px solid rgba(197,203,210,.65);border-radius:18px;background:linear-gradient(115deg,#fff 0%,#f8fafc 65%,#edf2f6 100%);box-shadow:0 8px 28px rgba(24,33,43,.045)}
 .welcome h1{font-size:clamp(23px,3vw,30px);letter-spacing:-.035em;color:#172331}
 .welcome .muted{max-width:680px;font-size:14px;line-height:1.8}
@@ -257,7 +257,7 @@ main{width:min(100% - 40px,1320px);max-width:1320px;margin:28px auto 52px;paddin
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(120,147,170,.6);outline-offset:2px}
 footer{margin-top:30px;color:#778491}
 @media(max-width:1050px){
- main{width:min(100% - 32px,1000px);margin-top:22px}
+ main{width:calc(100% - 32px);max-width:1000px;margin-top:22px}
  .pages-builder-layout{grid-template-columns:1fr}
  .custom-pages-column{position:relative;top:auto}
  .custom-page-item{flex-direction:row;align-items:center}
@@ -361,3 +361,7 @@ footer{margin-top:30px;color:#778491}
 @media(max-width:1050px){.page-elements-form{grid-column:1}}
 @media(max-width:900px){.dashboard-workspace.preview-enabled .content-preview-column{grid-area:preview}.dashboard-workspace.preview-enabled .dashboard-main-views{grid-area:main}}
 @media(max-width:680px){.admin-tabs{scrollbar-width:none;touch-action:pan-x}.admin-tabs::-webkit-scrollbar{display:none}.dashboard-workspace.preview-enabled{grid-template-areas:"main" "preview"}.content-studio{min-width:0}.content-editor-column,.content-preview-column{min-width:0}.page-elements-form{grid-column:1}.content-preview-column.preview-collapsed{padding:8px}.content-preview-column.preview-collapsed .preview-title{align-items:center}.preview-title button{min-height:40px}.content-search-results{max-width:100%;overflow-x:auto}}
+
+#dashboard>.admin-tabs{top:76px}
+@media(max-width:680px){#dashboard>.admin-tabs{top:62px}}
+@supports(padding:max(0px)){body{padding-bottom:max(0px,env(safe-area-inset-bottom))}header{padding-top:env(safe-area-inset-top)}}

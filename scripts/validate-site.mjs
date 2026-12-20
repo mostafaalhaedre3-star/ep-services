@@ -75,7 +75,7 @@ if (!registrySql.includes('revoke all on public.work_registry') || /create polic
   problems.push('Work registry tables must remain private with no anonymous policies.');
 }
 const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
-for (const feature of ['work_registry_versions','work_registry_consents','ep-registry-files','SHA-256','consent_revoked']) {
+for (const feature of ['work_registry_versions','work_registry_consents','ep-registry-files','SHA-256','consent_revoked','appendRegistryEvent','registryActor']) {
   if (!adminSource.includes(feature)) problems.push(`Missing registry admin feature: ${feature}`);
 }
 if (!adminPage.includes('id="work-form"') || !adminPage.includes('id="version-form"') || !adminPage.includes('id="consent-form"')) {

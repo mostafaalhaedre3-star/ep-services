@@ -156,6 +156,8 @@ var BUILTIN_SITE_PAGES=[
  {key:'about',title:'من نحن',description:'التعريف بالمنصة والرؤية والرسالة والقيم والجودة.',route:'about',section:'about',group:'الصفحات الأساسية'},
  {key:'services',title:'الخدمات',description:'تفاصيل الخدمات الأربعة وما تتضمنه والمتطلبات.',route:'services',section:'services',group:'الصفحات الأساسية'},
  {key:'service-details',title:'تفاصيل الخدمة',description:'صفحة تفاصيل كل خدمة وآلية عرض نطاقها ومتطلباتها.',route:'service/reports',section:'services',group:'الصفحات الأساسية'},
+ {key:'process',title:'آلية العمل',description:'خطوات العمل والإرشادات المعروضة ضمن الصفحة الرئيسية.',route:'home',section:'process',group:'أقسام الصفحة الرئيسية'},
+ {key:'interface',title:'رسائل النماذج والتنبيهات',description:'التسميات العامة ورسائل التحقق والتنبيهات التي تظهر داخل النماذج.',route:'request',section:'interface',group:'عناصر مشتركة'},
  {key:'portfolio',title:'أعمالنا',description:'مقدمة المعرض وتصنيفاته، مع إدارة الأعمال المنشورة وصورها.',route:'portfolio',section:'portfolio',group:'الصفحات الأساسية',manager:'portfolio'},
  {key:'reports',title:'مكتبة التقارير',description:'محتوى المكتبة والبحث، إضافة التقارير الجاهزة وأسعارها وتفاصيلها.',route:'reports',section:'reports',group:'الصفحات الأساسية',manager:'reports'},
  {key:'report-order',title:'طلب نسخة من تقرير',description:'نموذج الطلب المرتبط بكل تقرير؛ اختر تقريراً من المكتبة لفتح نموذج النسخة المخصصة.',route:'reports',section:'reports',group:'الصفحات الأساسية'},

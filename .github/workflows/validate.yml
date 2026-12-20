@@ -1,4 +1,4 @@
-name: Validate site scripts
+name: Validate EP Services
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   pull_request:
 
 jobs:
-  javascript-syntax:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,3 +23,6 @@ jobs:
           node --check js/app.js
           node --check js/admin-config.js
           node --check js/admin.js
+          node --check scripts/validate-site.mjs
+      - name: Validate local page assets and public configuration
+        run: node scripts/validate-site.mjs

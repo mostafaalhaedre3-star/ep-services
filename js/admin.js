@@ -158,7 +158,7 @@ var BUILTIN_SITE_PAGES=[
  {key:'service-details',title:'تفاصيل الخدمة',description:'صفحة تفاصيل كل خدمة وآلية عرض نطاقها ومتطلباتها.',route:'service/reports',section:'services',group:'الصفحات الأساسية'},
  {key:'portfolio',title:'أعمالنا',description:'مقدمة المعرض وتصنيفاته، مع إدارة الأعمال المنشورة وصورها.',route:'portfolio',section:'portfolio',group:'الصفحات الأساسية',manager:'portfolio'},
  {key:'reports',title:'مكتبة التقارير',description:'محتوى المكتبة والبحث، إضافة التقارير الجاهزة وأسعارها وتفاصيلها.',route:'reports',section:'reports',group:'الصفحات الأساسية',manager:'reports'},
- {key:'report-order',title:'طلب نسخة من تقرير',description:'نموذج طلب نسخة مخصصة من تقرير منشور؛ يعتمد على اختيار تقرير من المكتبة.',route:'report-order',section:'reports',group:'الصفحات الأساسية'},
+ {key:'report-order',title:'طلب نسخة من تقرير',description:'نموذج الطلب المرتبط بكل تقرير؛ اختر تقريراً من المكتبة لفتح نموذج النسخة المخصصة.',route:'reports',section:'reports',group:'الصفحات الأساسية'},
  {key:'request',title:'تقديم طلب خدمة',description:'مقدمة النموذج وحقوله ورسائل الإرشاد ورفع الملفات.',route:'request',section:'request',group:'الصفحات الأساسية'},
  {key:'contact',title:'تواصل معنا',description:'بيانات التواصل وأزرار واتساب وتيليغرام وروابط الحسابات.',route:'contact',section:'contact',group:'الصفحات الأساسية'},
  {key:'faq',title:'الأسئلة الشائعة',description:'عنوان الصفحة والأسئلة والأجوبة.',route:'faq',section:'faq',group:'الصفحات الأساسية'},

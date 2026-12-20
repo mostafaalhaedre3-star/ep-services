@@ -123,6 +123,13 @@
     var form = document.getElementById('rf');
     if (!form) return;
     var fi = document.getElementById('files'), fl = document.getElementById('fl'), fileError = '', sending = false;
+    var clock = new Date(), today = new Date(clock.getTime() - clock.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    form.addEventListener('input', function (e) {
+      var el = e.target;
+      if (!el || !el.name || !document.getElementById('e-' + el.name)) return;
+      document.getElementById('e-' + el.name).textContent = '';
+      el.removeAttribute('aria-invalid');
+    });
     var allowed = /\.(pdf|doc|docx|ppt|pptx|xls|xlsx|zip|rar|jpe?g|png|gif|webp)$/i;
     fi.onchange = function () {
       var files = Array.prototype.slice.call(fi.files), total = files.reduce(function (n, x) { return n + x.size; }, 0);
@@ -139,7 +146,7 @@
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';
         if (r.indexOf('r') > -1 && !val) msg = t.f.req;
         else if ((n === 'name' || n === 'spec' || n === 'title') && val.length < 2) msg = t.f.min2;
-        else if (n === 'desc' && val.length < 5) msg = t.f.min5;
+        else if (n === 'desc' && val.length < 5) msg = t.f.min5;\n        else if (n === 'date' && val && val < today) msg = t.f.past;
         else if (r === 'rp' && !/^\+?[0-9\s-]{8,16}$/.test(val)) msg = t.f.ph;
         else if (r === 'e' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = t.f.em;
         document.getElementById('e-' + n).textContent = msg;

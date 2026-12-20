@@ -1,0 +1,25 @@
+name: Validate site scripts
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check js/config.js
+          node --check js/content.js
+          node --check js/app.js
+          node --check js/admin-config.js
+          node --check js/admin.js

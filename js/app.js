@@ -49,24 +49,25 @@
     },
     portfolio: function (t) {
       var p = t.port;
-      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p><div class="grid">' + CFG.portfolio.map(function (it) {
+      var works = CFG.portfolio.filter(function (it) { return it && !it.placeholder && it.img && it.title; });
+      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p>' + (works.length ? '<div class="grid">' + works.map(function (it) {
         var cat = p.cats[it.cat] || '';
         var media = it.img ? '<img src="' + it.img + '" alt="' + (it.title || cat) + '" loading="lazy">' : '<div class="ph">' + ic('projects') + '</div>';
         return '<article class="card">' + media + '<h3>' + (it.title || cat) + '</h3><p>' + (it.desc || p.phd) + '</p><small>' + cat + (it.placeholder ? ' | ' + p.ph : '') + '</small></article>';
-      }).join('') + '</div></div></section>';
+      }).join('') + '</div>' : '<p class="note">' + p.empty + '</p>') + '</div></section>';
     },
     request: function (t, pre) {
       var f = t.f, l = f.l;
       function fld(n, inner) { return '<div class="fld"><label for="' + n + '">' + l[n] + '</label>' + inner + '<small class="err" id="e-' + n + '" role="alert"></small></div>'; }
       function inp(n, type, extra) { return fld(n, '<input id="' + n + '" name="' + n + '" type="' + (type || 'text') + '" ' + (extra || '') + '>'); }
       var opts = '<option value="">' + f.pre + '</option>' + t.services.map(function (s) { return '<option value="' + s.id + '"' + (s.id === pre ? ' selected' : '') + '>' + s.t + '</option>'; }).join('');
-      var today = new Date().toISOString().slice(0, 10);
+      var now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       return '<section class="sec"><div class="w narrow"><h1>' + f.h + '</h1><p>' + f.intro + '</p><form id="rf" novalidate>' +
-        inp('name', 'text', 'autocomplete="name"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel"') + inp('email', 'email', 'autocomplete="email"') +
-        fld('service', '<select id="service" name="service">' + opts + '</select>') + inp('spec') + inp('title') +
-        fld('desc', '<textarea id="desc" name="desc" rows="5"></textarea>') + inp('soft') + inp('date', 'date', 'min="' + today + '"') +
-        fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.docx,.pptx,.zip,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
-        '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status"></p></form></div></section>';
+        inp('name', 'text', 'autocomplete="name" required maxlength="100"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel" required maxlength="20"') + inp('email', 'email', 'autocomplete="email" maxlength="120"') +
+        fld('service', '<select id="service" name="service" required>' + opts + '</select>') + inp('spec', 'text', 'required maxlength="120"') + inp('title', 'text', 'required maxlength="160"') +
+        fld('desc', '<textarea id="desc" name="desc" rows="5" required maxlength="3000"></textarea>') + inp('soft', 'text', 'maxlength="160"') + inp('date', 'date', 'min="' + today + '" required') +
+        fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
+        '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
     contact: function (t) {
       var c = t.contact;
@@ -81,22 +82,58 @@
   };
   function steps(a) { return '<ol class="steps">' + a.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + x[1] + '</span></li>'; }).join('') + '</ol>'; }
 
-  /* ---- request form: validation + WhatsApp message ---- */
+  /* ---- request form: validation, secure Supabase save/upload, then WhatsApp ---- */
   var RULES = { name: 'r', phone: 'rp', email: 'e', service: 'r', spec: 'r', title: 'r', desc: 'r', soft: '', date: 'r' };
-  function buildMessage(t, el) {
+  var db = null;
+  try {
+    if (window.supabase && window.EP_ADMIN_CONFIG && window.EP_ADMIN_CONFIG.supabaseUrl && window.EP_ADMIN_CONFIG.publishableKey) {
+      db = window.supabase.createClient(window.EP_ADMIN_CONFIG.supabaseUrl, window.EP_ADMIN_CONFIG.publishableKey);
+    }
+  } catch (e) { db = null; }
+
+  function buildMessage(t, el, requestId, uploadErrors) {
     var l = t.f.l, sv = svc(t, el.service.value), names = Array.prototype.map.call(el.files.files, function (x) { return x.name; });
     var v = function (n) { return el[n].value.trim() || t.f.none; };
     return [t.f.mh, '', l.name + ': ' + v('name'), l.phone + ': ' + v('phone'), l.email.replace(/ \(.*\)/, '') + ': ' + v('email'), l.service + ': ' + sv.t,
       l.spec + ': ' + v('spec'), l.title + ': ' + v('title'), l.desc + ': ' + v('desc'), l.soft.replace(/ \(.*\)/, '') + ': ' + v('soft'), l.date + ': ' + v('date'),
-      t.f.mf + ': ' + (names.length ? names.join(', ') : t.f.none)].join('\n');
+      (lang === 'ar' ? 'رقم الطلب' : 'Request reference') + ': ' + (requestId || (lang === 'ar' ? 'لم يُحفظ بعد' : 'Not saved')),
+      t.f.mf + ': ' + (names.length ? names.join(', ') : t.f.none),
+      uploadErrors && uploadErrors.length ? (lang === 'ar' ? 'تعذر رفع بعض الملفات: ' : 'Some files could not be uploaded: ') + uploadErrors.join(', ') : ''].filter(Boolean).join('\n');
+  }
+  function makeId() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var bytes = new Uint8Array(16);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (var i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+    bytes[6] = (bytes[6] & 15) | 64; bytes[8] = (bytes[8] & 63) | 128;
+    var h = Array.prototype.map.call(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    return h.slice(0,8)+'-'+h.slice(8,12)+'-'+h.slice(12,16)+'-'+h.slice(16,20)+'-'+h.slice(20);
+  }
+  function safeFileName(name) { return name.normalize ? name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g, '_') : name.replace(/[^a-zA-Z0-9._-]/g, '_'); }
+  function fileMime(file) {
+    var ext = file.name.split('.').pop().toLowerCase(), types = {
+      pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      zip:'application/zip',rar:'application/vnd.rar',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',webp:'image/webp'
+    };
+    return types[ext] || file.type || 'application/octet-stream';
   }
   function bindForm(t) {
     var form = document.getElementById('rf');
     if (!form) return;
-    var fi = document.getElementById('files'), fl = document.getElementById('fl');
-    fi.onchange = function () { fl.textContent = Array.prototype.map.call(fi.files, function (x) { return x.name; }).join(', '); };
-    form.onsubmit = function (e) {
+    var fi = document.getElementById('files'), fl = document.getElementById('fl'), fileError = '', sending = false;
+    var allowed = /\.(pdf|doc|docx|ppt|pptx|xls|xlsx|zip|rar|jpe?g|png|gif|webp)$/i;
+    fi.onchange = function () {
+      var files = Array.prototype.slice.call(fi.files), total = files.reduce(function (n, x) { return n + x.size; }, 0);
+      fileError = files.length > 10 ? t.f.fileCount : total > 20 * 1024 * 1024 ? t.f.fileSize : files.some(function (x) { return !allowed.test(x.name); }) ? t.f.fileType : '';
+      fl.textContent = files.map(function (x) { return x.name + ' (' + (x.size / 1024 / 1024).toFixed(2) + ' MB)'; }).join('، ') + (fileError ? ' — ' + fileError : '');
+      fl.setAttribute('role', 'status'); fi.setAttribute('aria-invalid', fileError ? 'true' : 'false');
+    };
+    form.onsubmit = async function (e) {
       e.preventDefault();
+      if (sending) return;
+      if (fileError) { fl.textContent = fileError; fi.focus(); return; }
       var first = null;
       Object.keys(RULES).forEach(function (n) {
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';
@@ -108,8 +145,45 @@
         if (msg && !first) first = el;
       });
       if (first) { first.focus(); return; }
-      document.getElementById('st').textContent = t.f.open;
-      window.location.href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(buildMessage(t, form.elements));
+
+      var status = document.getElementById('st'), button = form.querySelector('[type="submit"]');
+      var requestId = makeId(), files = Array.prototype.slice.call(fi.files), uploadErrors = [];
+      var data = {
+        id: requestId, customer_name: form.elements.name.value.trim(), phone: form.elements.phone.value.trim(),
+        email: form.elements.email.value.trim() || null, service_type: form.elements.service.value,
+        academic_specialization: form.elements.spec.value.trim(), request_title: form.elements.title.value.trim(),
+        description: form.elements.desc.value.trim(), software: form.elements.soft.value.trim() || null,
+        deadline: form.elements.date.value || null, status: 'new'
+      };
+      sending = true; button.disabled = true;
+      status.textContent = lang === 'ar' ? 'جارٍ حفظ الطلب ورفع الملفات بشكل آمن…' : 'Saving your request and securely uploading files…';
+
+      if (db) {
+        try {
+          var saved = await db.from('service_requests').insert(data);
+          if (saved.error) throw new Error(saved.error.message);
+          for (var i = 0; i < files.length; i++) {
+            var file = files[i], path = requestId + '/' + makeId() + '_' + safeFileName(file.name);
+            var uploaded = await db.storage.from('ep-request-files').upload(path, file, { cacheControl: '3600', upsert: false, contentType: fileMime(file) });
+            if (uploaded.error) { uploadErrors.push(file.name + ' (' + uploaded.error.message + ')'); continue; }
+            var meta = await db.from('request_files').insert({
+              request_id: requestId, storage_path: path, original_name: file.name,
+              mime_type: fileMime(file), size_bytes: file.size
+            });
+            if (meta.error) uploadErrors.push(file.name + ' (' + meta.error.message + ')');
+          }
+        } catch (err) {
+          status.textContent = (lang === 'ar' ? 'تعذر حفظ الطلب أو الاتصال بالخادم: ' : 'Could not save the request or reach the server: ') + (err && err.message ? err.message : 'Network error') + (lang === 'ar' ? ' حاول مرة أخرى.' : ' Please try again.');
+          sending = false; button.disabled = false; return;
+        }
+        status.textContent = uploadErrors.length
+          ? (lang === 'ar' ? 'حُفظ الطلب، لكن تعذر رفع بعض الملفات. ستُفتح واتساب لتتمكن من إرسالها يدوياً.' : 'Request saved, but some files failed to upload. WhatsApp will open so you can send them manually.')
+          : (lang === 'ar' ? 'تم حفظ الطلب' + (files.length ? ' ورفع الملفات' : '') + ' بنجاح. جارٍ فتح واتساب…' : 'Request' + (files.length ? ' and files' : '') + ' saved successfully. Opening WhatsApp…');
+      } else {
+        status.textContent = lang === 'ar' ? 'الاتصال بقاعدة البيانات غير متاح حالياً؛ سيُرسل الطلب عبر واتساب فقط.' : 'Database connection is unavailable; the request will be sent through WhatsApp only.';
+      }
+      var message = buildMessage(t, form.elements, db ? requestId : null, uploadErrors);
+      window.location.href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(message);
     };
   }
 

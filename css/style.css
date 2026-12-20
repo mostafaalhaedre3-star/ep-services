@@ -267,3 +267,15 @@ footer p{margin:4px 0}
 }
 
 @supports(padding:max(0px)){footer{padding-bottom:max(24px,env(safe-area-inset-bottom))}#top{inset-block-end:max(14px,calc(env(safe-area-inset-bottom) + 10px))}}
+
+
+/* Keep portfolio cards and long user-provided text inside narrow phone screens. */
+#app,.dashboard-workspace,.grid,#portfolio-public-list,.card{min-width:0;max-width:100%}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.card>*{min-width:0;max-width:100%}
+.card h3,.card p,.card small{overflow-wrap:anywhere;word-break:break-word}
+.card img{display:block;max-width:100%}
+@media(max-width:600px){
+ #portfolio-public-list .grid{grid-template-columns:minmax(0,1fr);width:100%}
+ #portfolio-public-list .card{width:100%;min-width:0}
+}

@@ -252,7 +252,7 @@
     var t = C[lang], h = location.hash.replace(/^#\/?/, '').split('/'), name = V[h[0]] ? h[0] : 'home';
     app.innerHTML = '<div class="view">' + V[name](t, h[1]) + '</div>';
     var s = name === 'service' && svc(t, h[1]);
-    document.title = (s ? s.t : t.nav[name] || t.nav.home) + ' | EP Services';
+    document.title = (s ? s.t : name === 'privacy' ? (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') : name === 'terms' ? (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') : t.nav[name] || t.nav.home) + ' | EP Services';
     Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
       var on = a.getAttribute('href') === '#/' + (name === 'service' ? 'services' : name);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

@@ -68,3 +68,5 @@ footer a{color:#fff}
 #fl[aria-invalid=true]{color:#8b2929;border:1px solid #9b3b3b;background:#fff5f5}
 #st{min-height:1.5em}
 input[type=file]{padding:9px;background:#fff}
+
+.legal-section{padding:2px 0 14px;border-bottom:1px solid var(--silver)}.legal-section:last-of-type{border-bottom:0}.legal-section h2{font-size:1.2rem;margin:18px 0 6px}.legal-section p{margin:0}

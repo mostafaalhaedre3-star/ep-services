@@ -49,11 +49,12 @@
     },
     portfolio: function (t) {
       var p = t.port;
-      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p><div class="grid">' + CFG.portfolio.map(function (it) {
+      var works = CFG.portfolio.filter(function (it) { return it && !it.placeholder && it.img && it.title; });
+      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p>' + (works.length ? '<div class="grid">' + works.map(function (it) {
         var cat = p.cats[it.cat] || '';
         var media = it.img ? '<img src="' + it.img + '" alt="' + (it.title || cat) + '" loading="lazy">' : '<div class="ph">' + ic('projects') + '</div>';
         return '<article class="card">' + media + '<h3>' + (it.title || cat) + '</h3><p>' + (it.desc || p.phd) + '</p><small>' + cat + (it.placeholder ? ' | ' + p.ph : '') + '</small></article>';
-      }).join('') + '</div></div></section>';
+      }).join('') + '</div>' : '<p class="note">' + p.empty + '</p>') + '</div></section>';
     },
     request: function (t, pre) {
       var f = t.f, l = f.l;
@@ -65,7 +66,7 @@
         inp('name', 'text', 'autocomplete="name"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel"') + inp('email', 'email', 'autocomplete="email"') +
         fld('service', '<select id="service" name="service">' + opts + '</select>') + inp('spec') + inp('title') +
         fld('desc', '<textarea id="desc" name="desc" rows="5"></textarea>') + inp('soft') + inp('date', 'date', 'min="' + today + '"') +
-        fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.docx,.pptx,.zip,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
+        fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
         '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status"></p></form></div></section>';
     },
     contact: function (t) {
@@ -93,10 +94,18 @@
   function bindForm(t) {
     var form = document.getElementById('rf');
     if (!form) return;
-    var fi = document.getElementById('files'), fl = document.getElementById('fl');
-    fi.onchange = function () { fl.textContent = Array.prototype.map.call(fi.files, function (x) { return x.name; }).join(', '); };
+    var fi = document.getElementById('files'), fl = document.getElementById('fl'), fileError = '';
+    var allowed = /\\.(pdf|doc|docx|ppt|pptx|xls|xlsx|zip|rar|jpe?g|png|gif|webp)$/i;
+    fi.onchange = function () {
+      var files = Array.prototype.slice.call(fi.files), total = files.reduce(function (n, x) { return n + x.size; }, 0);
+      fileError = files.length > 10 ? t.f.fileCount : total > 20 * 1024 * 1024 ? t.f.fileSize : files.some(function (x) { return !allowed.test(x.name); }) ? t.f.fileType : '';
+      fl.textContent = files.map(function (x) { return x.name; }).join(', ') + (fileError ? ' — ' + fileError : '');
+      fl.setAttribute('role', 'status');
+      fi.setAttribute('aria-invalid', fileError ? 'true' : 'false');
+    };
     form.onsubmit = function (e) {
       e.preventDefault();
+      if (fileError) { fi.focus(); return; }
       var first = null;
       Object.keys(RULES).forEach(function (n) {
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';

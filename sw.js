@@ -5,7 +5,7 @@ const SHELL = [
   "./", "./index.html", "./offline.html", "./manifest.webmanifest",
   "./assets/favicon.svg", "./assets/app-icon.svg", "./assets/logo.jpg.jpg",
   "./css/style.css?v=20261220-21",
-  "./js/config.js?v=20261220-21", "./js/content.js?v=20261220-21",
+  "./js/admin-config.js?v=20261220-21", "./js/config.js?v=20261220-21", "./js/content.js?v=20261220-21",
   "./js/app.js?v=20261220-21", "./js/pwa.js?v=20261220-21"
 ];
 self.addEventListener("install", event => {

@@ -365,3 +365,30 @@ footer{margin-top:30px;color:#778491}
 #dashboard>.admin-tabs{top:76px}
 @media(max-width:680px){#dashboard>.admin-tabs{top:62px}}
 @supports(padding:max(0px)){body{padding-bottom:max(0px,env(safe-area-inset-bottom))}header{padding-top:env(safe-area-inset-top)}}
+
+
+/* Mobile fit + clear navigation layers: only the dashboard's main tabs stay sticky. */
+#dashboard,.dashboard-workspace,.dashboard-main-views,#completed-view,#completed-list,.request-list{min-width:0;max-width:100%}
+#completed-list{width:100%}
+#completed-list .completed-request{width:100%;min-width:0;max-width:100%;overflow:hidden}
+.completed-request .request-top>div{flex:1 1 auto;min-width:0;max-width:100%}
+.completed-request .request-number,.completed-request h2,.completed-request .meta,.completed-request .details,.completed-request .files a{overflow-wrap:anywhere;word-break:break-word}
+.completed-request .request-top .pill{flex:0 0 auto;align-self:flex-start}
+.completed-request .details{white-space:pre-wrap}
+#content-view .content-mode-tabs{position:relative;top:auto;z-index:2}
+#content-view .content-tabs{position:relative;top:auto;z-index:1;max-width:100%;overscroll-behavior-x:contain}
+#completed-view,#portfolio-view,#pages-view,#content-view{scroll-margin-top:138px}
+@media(max-width:680px){
+ html{scroll-padding-top:132px}
+ #dashboard>.admin-tabs{top:62px}
+ .completed-request{padding:13px}
+ .completed-request .request-top>div{width:100%}
+ .completed-request .meta{line-height:1.7}
+ .completed-request .files{min-width:0;max-width:100%}
+ .completed-request .files a{min-width:0;max-width:100%;white-space:normal}
+ .catalog-heading,.completed-heading,.custom-page-form-heading,.custom-page-blocks-heading{min-width:0}
+ .catalog-heading>div,.completed-heading>div{min-width:0;max-width:100%}
+ #content-view .content-mode-tabs{gap:5px}
+ #content-view .content-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scroll-snap-type:x proximity;padding:6px;gap:6px}
+ #content-view .content-tabs>.admin-tab{flex:0 0 auto;width:auto;scroll-snap-align:start;padding:9px 12px}
+}

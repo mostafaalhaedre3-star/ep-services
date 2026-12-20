@@ -17,7 +17,7 @@
 <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
 <section id="dashboard" hidden>
 <div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1 id="dashboard-view-title">الطلبات الحالية</h1><p id="dashboard-view-subtitle" class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><div class="welcome-actions"><a class="secondary" href="./index.html" target="_blank" rel="noopener">فتح الموقع</a><button id="refresh" class="secondary">تحديث الطلبات</button></div></div>
-<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
+<nav class="admin-tabs" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">الصفحات الجديدة</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
 <div id="dashboard-workspace" class="dashboard-workspace"><div class="dashboard-main-views">
 <div id="requests-view">
 <div class="stats" id="stats"></div>
@@ -78,6 +78,27 @@
 <p id="work-message" class="message" role="status"></p>
 </form>
 <div id="portfolio-list" class="catalog-list"><div class="empty">لا توجد أعمال مضافة بعد.</div></div>
+</section>
+<section id="pages-view" class="catalog-admin" hidden aria-labelledby="pages-heading">
+<div class="catalog-heading"><div><h2 id="pages-heading">منشئ صفحات الموقع</h2><p class="muted">أنشئ صفحات جديدة وصمّم أقسامها، ثم عاينها وانشرها برابط مستقل.</p></div><button id="new-custom-page" class="secondary" type="button">إنشاء صفحة جديدة</button></div>
+<div class="pages-builder-layout">
+<div class="custom-pages-column"><h3>صفحاتك</h3><div id="custom-pages-list" class="catalog-list"><div class="empty">جارٍ تحميل الصفحات…</div></div></div>
+<form id="custom-page-form" class="report-editor custom-page-form" hidden>
+<div class="custom-page-form-heading"><div><h3 id="custom-page-form-title">إنشاء صفحة</h3><p class="muted">عدّل التفاصيل وأضف الأقسام التي تريدها. تظهر تغييراتك في المعاينة.</p></div><button id="cancel-custom-page" class="secondary" type="button">إغلاق</button></div>
+<input id="custom-page-id" type="hidden">
+<div class="editor-grid">
+<label>عنوان الصفحة بالعربية<input id="custom-page-title-ar" maxlength="120" required placeholder="مثلاً: خدماتنا المتقدمة"></label>
+<label>عنوان الصفحة بالإنكليزية<input id="custom-page-title-en" maxlength="120" placeholder="Page title"></label>
+<label>رابط الصفحة (بالإنكليزية، دون مسافات)<input id="custom-page-slug" maxlength="48" pattern="[a-z0-9][a-z0-9-]{1,47}" required placeholder="advanced-services"></label>
+<label class="wide">وصف مختصر لمحركات البحث<input id="custom-page-description" maxlength="240" placeholder="وصف مختصر يظهر في نتائج البحث"></label>
+</div>
+<div class="row custom-page-publish-row"><label class="publish-toggle"><input id="custom-page-published" type="checkbox"> نشر الصفحة للزوار</label><label class="publish-toggle"><input id="custom-page-show-nav" type="checkbox" checked> إظهار الصفحة في القائمة العلوية</label></div>
+<div class="custom-page-blocks-heading"><div><h3>محتويات الصفحة</h3><p class="muted">رتّب الأقسام كما تريد، وكل قسم تگدر تعدّل نصوصه وصورته وزره.</p></div>
+<div class="custom-page-add-block"><select id="custom-page-block-type" aria-label="نوع القسم"><option value="hero">واجهة رئيسية</option><option value="text">قسم نصي</option><option value="image">صورة</option><option value="features">مميزات وقائمة</option><option value="cta">دعوة لاتخاذ إجراء</option></select><button id="add-custom-page-block" class="secondary" type="button">إضافة قسم</button></div></div>
+<div id="custom-page-blocks" class="custom-page-blocks"></div>
+<div class="row custom-page-actions"><button class="primary editor-save" type="submit">حفظ الصفحة</button><button id="cancel-custom-page-bottom" class="secondary" type="button">إلغاء</button><span id="custom-page-message" class="message" role="status"></span></div>
+</form>
+</div>
 </section>
 <section id="content-view" class="catalog-admin" hidden aria-labelledby="content-heading">
 <div class="catalog-heading"><div><h2 id="content-heading">محرر الموقع المرئي</h2><p class="muted">عدّل المحتوى وشاهد النتيجة فوراً. اضغط على أي نص في المعاينة للانتقال إلى الحقل المسؤول عنه.</p></div><label>لغة التحرير <select id="content-locale"><option value="ar">العربية</option><option value="en">English</option></select></label></div>

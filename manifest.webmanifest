@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "EP Services | الخدمات الأكاديمية والهندسية",
+  "short_name": "EP Services",
+  "description": "منصة الخدمات الأكاديمية والهندسية من Electric Pulse",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#18212b",
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

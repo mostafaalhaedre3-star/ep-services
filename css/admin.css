@@ -392,3 +392,58 @@ footer{margin-top:30px;color:#778491}
  #content-view .content-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scroll-snap-type:x proximity;padding:6px;gap:6px}
  #content-view .content-tabs>.admin-tab{flex:0 0 auto;width:auto;scroll-snap-align:start;padding:9px 12px}
 }
+
+
+/* Admin topbar contrast and the real Electric Pulse brand mark. */
+.admin-topbar{
+  color:#fff;
+}
+.admin-topbar .brand,
+.admin-topbar .brand span,
+.admin-topbar .brand small,
+.admin-topbar .head-actions a,
+.admin-topbar .head-actions button{
+  color:#fff!important;
+}
+.admin-topbar .brand{
+  gap:10px;
+}
+.admin-topbar .brand:before{
+  content:none!important;
+  display:none!important;
+}
+.admin-brand-logo{
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  height:42px;
+  padding:3px;
+  object-fit:contain;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  background:#fff;
+}
+.admin-topbar .brand small{
+  border-color:rgba(255,255,255,.24);
+  background:rgba(255,255,255,.07);
+}
+.admin-topbar .head-actions a,
+.admin-topbar .head-actions button{
+  border-color:rgba(255,255,255,.28);
+}
+.admin-tab.active,
+.content-mode-tab.active,
+.primary,
+.catalog-heading>.secondary,
+.completed-heading>.secondary,
+.catalog-heading>button,
+.preview-controls .secondary.active{
+  color:#fff!important;
+}
+.symbol{
+  color:#fff!important;
+}
+@media(max-width:680px){
+  .admin-brand-logo{flex-basis:36px;width:36px;height:36px}
+  .admin-topbar .brand{gap:7px}
+}

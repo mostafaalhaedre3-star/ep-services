@@ -50,12 +50,7 @@
     },
     portfolio: function (t) {
       var p = t.port;
-      var works = CFG.portfolio.filter(function (it) { return it && !it.placeholder && it.img && it.title; });
-      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p>' + (works.length ? '<div class="grid">' + works.map(function (it) {
-        var cat = p.cats[it.cat] || '';
-        var media = it.img ? '<img src="' + it.img + '" alt="' + (it.title || cat) + '" loading="lazy">' : '<div class="ph">' + ic('projects') + '</div>';
-        return '<article class="card">' + media + '<h3>' + (it.title || cat) + '</h3><p>' + (it.desc || p.phd) + '</p><small>' + cat + (it.placeholder ? ' | ' + p.ph : '') + '</small></article>';
-      }).join('') + '</div>' : '<p class="note">' + p.empty + '</p>') + '</div></section>';
+      return '<section class="sec"><div class="w"><h1>' + p.h + '</h1><p>' + p.p + '</p><div id="portfolio-public-list"><p class="note">' + p.empty + '</p></div></div></section>';
     },
     request: function (t, pre) {
       var f = t.f, l = f.l;
@@ -328,6 +323,9 @@
     });
   }
 
+
+  function bindPortfolio(t){var root=document.getElementById('portfolio-public-list');if(!root)return;if(!db){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}db.from('portfolio_works').select('title,category,description,image_url').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false}).then(function(res){if(res.error)throw res.error;var rows=res.data||[];if(!rows.length){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}root.innerHTML='<div class="grid">'+rows.map(function(w){var cat=t.port.cats[w.category]||'';var image=w.image_url&&/^https:\/\//i.test(w.image_url)?'<img src="'+htmlSafe(w.image_url)+'" alt="'+htmlSafe(w.title)+'" loading="lazy">':'<div class="ph">'+ic('projects')+'</div>';return '<article class="card">'+image+'<h3>'+htmlSafe(w.title)+'</h3><p>'+htmlSafe(w.description||t.port.phd)+'</p><small>'+htmlSafe(cat)+'</small></article>';}).join('')+'</div>';}).catch(function(){root.innerHTML='<p class="note">'+t.port.empty+'</p>';});}
+
   /* ---- router, chrome ---- */
   function render() {
     var t = C[lang], route = location.hash.slice(1), h, name;
@@ -345,6 +343,7 @@
     document.getElementById('menu').setAttribute('aria-expanded', 'false');
     bindForm(t);
     if (name === 'reports' || name === 'report-order') bindReports(t, h[1] || '', name === 'report-order');
+    if (name === 'portfolio') bindPortfolio(t);
     window.scrollTo(0, 0);
   }
   function chrome() {

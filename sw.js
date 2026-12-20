@@ -1,10 +1,10 @@
 /* EP Services service worker: cache the public shell only. Never cache admin or Supabase data. */
 "use strict";
-const CACHE = "ep-services-shell-v25";
+const CACHE = "ep-services-shell-v26";
 const SHELL = [
   "./", "./index.html", "./offline.html", "./manifest.webmanifest",
   "./assets/favicon.svg", "./assets/app-icon.svg", "./assets/logo.jpg.jpg",
-  "./css/style.css?v=20261221-28",
+  "./css/style.css?v=20261221-29",
   "./js/admin-config.js?v=20261221-26", "./js/config.js?v=20261221-26", "./js/content.js?v=20261221-26",
   "./js/app.js?v=20261221-28", "./js/pwa.js?v=20261221-26"
 ];

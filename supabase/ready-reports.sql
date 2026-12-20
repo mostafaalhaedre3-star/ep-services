@@ -52,6 +52,22 @@ create policy "Admins can manage ready reports"
   using (exists (select 1 from public.admin_users au where au.user_id = (select auth.uid())))
   with check (exists (select 1 from public.admin_users au where au.user_id = (select auth.uid())));
 
+drop policy if exists "Visitors can submit service requests" on public.service_requests;
+create policy "Visitors can submit service requests"
+  on public.service_requests for insert to anon, authenticated
+  with check (
+    status = 'new'
+    and admin_notes is null
+    and whatsapp_opened_at is null
+    and (
+      ready_report_id is null
+      or exists (
+        select 1 from public.ready_reports rr
+        where rr.id = ready_report_id and rr.is_published = true
+      )
+    )
+  );
+
 grant usage on schema public to anon, authenticated;
 grant select on public.ready_reports to anon, authenticated;
 grant insert, update, delete on public.ready_reports to authenticated;

@@ -63,9 +63,9 @@
       var opts = '<option value="">' + f.pre + '</option>' + t.services.map(function (s) { return '<option value="' + s.id + '"' + (s.id === pre ? ' selected' : '') + '>' + s.t + '</option>'; }).join('');
       var now = new Date(), today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
       return '<section class="sec"><div class="w narrow"><h1>' + f.h + '</h1><p>' + f.intro + '</p><form id="rf" novalidate>' +
-        inp('name', 'text', 'autocomplete="name" required maxlength="100"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel" required maxlength="20"') + inp('email', 'email', 'autocomplete="email" maxlength="120"') +
-        fld('service', '<select id="service" name="service" required>' + opts + '</select>') + inp('spec', 'text', 'required maxlength="120"') + inp('title', 'text', 'required maxlength="160"') +
-        fld('desc', '<textarea id="desc" name="desc" rows="5" required maxlength="3000"></textarea>') + inp('soft', 'text', 'maxlength="160"') + inp('date', 'date', 'min="' + today + '" required') +
+        inp('name', 'text', 'autocomplete="name" required minlength="2" maxlength="100"') + inp('phone', 'tel', 'autocomplete="tel" inputmode="tel" required maxlength="20"') + inp('email', 'email', 'autocomplete="email" maxlength="120"') +
+        fld('service', '<select id="service" name="service" required>' + opts + '</select>') + inp('spec', 'text', 'required minlength="2" maxlength="120"') + inp('title', 'text', 'required minlength="2" maxlength="160"') +
+        fld('desc', '<textarea id="desc" name="desc" rows="5" required minlength="5" maxlength="3000"></textarea>') + inp('soft', 'text', 'maxlength="160"') + inp('date', 'date', 'min="' + today + '" required') +
         fld('files', '<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip,.rar,image/*"><small>' + f.hint + '</small><div id="fl"></div>') +
         '<p class="note">' + f.note + '</p><button class="btn" type="submit">' + f.send + '</button><p id="st" role="status" aria-live="polite"></p></form></div></section>';
     },
@@ -138,6 +138,8 @@
       Object.keys(RULES).forEach(function (n) {
         var el = form.elements[n], val = el.value.trim(), r = RULES[n], msg = '';
         if (r.indexOf('r') > -1 && !val) msg = t.f.req;
+        else if ((n === 'name' || n === 'spec' || n === 'title') && val.length < 2) msg = t.f.min2;
+        else if (n === 'desc' && val.length < 5) msg = t.f.min5;
         else if (r === 'rp' && !/^\+?[0-9\s-]{8,16}$/.test(val)) msg = t.f.ph;
         else if (r === 'e' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = t.f.em;
         document.getElementById('e-' + n).textContent = msg;

@@ -87,3 +87,5 @@ button:disabled{opacity:.6;cursor:wait}
 .design-range-grid input[type=range]{padding:0;accent-color:var(--navy)}
 .design-range-grid select{margin-top:5px}
 @media(max-width:600px){.design-color-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.design-range-grid{grid-template-columns:1fr}}
+
+.ep-editable-media{cursor:pointer;outline:2px dashed rgba(197,203,210,.9);outline-offset:-7px}.ep-editable-media:hover{outline:3px solid var(--steel);}

@@ -250,7 +250,10 @@
 
   /* ---- router, chrome ---- */
   function render() {
-    var t = C[lang], route = location.hash.replace(/^#\\/?/, '').split('?')[0].split('&')[0], h = route.split('/'), name = V[h[0]] ? h[0] : 'home';
+    var t = C[lang], route = location.hash.slice(1), h, name;
+    if (route.charAt(0) === '/') route = route.slice(1);
+    route = route.split('?')[0].split('&')[0];
+    h = route.split('/'); name = V[h[0]] ? h[0] : 'home';
     app.innerHTML = '<div class="view">' + V[name](t, h[1]) + '</div>';
     var s = name === 'service' && svc(t, h[1]);
     document.title = (s ? s.t : name === 'privacy' ? (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') : name === 'terms' ? (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') : t.nav[name] || t.nav.home) + ' | EP Services';

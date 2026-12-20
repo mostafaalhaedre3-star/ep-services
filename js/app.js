@@ -250,7 +250,7 @@
 
   /* ---- router, chrome ---- */
   function render() {
-    var t = C[lang], h = location.hash.replace(/^#\/?/, '').split('/'), name = V[h[0]] ? h[0] : 'home';
+    var t = C[lang], route = location.hash.replace(/^#\\/?/, '').split('?')[0].split('&')[0], h = route.split('/'), name = V[h[0]] ? h[0] : 'home';
     app.innerHTML = '<div class="view">' + V[name](t, h[1]) + '</div>';
     var s = name === 'service' && svc(t, h[1]);
     document.title = (s ? s.t : name === 'privacy' ? (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') : name === 'terms' ? (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') : t.nav[name] || t.nav.home) + ' | EP Services';
@@ -267,7 +267,7 @@
     var t = C[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = t.dir;
-    nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '">' + t.nav[k] + '</a></li>'; }).join('');
+    nav.innerHTML = ['home', 'about', 'services', 'portfolio', 'request', 'contact', 'faq'].map(function (k) { return '<li><a href="#/' + k + '\">' + t.nav[k] + '</a></li>'; }).join('') + '<li><a href="#/privacy">' + (lang === 'ar' ? 'الخصوصية' : 'Privacy') + '</a></li><li><a href="#/terms">' + (lang === 'ar' ? 'الشروط' : 'Terms') + '</a></li>'; }).join('');
     document.getElementById('lang').textContent = t.other;
     document.getElementById('menu').setAttribute('aria-label', lang === 'ar' ? 'فتح القائمة' : 'Open menu');
     document.getElementById('foot').innerHTML = '<div class="w"><p><b>EP Services</b><br>' + t.tag + '</p><p>' + t.foot.assoc + '</p><p><a href="https://wa.me/' + CFG.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a> | <a href="#/faq">' + t.nav.faq + '</a> | <a href="#/contact">' + t.nav.contact + '</a></p><p><a href="#/privacy">' + (lang === 'ar' ? 'سياسة الخصوصية' : 'Privacy Policy') + '</a> | <a href="#/terms">' + (lang === 'ar' ? 'الشروط والأحكام' : 'Terms of Service') + '</a></p><p>&copy; EP Services. ' + t.foot.rights + '</p></div>';

@@ -1,12 +1,12 @@
 /* EP Services service worker: cache the public shell only. Never cache admin or Supabase data. */
 "use strict";
-const CACHE = "ep-services-shell-v20";
+const CACHE = "ep-services-shell-v21";
 const SHELL = [
   "./", "./index.html", "./offline.html", "./manifest.webmanifest",
   "./assets/favicon.svg", "./assets/app-icon.svg", "./assets/logo.jpg.jpg",
-  "./css/style.css?v=20261221-25",
-  "./js/admin-config.js?v=20261221-25", "./js/config.js?v=20261221-25", "./js/content.js?v=20261221-25",
-  "./js/app.js?v=20261221-25", "./js/pwa.js?v=20261221-25"
+  "./css/style.css?v=20261221-26",
+  "./js/admin-config.js?v=20261221-26", "./js/config.js?v=20261221-26", "./js/content.js?v=20261221-26",
+  "./js/app.js?v=20261221-26", "./js/pwa.js?v=20261221-26"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

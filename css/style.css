@@ -99,3 +99,19 @@ input[type=file]{padding:9px;background:#fff}
 .custom-page-hero .btn{margin-top:12px}.custom-page-hero .ep-editable{color:inherit}
 
 .custom-page-hero-media{max-width:760px;margin:0 0 24px}.custom-page-hero-media .custom-page-image{max-height:360px;margin:0;border:1px solid rgba(255,255,255,.16)}
+
+/* Hierarchical navigation for custom main and sub-pages */
+#nav li{position:relative}
+#nav .nav-parent>a{display:flex;align-items:center;gap:7px}
+#nav .nav-caret{font-size:.8em;opacity:.75;line-height:1}
+#nav .nav-submenu{display:none;list-style:none;margin:0;padding:7px;min-width:220px;background:var(--navy);border:1px solid #3a4756;border-radius:10px;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:40;flex-direction:column;gap:2px}
+#nav .nav-submenu a{white-space:nowrap;padding:9px 12px}
+@media(max-width:899px){
+ body.open #nav .nav-submenu{display:flex;position:static;inset:auto;min-width:0;margin:2px 14px 8px;padding:4px 10px;background:rgba(255,255,255,.035);border:0;border-inline-start:2px solid var(--steel);border-radius:0;box-shadow:none}
+ body.open #nav .nav-submenu a{white-space:normal;padding:7px 12px}
+}
+@media(min-width:900px){
+ #nav>ul{display:flex;align-items:center}
+ #nav .nav-submenu{position:absolute;top:calc(100% + 4px);inset-inline-start:0}
+ #nav .nav-parent:hover>.nav-submenu,#nav .nav-parent:focus-within>.nav-submenu{display:flex}
+}

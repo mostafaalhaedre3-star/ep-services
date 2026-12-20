@@ -6,6 +6,7 @@ The live website uses Supabase for request intake, private attachments, and auth
 - `public.service_requests`: customer requests, sequential display number, status, and internal notes.
 - `public.request_files`: metadata for private uploaded attachments.
 - `public.admin_users`: explicit allow-list of admin Auth user IDs.
+- `public.ready_reports`: public published-topic catalogue; only authorized admins can manage drafts and pricing.
 - Private Storage bucket: `ep-request-files`.
 
 ## Fresh-project setup
@@ -15,6 +16,7 @@ Run the SQL files from the Supabase SQL Editor in this order:
 2. `intake-hardening.sql` — applies the hardened visitor upload/request policies.
 3. `table-grants.sql` — ensures the required table privileges are present.
 4. `request-numbering.sql` — adds the sequential customer-facing request number and the RPC used by the form.
+5. `ready-reports.sql` — adds the published report-topic catalogue and personalized student-order fields. Run this migration for the ready-reports feature.
 
 Then:
 1. Create an Auth user for the administrator in **Authentication → Users**.
@@ -29,6 +31,8 @@ Then:
 - The admin dashboard retrieves requests only after authentication and allow-list verification.
 - Admin attachment links use short-lived signed URLs.
 - WhatsApp receives the request summary and simple sequential number. WhatsApp itself cannot automatically attach local files; the files remain available in the admin center.
+- The report library displays published topics only. Each student order stores their full name, university ID, stage/section, study type, and custom requirements with the selected topic. The report topic price is a base price; the final quote is confirmed after review.
+- Full report files are not publicly downloadable. The public catalogue exposes only topic metadata and an optional HTTPS preview image.
 
 ## Security rules
 - The Supabase publishable key is designed for browser use; it is not an admin credential.

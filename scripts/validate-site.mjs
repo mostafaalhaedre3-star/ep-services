@@ -81,6 +81,9 @@ for (const feature of ['work_registry_versions','work_registry_consents','ep-reg
 if (!adminPage.includes('id="work-form"') || !adminPage.includes('id="version-form"') || !adminPage.includes('id="consent-form"')) {
   problems.push('Admin dashboard must include the private work registry, version, and consent forms.');
 }
+if (!adminPage.includes('id="rights-list"') || !adminSource.includes('loadRightsReports') || !adminSource.includes("from('rights_reports')")) {
+  problems.push('Admin dashboard must include private rights-report moderation.');
+}
 
 if (problems.length) {
   console.error(problems.join('\n'));

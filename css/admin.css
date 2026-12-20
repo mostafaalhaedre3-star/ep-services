@@ -33,3 +33,10 @@ button:disabled{opacity:.6;cursor:wait}
 .danger{border:1px solid #c98b8b;color:var(--red);background:white;border-radius:8px;padding:8px 14px;cursor:pointer}
 @media(max-width:680px){.catalog-heading,.catalog-item{align-items:stretch;flex-direction:column}.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}.catalog-actions button{flex:1}}
 
+
+.completed-admin{margin-top:42px;padding-top:28px;border-top:2px solid var(--line)}
+.completed-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.completed-heading h2{margin:0;font-size:22px}
+.completed-request{border-inline-start:4px solid #668b78}
+.completed-request .pill{background:#e8f2ec;color:#285b3e}
+@media(max-width:680px){.completed-heading{align-items:stretch;flex-direction:column}.completed-heading button{width:100%}}

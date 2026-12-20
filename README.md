@@ -29,7 +29,7 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 
 ## Work registry and rights verification
 - The design for a private work registry, version history, consent-controlled public verification, and reviewed infringement reports is documented in [docs/RIGHTS-REGISTRY-SPEC.md](docs/RIGHTS-REGISTRY-SPEC.md).
-- This is a specification only; no registry database tables or public verification endpoint are active yet. A reviewed Supabase migration and application implementation are still required.
+- The security specification is in [docs/RIGHTS-REGISTRY-SPEC.md](docs/RIGHTS-REGISTRY-SPEC.md). A private admin-only database foundation is prepared in `supabase/work-registry.sql`, but it has not been applied to Supabase and no registry UI or public verification endpoint is active. Apply it only when ready to begin the registry workflow; it is not required for the current website.
 
 ## Installable mobile experience
 - The public site includes a lightweight PWA manifest and app icon so supported mobile browsers can install it to the home screen.

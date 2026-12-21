@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261221-37">
+<link rel="stylesheet" href="css/admin.css?v=20261221-38">
 </head>
 <body class="admin-app">
 <header class="admin-topbar"><a href="./#/home" class="brand"><img class="admin-brand-logo" src="assets/logo.jpg.jpg" alt="EP Services"><span>EP Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -17,7 +17,7 @@
 <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
 <section id="dashboard" hidden>
 <div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1 id="dashboard-view-title">الطلبات الحالية</h1><p id="dashboard-view-subtitle" class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><div class="welcome-actions"><a class="secondary" href="./index.html" target="_blank" rel="noopener">عرض الموقع</a><button id="refresh" class="secondary">تحديث الطلبات</button></div></div>
-<nav class="admin-tabs" tabindex="0" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">صفحات الموقع</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button></nav>
+<nav class="admin-tabs" tabindex="0" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">صفحات الموقع</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button><button id="tab-members" class="admin-tab" type="button" aria-pressed="false" hidden>إدارة الأعضاء</button></nav>
 <div id="dashboard-workspace" class="dashboard-workspace"><div class="dashboard-main-views">
 <div id="requests-view">
 <div class="stats" id="stats"></div>
@@ -141,6 +141,16 @@
 </div><button class="primary editor-save" type="submit">حفظ إعدادات الموقع</button><p id="settings-message" class="message" role="status"></p></form>
 </div></div>
 </section>
+<section id="members-view" class="catalog-admin" hidden aria-labelledby="members-heading">
+  <div class="catalog-heading"><div><h2 id="members-heading">إدارة أعضاء الإدارة</h2><p class="muted">هذا القسم خاص بمالك المنصة فقط. إضافة العضو هنا تمنحه صلاحية لوحة الإدارة، ولا تمنحه صلاحية إدارة الأعضاء.</p></div><button id="members-refresh" class="secondary" type="button">تحديث القائمة</button></div>
+  <div class="report-editor member-management-note"><strong>قبل الإضافة</strong><p class="muted">أنشئ حساب العضو أولاً من Supabase → Authentication → Users، ثم أضف بريده الإلكتروني هنا. إزالة العضوية تلغي صلاحية الإدارة، ولا تحذف حساب Supabase نفسه.</p></div>
+  <form id="member-add-form" class="report-editor">
+    <div class="editor-grid"><label class="wide">البريد الإلكتروني للحساب الموجود<input id="member-email" type="email" required maxlength="254" autocomplete="off" placeholder="member@example.com"></label></div>
+    <div class="row"><button class="primary editor-save" type="submit">إضافة عضو للإدارة</button></div>
+    <p id="members-message" class="message" role="status" aria-live="polite"></p>
+  </form>
+  <div id="members-list" class="catalog-list"><div class="empty">اضغط تحديث القائمة لعرض الأعضاء.</div></div>
+</section>
 </div><aside id="site-preview-panel" class="content-preview-column">
 <div class="preview-toolbar"><div class="preview-title"><div><b>معاينة مباشرة</b><small>تظهر في صفحات الموقع ومحرر المحتوى فقط</small></div><button id="preview-collapse" class="secondary" type="button" aria-expanded="true">تصغير</button></div><div class="preview-controls">
 <select id="content-preview-route" aria-label="الصفحة المعروضة"><option value="home">الرئيسية</option><option value="about">من نحن</option><option value="services">خدماتنا</option><option value="service/reports">تفاصيل خدمة التقارير</option><option value="report-order">طلب نسخة من تقرير</option><option value="portfolio">أعمالنا</option><option value="reports">مكتبة التقارير</option><option value="request">نموذج الطلب</option><option value="contact">التواصل</option><option value="faq">الأسئلة الشائعة</option><option value="privacy">الخصوصية</option><option value="terms">الشروط</option></select>
@@ -153,5 +163,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-36"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-37"></script>
 </body></html>

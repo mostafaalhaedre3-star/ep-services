@@ -447,3 +447,14 @@ footer{margin-top:30px;color:#778491}
   .admin-brand-logo{flex-basis:36px;width:36px;height:36px}
   .admin-topbar .brand{gap:7px}
 }
+
+
+/* Owner-only member management */
+.member-management-note{margin-bottom:12px}
+.member-management-note strong{display:block;color:var(--ink)}
+.member-management-note p{margin:4px 0 0}
+.member-row{align-items:center}
+.member-owner-label,.member-admin-label{display:inline-flex;align-items:center;border-radius:20px;padding:5px 12px;background:#edf2f6;color:#344b5e;font-size:13px;font-weight:700}
+.member-owner-label{background:#e8f3ed;color:#28634d}
+.member-row .catalog-actions{align-items:center}
+@media(max-width:680px){.member-row .catalog-actions{width:100%}}

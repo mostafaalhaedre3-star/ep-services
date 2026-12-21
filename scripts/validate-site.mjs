@@ -75,7 +75,19 @@ const completionSql = fs.readFileSync(path.join(root, 'supabase/work-registry-au
 if (!completionSql.includes('unique (service_request_id)')) {
   problems.push('Automatic work registration must enforce one registry record per completed service request.');
 }
+const ownerSqlPath = path.join(root, 'supabase/owner-member-management.sql');
+if (!fs.existsSync(ownerSqlPath)) problems.push('The owner-only member-management migration must be present.');
+else {
+  const ownerSql = fs.readFileSync(ownerSqlPath, 'utf8');
+  for (const required of ['public.ep_admin_owner', 'public.ep_is_owner()', 'public.ep_owner_list_members()', 'public.ep_owner_add_member_by_email', 'public.ep_owner_remove_member', 'OWNER_CANNOT_BE_REMOVED', 'revoke insert, update, delete']) {
+    if (!ownerSql.toLowerCase().includes(required.toLowerCase())) problems.push(`Owner security migration is missing required protection: ${required}`);
+  }
+  if (!ownerSql.includes('YOUR_AUTH_USER_UUID')) problems.push('The owner bootstrap must require an explicit owner Auth UID.');
+}
 const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
+if (!adminPage.includes('id="tab-members"') || !adminPage.includes('id="members-view"') || !adminSource.includes("client.rpc('ep_is_owner')") || !adminSource.includes("client.rpc('ep_owner_add_member_by_email'") || !adminSource.includes("client.rpc('ep_owner_remove_member'")) {
+  problems.push('Owner-only member management must use database-verified owner permissions and protected RPCs.');
+}
 if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
   problems.push('Completing a request must automatically create its private work record.');
 }

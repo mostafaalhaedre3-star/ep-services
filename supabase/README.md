@@ -40,6 +40,16 @@ accounts: create the account in Authentication → Users first, then add its
 email from the owner-only dashboard section. Removing a member revokes their
 admin allow-list membership but does not delete the Auth account.
 
+## Member roles and granular permissions
+
+After the owner-only member-management migration and the existing feature migrations have been applied, run `member-permissions.sql` once in Supabase SQL Editor.
+
+This migration adds the owner-controlled member title and section-permission settings. Existing administrator accounts retain their current full section access initially, to avoid disrupting the live workflow. Members added after this migration start with all section permissions disabled until the owner assigns them in the dashboard.
+
+Titles such as `مساعد مالك`, `مسؤول`, `مساعد مدير`, `مساعد`, `عضو مميز`, and `عضو عادي` are descriptive labels only. They never grant owner authority. The actual permissions are the independent switches in the owner dashboard.
+
+The migration also applies the permission checks to the database policies, not only the visible tabs. A member cannot regain a removed section by manually opening its URL or calling the Supabase API. The owner account remains exempt from the section restrictions and cannot be edited or removed through member-management RPCs.
+
 ## Current website behavior
 - Visitors can submit new requests but cannot list or read customer requests.
 - The form validates fields and attachments before submission.

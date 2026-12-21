@@ -141,9 +141,10 @@
 </div><button class="primary editor-save" type="submit">حفظ إعدادات الموقع</button><p id="settings-message" class="message" role="status"></p></form>
 </div></div>
 </section>
+<section id="no-access-view" class="catalog-admin" hidden aria-labelledby="no-access-heading"><div class="member-management-note"><strong id="no-access-heading">لا توجد صلاحيات مفعّلة لهذا الحساب</strong><p class="muted">مالك المنصة وحده يستطيع منحك صلاحية دخول إلى أقسام لوحة الإدارة.</p></div></section>
 <section id="members-view" class="catalog-admin" hidden aria-labelledby="members-heading">
-  <div class="catalog-heading"><div><h2 id="members-heading">إدارة أعضاء الإدارة</h2><p class="muted">هذا القسم خاص بمالك المنصة فقط. إضافة العضو هنا تمنحه صلاحية لوحة الإدارة، ولا تمنحه صلاحية إدارة الأعضاء.</p></div><button id="members-refresh" class="secondary" type="button">تحديث القائمة</button></div>
-  <div class="report-editor member-management-note"><strong>قبل الإضافة</strong><p class="muted">أنشئ حساب العضو أولاً من Supabase → Authentication → Users، ثم أضف بريده الإلكتروني هنا. إزالة العضوية تلغي صلاحية الإدارة، ولا تحذف حساب Supabase نفسه.</p></div>
+  <div class="catalog-heading"><div><h2 id="members-heading">إدارة أعضاء الإدارة</h2><p class="muted">هذا القسم خاص بمالك المنصة فقط. من هنا تحدد المسمّى الوظيفي وصلاحيات كل عضو على حدة، ويمكنك سحب أي صلاحية أو إلغاء وصوله إلى قسم كامل.</p></div><button id="members-refresh" class="secondary" type="button">تحديث القائمة</button></div>
+  <div class="report-editor member-management-note"><strong>طريقة إدارة الرتب والصلاحيات</strong><p class="muted">أنشئ الحساب أولاً من Supabase → Authentication → Users، ثم أضف بريده هنا. الأعضاء الحاليون يحتفظون بصلاحياتهم عند تشغيل الميزة، أما العضو الجديد فيبدأ دون صلاحيات حتى تحددها. المسمّى مثل «مساعد مالك» أو «مسؤول» هو تصنيف تنظيمي فقط ولا يمنح سلطة المالك؛ الصلاحيات الفعلية تحددها من مربعات الاختيار. إزالة العضوية تلغي دخوله الإداري ولا تحذف حسابه من Supabase.</p></div>
   <form id="member-add-form" class="report-editor">
     <div class="editor-grid"><label class="wide">البريد الإلكتروني للحساب الموجود<input id="member-email" type="email" required maxlength="254" autocomplete="off" placeholder="member@example.com"></label></div>
     <div class="row"><button class="primary editor-save" type="submit">إضافة عضو للإدارة</button></div>

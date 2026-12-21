@@ -338,7 +338,7 @@ button.disabled=true;msg('members-message','جارٍ إلغاء الصلاحية
 var result=await client.rpc('ep_owner_remove_member',{p_user_id:memberId});
 if(result.error){button.disabled=false;msg('members-message','تعذر إلغاء الصلاحية: '+result.error.message);return;}
 await loadAdminMembers();msg('members-message',result.data?'تم إلغاء صلاحية الإدارة.':'هذا الحساب غير موجود ضمن أعضاء الإدارة.');
-}
+});
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};
 $('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-list').addEventListener('click',async function(e){

@@ -1,11 +1,11 @@
 # EP Services
 
-A bilingual Arabic/English academic and engineering services website. It is a static HTML/CSS/JavaScript application hosted on GitHub Pages and uses Supabase for request intake, private file storage, authentication, and the admin dashboard.
+A bilingual Arabic/English academic and engineering services website. It is a static HTML/CSS/JavaScript application hosted on Cloudflare Pages and uses Supabase for request intake, private file storage, authentication, and the admin dashboard.
 
 ## Live website
-- Public website: https://mostafaalhaedre3-star.github.io/ep-services/
-- Request form: https://mostafaalhaedre3-star.github.io/ep-services/#/request
-- Admin center: https://mostafaalhaedre3-star.github.io/ep-services/admin.html
+- Public website: https://ep-services.pages.dev/
+- Request form: https://ep-services.pages.dev/#/request
+- Admin center: https://ep-services.pages.dev/admin.html
 
 ## Services and scope
 - Academic reports and research: all academic disciplines. Customers should provide source material, course files, and assignment instructions before the scope is confirmed.

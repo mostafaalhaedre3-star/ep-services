@@ -277,15 +277,17 @@ begin
     raise exception 'INVALID_ROLE_LABEL' using errcode = '22023';
   end if;
 
-  if p_permissions is null or jsonb_typeof(p_permissions) <> 'object'
-     or exists (
-       select 1 from jsonb_each(p_permissions) item
-       where item.key not in (
-         'requests_view','requests_manage','completed_view','reports_manage',
-         'portfolio_manage','pages_manage','content_manage'
-       )
-       or jsonb_typeof(item.value) <> 'boolean'
-     ) then
+  if p_permissions is null or jsonb_typeof(p_permissions) <> 'object' then
+    raise exception 'INVALID_PERMISSIONS' using errcode = '22023';
+  end if;
+  if exists (
+    select 1 from jsonb_each(p_permissions) item
+    where item.key not in (
+      'requests_view','requests_manage','completed_view','reports_manage',
+      'portfolio_manage','pages_manage','content_manage'
+    )
+    or jsonb_typeof(item.value) <> 'boolean'
+  ) then
     raise exception 'INVALID_PERMISSIONS' using errcode = '22023';
   end if;
 

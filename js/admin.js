@@ -1,11 +1,66 @@
 (function(){
 'use strict';
-var cfg=window.EP_ADMIN_CONFIG||{}, client=null, current=[], isOwner=false, memberRows=[], customPagesWorking=[], customPageDraft=null, pagesDirty=false, pageBlocksWorking={}, pageElementsDraft=null, pageElementsDirty=false, activePageElementsKey='';
+var cfg=window.EP_ADMIN_CONFIG||{}, client=null, current=[], isOwner=false, currentPermissions={}, currentRoleLabel='عضو عادي', memberRows=[], customPagesWorking=[], customPageDraft=null, pagesDirty=false, pageBlocksWorking={}, pageElementsDraft=null, pageElementsDirty=false, activePageElementsKey='';
 var $=function(id){return document.getElementById(id)};
 var labels={new:'جديد',reviewing:'قيد المراجعة',waiting_customer:'بانتظار العميل',accepted:'مقبول',in_progress:'قيد التنفيذ',completed:'مكتمل',rejected:'مرفوض'};
 var services={reports:'تقارير وبحوث',projects:'مشاريع تخرج',sim:'محاكاة وتصميم',courses:'دورات وتدريب'};
 function show(id){['setup','login','dashboard'].forEach(function(x){$(x).hidden=x!==id});$('logout').hidden=id!=='dashboard'}
-function showAdminView(view){if(view==='members'&&!isOwner)view='requests';var previewAllowed=view==='pages'||view==='content',workspace=$('dashboard-workspace'),previewPanel=$('site-preview-panel');if(workspace)workspace.classList.toggle('preview-enabled',previewAllowed);if(previewPanel)previewPanel.hidden=!previewAllowed;var requests=view==='requests',completed=view==='completed',reports=view==='reports',portfolio=view==='portfolio',pages=view==='pages',content=view==='content',members=view==='members';$('requests-view').hidden=!requests;$('completed-view').hidden=!completed;$('reports-view').hidden=!reports;$('portfolio-view').hidden=!portfolio;$('pages-view').hidden=!pages;$('content-view').hidden=!content;$('members-view').hidden=!members;var meta={requests:['الطلبات الحالية','تابع الطلبات الواردة وحدّث مراحل تنفيذها.'],completed:['سجل الأعمال المكتملة','راجع الأعمال المنجزة وأرقام توثيقها.'],reports:['مكتبة التقارير الجاهزة','أضف التقارير الحقيقية وعدّل بياناتها وأسعارها وحالة نشرها.'],portfolio:['إدارة أعمالنا','أضف نماذج الأعمال وصورها وعدّلها قبل نشرها للزوار.'],pages:['صفحات الموقع','اختر أي صفحة لتحرير محتواها ومعاينتها أو أنشئ صفحة جديدة.'],content:['محرر الموقع المرئي','ابحث عن أي نص، عدّله وشاهد أثر التغيير مباشرة في المعاينة.'],members:['إدارة أعضاء الإدارة','إضافة أعضاء الإدارة وإلغاء صلاحياتهم.']};$('dashboard-view-title').textContent=meta[view][0];$('dashboard-view-subtitle').textContent=meta[view][1];$('refresh').hidden=!requests;[['tab-requests',requests],['tab-completed',completed],['tab-reports',reports],['tab-portfolio',portfolio],['tab-pages',pages],['tab-content',content],['tab-members',members]].forEach(function(x){$(x[0]).classList.toggle('active',x[1]);$(x[0]).setAttribute('aria-pressed',String(x[1]));});}
+var MEMBER_ROLES=['مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو إدارة'];
+var MEMBER_PERMISSION_ITEMS=[
+ {key:'requests_view',label:'الطلبات الحالية',description:'عرض الطلبات وبياناتها ومرفقاتها.'},
+ {key:'requests_manage',label:'إدارة الطلبات',description:'تغيير حالة الطلبات وملاحظات الإدارة.'},
+ {key:'completed_view',label:'سجل الأعمال المكتملة',description:'عرض الأعمال المكتملة وسجل توثيقها.'},
+ {key:'reports_manage',label:'التقارير الجاهزة',description:'إضافة التقارير وتعديلها ونشرها وحذفها.'},
+ {key:'portfolio_manage',label:'أعمالنا',description:'إدارة الأعمال والصور المنشورة.'},
+ {key:'pages_manage',label:'صفحات الموقع',description:'إدارة الصفحات والإعدادات والصور المرتبطة بها.'},
+ {key:'content_manage',label:'محتوى الموقع',description:'تعديل النصوص والمحتوى باللغتين.'}
+];
+function hasPermission(key){return isOwner||currentPermissions[key]===true;}
+function canOpenAdminView(view){
+ if(view==='members')return isOwner;
+ var map={requests:'requests_view',completed:'completed_view',reports:'reports_manage',portfolio:'portfolio_manage',pages:'pages_manage',content:'content_manage'};
+ return !!map[view]&&hasPermission(map[view]);
+}
+function firstAvailableAdminView(){
+ var views=['requests','completed','reports','portfolio','pages','content'];
+ for(var i=0;i<views.length;i++)if(canOpenAdminView(views[i]))return views[i];
+ return 'no-access';
+}
+function applyAdminAccess(){
+ var map={
+  'tab-requests':hasPermission('requests_view'),
+  'tab-completed':hasPermission('completed_view'),
+  'tab-reports':hasPermission('reports_manage'),
+  'tab-portfolio':hasPermission('portfolio_manage'),
+  'tab-pages':hasPermission('pages_manage'),
+  'tab-content':hasPermission('content_manage'),
+  'tab-members':isOwner
+ };
+ Object.keys(map).forEach(function(id){$(id).hidden=!map[id];});
+ $('refresh').hidden=!hasPermission('requests_view');
+}
+function showAdminView(view){
+ if(!canOpenAdminView(view))view=firstAvailableAdminView();
+ var previewAllowed=view==='pages'||view==='content',workspace=$('dashboard-workspace'),previewPanel=$('site-preview-panel');
+ if(workspace)workspace.classList.toggle('preview-enabled',previewAllowed);
+ if(previewPanel)previewPanel.hidden=!previewAllowed;
+ var requests=view==='requests',completed=view==='completed',reports=view==='reports',portfolio=view==='portfolio',pages=view==='pages',content=view==='content',members=view==='members',noAccess=view==='no-access';
+ $('requests-view').hidden=!requests;$('completed-view').hidden=!completed;$('reports-view').hidden=!reports;$('portfolio-view').hidden=!portfolio;$('pages-view').hidden=!pages;$('content-view').hidden=!content;$('members-view').hidden=!members;
+ var noAccessPanel=$('no-access-view');if(noAccessPanel)noAccessPanel.hidden=!noAccess;
+ var meta={
+  requests:['الطلبات الحالية','تابع الطلبات الواردة وحدّث مراحل تنفيذها.'],
+  completed:['سجل الأعمال المكتملة','راجع الأعمال المنجزة وأرقام توثيقها.'],
+  reports:['مكتبة التقارير الجاهزة','أضف التقارير الحقيقية وعدّل بياناتها وأسعارها وحالة نشرها.'],
+  portfolio:['إدارة أعمالنا','أضف نماذج الأعمال وصورها وعدّلها قبل نشرها للزوار.'],
+  pages:['صفحات الموقع','اختر أي صفحة لتحرير محتواها ومعاينتها أو أنشئ صفحة جديدة.'],
+  content:['محرر الموقع المرئي','ابحث عن أي نص، عدّله وشاهد أثر التغيير مباشرة في المعاينة.'],
+  members:['إدارة أعضاء الإدارة','إضافة أعضاء الإدارة وتحديد رتبهم وصلاحياتهم.'],
+  'no-access':['لا توجد صلاحيات مفعّلة','لم يمنحك مالك المنصة صلاحية لأي قسم بعد. تواصل معه لتحديد الأقسام المسموح بها.']
+ };
+ $('dashboard-view-title').textContent=meta[view][0];$('dashboard-view-subtitle').textContent=meta[view][1];
+ $('refresh').hidden=!requests;
+ [['tab-requests',requests],['tab-completed',completed],['tab-reports',reports],['tab-portfolio',portfolio],['tab-pages',pages],['tab-content',content],['tab-members',members]].forEach(function(x){$(x[0]).classList.toggle('active',x[1]);$(x[0]).setAttribute('aria-pressed',String(x[1]));});
+}
 function msg(id,s){$(id).textContent=s||''}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function date(s){return s?new Date(s).toLocaleString('ar-IQ',{dateStyle:'medium',timeStyle:'short'}):'—'}
@@ -16,21 +71,30 @@ function exportCsv(rows){var heads=['رقم الطلب','تاريخ الاستل
 function stats(rows){var total=rows.length, fresh=rows.filter(x=>x.status==='new').length, active=rows.filter(x=>['reviewing','accepted','in_progress','waiting_customer'].includes(x.status)).length, done=rows.filter(x=>x.status==='completed').length;$('stats').innerHTML=[['كل الطلبات',total],['جديدة',fresh],['قيد المتابعة',active],['مكتملة',done]].map(x=>'<div class="stat"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('')}
 function filteredRows(){var q=$('search').value.trim().toLowerCase(),st=$('status-filter').value,sv=$('service-filter').value;return current.filter(function(r){return r.status!=='completed'&&(!st||r.status===st)&&(!sv||r.service_type===sv)&&(!q||[r.request_number,r.customer_name,r.phone,r.email,r.request_title,r.academic_specialization,r.description,r.software,r.admin_notes,r.university_id,r.student_section,r.custom_requirements].join(' ').toLowerCase().includes(q))})}
 function render(){
-var rows=filteredRows();
-$('result-count').textContent='عرض '+rows.length+' من '+current.filter(function(x){return x.status!=='completed'}).length+' طلب غير مكتمل';
-if(!rows.length){$('request-list').innerHTML='<div class="empty">لا توجد طلبات مطابقة حالياً.</div>';return}
+var rows=filteredRows(),canManage=hasPermission('requests_manage');
+$('result-count').textContent='عرض '+rows.length+' من '+current.filter(function(x){return x.status!=='completed';}).length+' طلب غير مكتمل';
+if(!rows.length){$('request-list').innerHTML='<div class="empty">لا توجد طلبات مطابقة حالياً.</div>';return;}
 $('request-list').innerHTML=rows.map(function(r){
-var options=Object.keys(labels).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+labels[k]+'</option>'}).join('');
-var files=(r.request_files||[]).map(function(f){return '<a href="#" data-file="'+escapeHtml(f.storage_path)+'" data-name="'+escapeHtml(f.original_name)+'">'+escapeHtml(f.original_name)+'</a>'}).join('');
-var wa=phoneLink(r.phone),customerLink=wa?'<a class="customer-wa" href="https://wa.me/'+escapeHtml(wa)+'" target="_blank" rel="noopener noreferrer">فتح محادثة واتساب</a>':'';
-return '<article class="request" data-id="'+r.id+'"><div class="request-top"><div><div class="meta request-number">رقم الطلب: '+escapeHtml(r.request_number==null?'—':r.request_number)+'</div><h2>'+escapeHtml(r.request_title)+'</h2><div class="meta">'+escapeHtml(r.customer_name)+' · '+escapeHtml(r.phone)+' · '+date(r.created_at)+' · '+customerLink+'</div></div><span class="pill '+r.status+'">'+labels[r.status]+'</span></div><div class="details">'+escapeHtml(services[r.service_type]||r.service_type)+' · '+escapeHtml(r.academic_specialization)+'\n'+escapeHtml(r.description)+'</div><div class="meta">البريد: '+escapeHtml(r.email||'—')+' · البرنامج: '+escapeHtml(r.software||'—')+' · الموعد: '+escapeHtml(r.deadline||'—')+'</div>'+(r.university_id||r.student_section||r.study_type||r.custom_requirements?'<div class="details">'+(r.university_id?'الرقم الجامعي: '+escapeHtml(r.university_id)+'\n':'')+(r.student_section?'المرحلة والشعبة: '+escapeHtml(r.student_section)+'\n':'')+(r.study_type?'نوع الدراسة: '+escapeHtml(r.study_type==='morning'?'صباحية':r.study_type==='evening'?'مسائية':'أخرى')+'\n':'')+(r.custom_requirements?'الإضافات المطلوبة: '+escapeHtml(r.custom_requirements):'')+'</div>':'')+(files?'<div class="files">'+files+'</div>':'')+'<div class="request-actions"><select class="new-status" aria-label="حالة الطلب">'+options+'</select><textarea class="notes" placeholder="ملاحظات داخلية للإدارة">'+escapeHtml(r.admin_notes||'')+'</textarea><button class="save">حفظ التغييرات</button></div></article>';
+ var options=Object.keys(labels).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+labels[k]+'</option>';}).join('');
+ var files=(r.request_files||[]).map(function(f){return '<a href="#" data-file="'+escapeHtml(f.storage_path)+'" data-name="'+escapeHtml(f.original_name)+'">'+escapeHtml(f.original_name)+'</a>';}).join('');
+ var wa=phoneLink(r.phone),customerLink=wa?'<a class="customer-wa" href="https://wa.me/'+escapeHtml(wa)+'" target="_blank" rel="noopener noreferrer">فتح محادثة واتساب</a>':'';
+ var actions=canManage?'<div class="request-actions"><select class="new-status" aria-label="حالة الطلب">'+options+'</select><textarea class="notes" placeholder="ملاحظات داخلية للإدارة">'+escapeHtml(r.admin_notes||'')+'</textarea><button class="save">حفظ التغييرات</button></div>':'';
+ return '<article class="request" data-id="'+r.id+'"><div class="request-top"><div><div class="meta request-number">رقم الطلب: '+escapeHtml(r.request_number==null?'—':r.request_number)+'</div><h2>'+escapeHtml(r.request_title)+'</h2><div class="meta">'+escapeHtml(r.customer_name)+' · '+escapeHtml(r.phone)+' · '+date(r.created_at)+' · '+customerLink+'</div></div><span class="pill '+r.status+'">'+labels[r.status]+'</span></div><div class="details">'+escapeHtml(services[r.service_type]||r.service_type)+' · '+escapeHtml(r.academic_specialization)+'\n'+escapeHtml(r.description)+'</div><div class="meta">البريد: '+escapeHtml(r.email||'—')+' · البرنامج: '+escapeHtml(r.software||'—')+' · الموعد: '+escapeHtml(r.deadline||'—')+'</div>'+(r.university_id||r.student_section||r.study_type||r.custom_requirements?'<div class="details">'+(r.university_id?'الرقم الجامعي: '+escapeHtml(r.university_id)+'\n':'')+(r.student_section?'المرحلة والشعبة: '+escapeHtml(r.student_section)+'\n':'')+(r.study_type?'نوع الدراسة: '+escapeHtml(r.study_type==='morning'?'صباحية':r.study_type==='evening'?'مسائية':'أخرى')+'\n':'')+(r.custom_requirements?'الإضافات المطلوبة: '+escapeHtml(r.custom_requirements):'')+'</div>':'')+(files?'<div class="files">'+files+'</div>':'')+actions+'</article>';
 }).join('');
 }
 async function load(){
-msg('dash-message','جارٍ تحميل الطلبات…');
-var res=await client.from('service_requests').select('*,request_files(*)').order('created_at',{ascending:false}).limit(200);
-if(res.error){msg('dash-message','تعذر تحميل الطلبات: '+res.error.message);return}
-current=res.data||[];stats(current);render();await loadCompletedWorks();msg('dash-message','');
+var canRequests=hasPermission('requests_view'),canCompleted=hasPermission('completed_view');
+if(!canRequests&&!canCompleted){current=[];return;}
+msg('dash-message','جارٍ تحميل البيانات المسموح بها…');
+var query=client.from('service_requests').select('*,request_files(*)').order('created_at',{ascending:false}).limit(200);
+if(canRequests&&!canCompleted)query=query.neq('status','completed');
+if(!canRequests&&canCompleted)query=query.eq('status','completed');
+var res=await query;
+if(res.error){msg('dash-message','تعذر تحميل البيانات: '+res.error.message);return;}
+current=res.data||[];
+if(canRequests){stats(current.filter(function(r){return r.status!=='completed';}));render();}
+if(canCompleted)await loadCompletedWorks();
+msg('dash-message','');
 }
 
 var completedRegistry=[];
@@ -296,28 +360,43 @@ show('login');
 }
 async function verifyAdmin(){
 var u=await client.auth.getUser();
-if(!u.data.user){show('login');return}
+if(!u.data.user){show('login');return;}
 var m=await client.from('admin_users').select('user_id').eq('user_id',u.data.user.id).maybeSingle();
-if(m.error||!m.data){await client.auth.signOut();isOwner=false;$('tab-members').hidden=true;show('login');msg('login-message','هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.');return}
+if(m.error||!m.data){await client.auth.signOut();isOwner=false;currentPermissions={};$('tab-members').hidden=true;show('login');msg('login-message','هذا الحساب غير مخوّل للوصول إلى لوحة الإدارة.');return;}
 var ownerCheck=await client.rpc('ep_is_owner');
 isOwner=!ownerCheck.error&&ownerCheck.data===true;
-$('tab-members').hidden=!isOwner;
-show('dashboard');showAdminView('requests');await load();await loadReports();await loadPortfolioAdmin();await loadSiteContentAdmin();await loadSiteSettingsAdmin();
+var access=await client.rpc('ep_admin_my_access');
+if(access.error||!access.data){currentPermissions={};currentRoleLabel='عضو عادي';}
+else{currentPermissions=access.data.permissions||{};currentRoleLabel=access.data.role_label||'عضو عادي';}
+if(isOwner)currentPermissions={requests_view:true,requests_manage:true,completed_view:true,reports_manage:true,portfolio_manage:true,pages_manage:true,content_manage:true};
+applyAdminAccess();
+show('dashboard');
+showAdminView(firstAvailableAdminView());
+if(hasPermission('requests_view')||hasPermission('completed_view'))await load();
+if(hasPermission('reports_manage'))await loadReports();
+if(hasPermission('portfolio_manage'))await loadPortfolioAdmin();
+if(hasPermission('pages_manage'))await loadSiteSettingsAdmin();
+if(hasPermission('content_manage'))await loadSiteContentAdmin();
 }
 async function loadAdminMembers(){
 if(!isOwner)return;
 msg('members-message','جارٍ تحميل قائمة الأعضاء…');
 var result=await client.rpc('ep_owner_list_members');
-if(result.error){msg('members-message','تعذر تحميل الأعضاء. تأكد من تنفيذ ترحيل صلاحيات المالك في Supabase.');return;}
+if(result.error){msg('members-message','تعذر تحميل الأعضاء: '+result.error.message);return;}
 memberRows=result.data||[];renderAdminMembers();msg('members-message','');
 }
 function renderAdminMembers(){
 var root=$('members-list');
 if(!memberRows.length){root.innerHTML='<div class="empty">لا توجد حسابات مضافة إلى قائمة الإدارة.</div>';return;}
 root.innerHTML=memberRows.map(function(member){
-var owner=!!member.is_owner,email=member.email||'حساب بدون بريد ظاهر';
-var action=owner?'<span class="member-owner-label">المالك الرئيسي</span>':'<button type="button" class="danger" data-member-remove="'+escapeHtml(member.member_user_id)+'" data-member-email="'+escapeHtml(email)+'">إزالة العضوية</button>';
-return '<article class="catalog-item member-row"><div><b>'+escapeHtml(email)+'</b><div class="meta">UID: '+escapeHtml(member.member_user_id)+'</div><div class="meta">تاريخ الإضافة: '+date(member.added_at)+'</div></div><div class="catalog-actions">'+(owner?action:'<span class="member-admin-label">عضو إدارة</span>'+action)+'</div></article>';
+ var owner=!!member.is_owner,email=member.email||'حساب بدون بريد ظاهر',role=member.role_label||(owner?'المالك الرئيسي':'عضو عادي'),permissions=member.permissions||{};
+ var roleText='<span class="member-admin-label">'+escapeHtml(role)+'</span>';
+ if(owner)return '<article class="catalog-item member-row"><div><b>'+escapeHtml(email)+'</b><div class="meta">UID: '+escapeHtml(member.member_user_id)+'</div><div class="meta">تاريخ الإضافة: '+date(member.added_at)+'</div></div><div class="catalog-actions"><span class="member-owner-label">المالك الرئيسي — جميع الصلاحيات</span></div></article>';
+ var roleOptions=MEMBER_ROLES.map(function(label){return '<option value="'+escapeHtml(label)+'"'+(label===role?' selected':'')+'>'+escapeHtml(label)+'</option>';}).join('');
+ var permissionChecks=MEMBER_PERMISSION_ITEMS.map(function(item){return '<label class="member-permission-item"><input type="checkbox" data-member-permission="'+item.key+'"'+(permissions[item.key]===true?' checked':'')+'><span><b>'+item.label+'</b><small>'+item.description+'</small></span></label>';}).join('');
+ var editor='<div class="member-permission-editor" data-member-editor hidden><label class="member-role-field">التصنيف الوظيفي<select data-member-role>'+roleOptions+'</select></label><div class="member-permission-grid">'+permissionChecks+'</div><div class="member-editor-actions"><button type="button" class="primary" data-member-save>حفظ الرتبة والصلاحيات</button><button type="button" class="secondary" data-member-cancel>إلغاء</button></div></div>';
+ var actions='<button type="button" class="secondary" data-member-edit>تعديل الرتبة والصلاحيات</button><button type="button" class="danger" data-member-remove="'+escapeHtml(member.member_user_id)+'" data-member-email="'+escapeHtml(email)+'">إزالة العضوية</button>';
+ return '<article class="catalog-item member-row"><div class="member-row-main"><b>'+escapeHtml(email)+'</b><div class="meta">UID: '+escapeHtml(member.member_user_id)+'</div><div class="meta">تاريخ الإضافة: '+date(member.added_at)+'</div><div class="member-role-line">'+roleText+'</div></div><div class="catalog-actions">'+actions+'</div>'+editor+'</article>';
 }).join('');
 }
 $('members-refresh').onclick=loadAdminMembers;
@@ -328,10 +407,33 @@ if(!email)return;button.disabled=true;msg('members-message','جارٍ إضافة
 var result=await client.rpc('ep_owner_add_member_by_email',{p_email:email});
 button.disabled=false;
 if(result.error){msg('members-message',result.error.message.includes('AUTH_ACCOUNT_NOT_FOUND')?'لم نعثر على حساب بهذا البريد. أنشئ الحساب أولاً من Supabase → Authentication → Users.':'تعذرت إضافة العضو: '+result.error.message);return;}
-$('member-email').value='';await loadAdminMembers();msg('members-message','تمت إضافة العضو إلى قائمة الإدارة بنجاح.');
+$('member-email').value='';await loadAdminMembers();msg('members-message','تمت إضافة العضو بصلاحيات متوقفة افتراضياً. افتح تعديل الرتبة والصلاحيات لتحديد ما تسمح له به.');
+});
+$('members-list').addEventListener('change',function(e){
+if(!isOwner)return;
+var field=e.target.closest('[data-member-permission]');if(!field)return;
+var card=field.closest('.member-row'),manage=card.querySelector('[data-member-permission="requests_manage"]'),view=card.querySelector('[data-member-permission="requests_view"]');
+if(field.dataset.memberPermission==='requests_manage'&&field.checked)view.checked=true;
+if(field.dataset.memberPermission==='requests_view'&&!field.checked)manage.checked=false;
 });
 $('members-list').addEventListener('click',async function(e){
-var button=e.target.closest('[data-member-remove]');if(!button||!isOwner)return;
+if(!isOwner)return;
+var edit=e.target.closest('[data-member-edit]');
+if(edit){var editor=edit.closest('.member-row').querySelector('[data-member-editor]');editor.hidden=!editor.hidden;return;}
+var cancel=e.target.closest('[data-member-cancel]');
+if(cancel){cancel.closest('[data-member-editor]').hidden=true;return;}
+var save=e.target.closest('[data-member-save]');
+if(save){
+ var card=save.closest('.member-row'),editor=card.querySelector('[data-member-editor]'),uid=card.querySelector('[data-member-remove]').dataset.memberRemove,role=editor.querySelector('[data-member-role]').value,permissions={};
+ editor.querySelectorAll('[data-member-permission]').forEach(function(input){permissions[input.dataset.memberPermission]=input.checked;});
+ if(permissions.requests_manage)permissions.requests_view=true;
+ save.disabled=true;msg('members-message','جارٍ حفظ رتبة العضو وصلاحياته…');
+ var updated=await client.rpc('ep_owner_update_member_access',{p_user_id:uid,p_role_label:role,p_permissions:permissions});
+ if(updated.error){save.disabled=false;msg('members-message','تعذر حفظ الصلاحيات: '+updated.error.message);return;}
+ await loadAdminMembers();msg('members-message','تم تحديث رتبة العضو وصلاحياته بنجاح.');return;
+}
+var button=e.target.closest('[data-member-remove]');
+if(!button)return;
 var memberId=button.dataset.memberRemove,email=button.dataset.memberEmail||'هذا العضو';
 if(!window.confirm('هل تريد إلغاء صلاحية الإدارة عن '+email+'؟ لن يتم حذف حسابه من Supabase.'))return;
 button.disabled=true;msg('members-message','جارٍ إلغاء الصلاحية…');
@@ -340,7 +442,7 @@ if(result.error){button.disabled=false;msg('members-message','تعذر إلغا�
 await loadAdminMembers();msg('members-message',result.data?'تم إلغاء صلاحية الإدارة.':'هذا الحساب غير موجود ضمن أعضاء الإدارة.');
 });
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
-$('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;await client.auth.signOut();show('login');msg('login-message','تم تسجيل الخروج.')};
+$('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;await client.auth.signOut();isOwner=false;currentPermissions={};currentRoleLabel='عضو عادي';applyAdminAccess();show('login');msg('login-message','تم تسجيل الخروج.')};
 $('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-list').addEventListener('click',async function(e){
 var file=e.target.closest('[data-file]');if(!file)return;e.preventDefault();
 var tab=window.open('about:blank','_blank');if(!tab){msg('completed-message','اسمح بالنوافذ المنبثقة لفتح المرفق.');return;}
@@ -352,27 +454,22 @@ $('completed-refresh').onclick=load;
 $('tab-requests').onclick=function(){showAdminView('requests')};$('tab-completed').onclick=function(){showAdminView('completed')};$('tab-reports').onclick=function(){showAdminView('reports')};$('tab-portfolio').onclick=function(){showAdminView('portfolio')};$('tab-pages').onclick=function(){showAdminView('pages')};$('tab-content').onclick=function(){resetContentEditorHeading();showAdminView('content')};$('tab-members').onclick=function(){if(!isOwner)return;showAdminView('members');loadAdminMembers()};
 $('export').onclick=function(){var rows=filteredRows();if(!rows.length){msg('dash-message','لا توجد طلبات لتصديرها.');return}exportCsv(rows);msg('dash-message','تم تجهيز ملف CSV للطلبات الظاهرة حسب البحث والتصفية.')};
 async function ensureCompletedWork(requestId,requestRow){
-var userResult=await client.auth.getUser();
-if(userResult.error||!userResult.data||!userResult.data.user)throw userResult.error||new Error('انتهت جلسة الإدارة.');
-var user=userResult.data.user,now=new Date().toISOString();
 var types={reports:'report',projects:'graduation_project',sim:'simulation',courses:'other'};
-var payload={service_request_id:requestId,title:String(requestRow.request_title||'عمل مكتمل').slice(0,240),work_type:types[requestRow.service_type]||'other',discipline:String(requestRow.academic_specialization||'').slice(0,160),language:'Other',abstract:String(requestRow.description||'').slice(0,5000),status:'registered',submitter_name:String(requestRow.customer_name||'').slice(0,200),submitter_contact:String(requestRow.phone||'').slice(0,200),created_by:user.id,registered_by:user.id,registered_at:now,updated_at:now};
-var inserted=await client.from('work_registry').insert(payload).select('id,registry_number').single();
-if(!inserted.error){
-var event=await client.from('work_registry_events').insert({work_id:inserted.data.id,event_type:'created',details:{source:'service_request_completion',request_number:requestRow.request_number||null},actor_id:user.id});
-if(event.error)throw new Error('تم إنشاء سجل العمل لكن تعذّر حفظ حدث التوثيق: '+event.error.message);
-return inserted.data;
-}
-if(inserted.error.code==='23505'){
-var existing=await client.from('work_registry').select('id,registry_number').eq('service_request_id',requestId).maybeSingle();
-if(existing.error||!existing.data)throw existing.error||inserted.error;
-return existing.data;
-}
-throw inserted.error;
+var result=await client.rpc('ep_register_completed_work',{
+ p_service_request_id:requestId,
+ p_title:String(requestRow.request_title||'عمل مكتمل').slice(0,240),
+ p_work_type:types[requestRow.service_type]||'other',
+ p_discipline:String(requestRow.academic_specialization||'').slice(0,160),
+ p_abstract:String(requestRow.description||'').slice(0,5000),
+ p_submitter_name:String(requestRow.customer_name||'').slice(0,200),
+ p_submitter_contact:String(requestRow.phone||'').slice(0,200)
+});
+if(result.error)throw result.error;
+return Array.isArray(result.data)&&result.data.length?result.data[0]:null;
 }
 $('request-list').addEventListener('click',async function(e){
 var file=e.target.closest('[data-file]');if(file){e.preventDefault();var tab=window.open('about:blank','_blank');if(!tab){msg('dash-message','اسمح بالنوافذ المنبثقة لفتح المرفق.');return}var r=await client.storage.from('ep-request-files').createSignedUrl(file.dataset.file,60);if(r.error){tab.close();msg('dash-message','تعذر فتح الملف: '+r.error.message);return}tab.location.href=r.data.signedUrl;return}
-var btn=e.target.closest('.save');if(!btn)return;
+var btn=e.target.closest('.save');if(!btn||!hasPermission('requests_manage'))return;
 var card=btn.closest('.request'),id=card.dataset.id,row=current.find(function(x){return x.id===id}),nextStatus=card.querySelector('.new-status').value;btn.disabled=true;btn.textContent='جارٍ الحفظ…';
 if(nextStatus==='rejected'&&row&&row.service_type==='reports'){if(!window.confirm('رفض هذا التقرير وحذفه نهائياً؟ سيتم حذف بيانات الطلب ومرفقاته من مساحة التخزين، ولا يمكن التراجع.')){btn.disabled=false;btn.textContent='حفظ التغييرات';return;}var paths=(row&&row.request_files||[]).map(function(file){return file.storage_path;});if(paths.length){var removed=await client.storage.from('ep-request-files').remove(paths);if(removed.error){msg('dash-message','تعذر حذف المرفقات؛ لم يُحذف الطلب: '+removed.error.message);btn.disabled=false;btn.textContent='حفظ التغييرات';return;}}var deleted=await client.from('service_requests').delete().eq('id',id);if(deleted.error){msg('dash-message','تعذر حذف الطلب: '+deleted.error.message);btn.disabled=false;btn.textContent='حفظ التغييرات';return;}msg('dash-message','تم رفض التقرير وحذفه نهائياً.');await load();return;}
 var r=await client.from('service_requests').update({status:nextStatus,admin_notes:card.querySelector('.notes').value.trim()}).eq('id',id);

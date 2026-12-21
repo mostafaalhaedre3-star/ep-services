@@ -39,11 +39,11 @@ if (!worker.includes('url.origin !== self.location.origin')) problems.push('The 
 if (!worker.includes('./js/admin-config.js')) problems.push('The public Supabase browser configuration must be available in the cached shell.');
 
 const robots = fs.readFileSync(path.join(root, 'robots.txt'), 'utf8');
-if (!robots.includes('Disallow: /admin.html') || !robots.includes('Sitemap: https://mostafaalhaedre3-star.github.io/ep-services/sitemap.xml')) {
+if (!robots.includes('Disallow: /admin.html') || !robots.includes('Sitemap: https://ep-services.pages.dev/sitemap.xml')) {
   problems.push('Crawler rules must exclude the admin page and point to the public sitemap.');
 }
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-if (!sitemap.includes('<urlset') || !sitemap.includes('https://mostafaalhaedre3-star.github.io/ep-services/')) {
+if (!sitemap.includes('<urlset') || !sitemap.includes('https://ep-services.pages.dev/')) {
   problems.push('The public sitemap is missing its site URL.');
 }
 const adminPage = fs.readFileSync(path.join(root, 'admin.html'), 'utf8');

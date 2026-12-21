@@ -88,6 +88,32 @@ const adminSource = fs.readFileSync(path.join(root, 'js/admin.js'), 'utf8');
 if (!adminPage.includes('id="tab-members"') || !adminPage.includes('id="members-view"') || !adminSource.includes("client.rpc('ep_is_owner')") || !adminSource.includes("client.rpc('ep_owner_add_member_by_email'") || !adminSource.includes("client.rpc('ep_owner_remove_member'")) {
   problems.push('Owner-only member management must use database-verified owner permissions and protected RPCs.');
 }
+const memberPermissionsPath = path.join(root, 'supabase/member-permissions.sql');
+if (!fs.existsSync(memberPermissionsPath)) problems.push('Granular member-permissions migration must be present.');
+else {
+  const permissionSql = fs.readFileSync(memberPermissionsPath, 'utf8').toLowerCase();
+  for (const required of [
+    'public.ep_admin_member_access',
+    'public.ep_admin_has_permission',
+    'public.ep_admin_my_access',
+    'public.ep_owner_update_member_access',
+    'public.ep_register_completed_work',
+    "'requests_manage'",
+    "'completed_view'",
+    'permissioned admins can view service requests',
+    'permissioned admins can manage ready reports',
+    'permissioned admins can manage portfolio works'
+  ]) {
+    if (!permissionSql.includes(required.toLowerCase())) problems.push('Member-permissions migration is missing required control: ' + required);
+  }
+}
+if (!adminSource.includes("client.rpc('ep_admin_my_access')") ||
+    !adminSource.includes("client.rpc('ep_owner_update_member_access'") ||
+    !adminSource.includes("client.rpc('ep_register_completed_work'") ||
+    !adminSource.includes('data-member-permission') ||
+    !adminSource.includes("hasPermission('requests_manage')")) {
+  problems.push('The admin dashboard must apply member permission profiles and use the scoped completion RPC.');
+}
 if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
   problems.push('Completing a request must automatically create its private work record.');
 }

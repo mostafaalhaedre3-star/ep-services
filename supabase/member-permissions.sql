@@ -4,7 +4,7 @@
 create table if not exists public.ep_admin_member_access (
   user_id uuid primary key references public.admin_users(user_id) on delete cascade,
   role_label text not null default 'عضو عادي'
-    check (role_label in ('مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو إدارة')),
+    check (role_label in ('مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو عادي')),
   permissions jsonb not null default jsonb_build_object(
     'requests_view', false,
     'requests_manage', false,
@@ -23,7 +23,7 @@ revoke all on table public.ep_admin_member_access from public, anon, authenticat
 -- Existing administrators keep their current access on the day this migration is applied.
 -- New members start with no section permissions until the owner grants them.
 insert into public.ep_admin_member_access(user_id, role_label, permissions)
-select au.user_id, 'عضو إدارة',
+select au.user_id, 'عضو عادي',
   jsonb_build_object(
     'requests_view', true,
     'requests_manage', true,
@@ -273,7 +273,7 @@ begin
     raise exception 'MEMBER_NOT_FOUND' using errcode = 'P0002';
   end if;
 
-  if p_role_label not in ('مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو إدارة') then
+  if p_role_label not in ('مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو عادي') then
     raise exception 'INVALID_ROLE_LABEL' using errcode = '22023';
   end if;
 

@@ -30,7 +30,7 @@ grant execute on function public.ep_is_owner() to authenticated;
 -- The existing authenticated self-SELECT policy remains unchanged.
 -- No browser role can write admin_users directly; only the owner RPCs can.
 revoke insert, update, delete, truncate, references, trigger
-  on table public.admin_users from anon, authenticated;
+  on table public.admin_users from public, anon, authenticated;
 grant select on table public.admin_users to authenticated;
 
 create or replace function public.ep_owner_list_members()

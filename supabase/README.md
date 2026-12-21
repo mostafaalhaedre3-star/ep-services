@@ -25,6 +25,21 @@ Then:
 3. Put the project URL and browser-safe publishable key in `js/admin-config.js`.
 4. Open `admin.html` and sign in with the allow-listed Auth user.
 
+## Owner-only administration members
+
+The owner-only member-management migration is `owner-member-management.sql`.
+Apply it in Supabase SQL Editor only after the existing `public.admin_users`
+table is present. Then run the one-time owner bootstrap block at the bottom
+of that migration with the project owner's own Auth user UUID.
+
+The owner bootstrap is intentionally not exposed as a browser function. The
+owner is stored separately from the admin allow-list; website clients cannot
+read or mutate that owner record. The member-management RPCs verify the
+authenticated owner on the database side. Members are existing Supabase Auth
+accounts: create the account in Authentication → Users first, then add its
+email from the owner-only dashboard section. Removing a member revokes their
+admin allow-list membership but does not delete the Auth account.
+
 ## Current website behavior
 - Visitors can submit new requests but cannot list or read customer requests.
 - The form validates fields and attachments before submission.

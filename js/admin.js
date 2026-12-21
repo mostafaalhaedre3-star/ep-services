@@ -5,7 +5,7 @@ var $=function(id){return document.getElementById(id)};
 var labels={new:'جديد',reviewing:'قيد المراجعة',waiting_customer:'بانتظار العميل',accepted:'مقبول',in_progress:'قيد التنفيذ',completed:'مكتمل',rejected:'مرفوض'};
 var services={reports:'تقارير وبحوث',projects:'مشاريع تخرج',sim:'محاكاة وتصميم',courses:'دورات وتدريب'};
 function show(id){['setup','login','dashboard'].forEach(function(x){$(x).hidden=x!==id});$('logout').hidden=id!=='dashboard'}
-var MEMBER_ROLES=['مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي','عضو إدارة'];
+var MEMBER_ROLES=['مساعد مالك','مسؤول','مساعد مدير','مساعد','عضو مميز','عضو عادي'];
 var MEMBER_PERMISSION_ITEMS=[
  {key:'requests_view',label:'الطلبات الحالية',description:'عرض الطلبات وبياناتها ومرفقاتها.'},
  {key:'requests_manage',label:'إدارة الطلبات',description:'تغيير حالة الطلبات وملاحظات الإدارة.'},

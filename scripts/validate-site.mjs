@@ -195,8 +195,6 @@ if (problems.length) {
   process.exit(1);
 }
 
-console.log('Site validation passed: local assets, PWA manifest/icon, service-worker boundaries, and public Supabase configuration are valid.');
-
 const themeAdminIds = ['design-siteBg','design-panel','design-panelRaised','design-accent','design-accentSoft','design-text','design-muted','design-brightness'];
 for (const id of themeAdminIds) {
   if (!adminPage.includes('id="' + id + '"')) problems.push('The admin design editor is missing theme control: ' + id);
@@ -209,7 +207,8 @@ const adminStyles = fs.readFileSync(path.join(root, 'css/admin.css'), 'utf8');
 for (const required of ['.design-studio-layout', '.design-preset-cards', '.design-theme-grid', '.design-live-preview-frame']) {
   if (!adminStyles.includes(required)) problems.push('The admin design studio is missing its layout styling: ' + required);
 }
-if (adminStyles.includes('\\\\n.content-tabs') || adminStyles.includes('\\\\n.dashboard-workspace')) {
+const escapedNewline = String.fromCharCode(92) + 'n';
+if (adminStyles.includes(escapedNewline + '.content-tabs') || adminStyles.includes(escapedNewline + '.dashboard-workspace')) {
   problems.push('The admin stylesheet contains malformed escaped newlines before layout selectors.');
 }
 for (const required of ['id="design-live-preview"', 'id="design-brightness"', 'id="design-siteBg"', 'class="layout-control design-control design-studio wide"']) {
@@ -222,3 +221,4 @@ if (problems.length) {
   console.error(problems.join('\\n'));
   process.exit(1);
 }
+console.log('Site validation passed: local assets, PWA manifest/icon, admin design studio, service-worker boundaries, and public Supabase configuration are valid.');

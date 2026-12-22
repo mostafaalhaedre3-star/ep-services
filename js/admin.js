@@ -10,6 +10,7 @@ var MEMBER_PERMISSION_ITEMS=[
  {key:'requests_view',label:'الطلبات الحالية',description:'عرض الطلبات وبياناتها ومرفقاتها.'},
  {key:'requests_manage',label:'إدارة الطلبات',description:'تغيير حالة الطلبات وملاحظات الإدارة.'},
  {key:'completed_view',label:'سجل الأعمال المكتملة',description:'عرض الأعمال المكتملة وسجل توثيقها.'},
+ {key:'completed_delete',label:'حذف طلب مكتمل',description:'حذف طلب العميل ومرفقاته بعد إنجازه، مع إبقاء سجل توثيق العمل محفوظاً.'},
  {key:'reports_manage',label:'التقارير الجاهزة',description:'إضافة التقارير وتعديلها ونشرها وحذفها.'},
  {key:'portfolio_manage',label:'أعمالنا',description:'إدارة الأعمال والصور المنشورة.'},
  {key:'pages_manage',label:'صفحات الموقع',description:'إدارة الصفحات والإعدادات والصور المرتبطة بها.'},
@@ -120,7 +121,8 @@ function renderCompletedWorks(){
   var work=completedRegistry.find(function(w){return w.service_request_id===r.id;});
   var files=(r.request_files||[]).map(function(f){return '<a href="#" data-file="'+escapeHtml(f.storage_path)+'" data-name="'+escapeHtml(f.original_name)+'">'+escapeHtml(f.original_name)+'</a>';}).join('');
   var ref=work?'رقم العمل: EP-W-'+String(work.registry_number).padStart(6,'0'):'رقم التوثيق: بانتظار التسجيل';
-  return '<article class="request completed-request"><div class="request-top"><div><div class="meta request-number">'+ref+'</div><h2>'+escapeHtml(r.request_title)+'</h2><div class="meta">رقم الطلب: '+escapeHtml(r.request_number==null?'—':r.request_number)+' · '+escapeHtml(r.customer_name)+' · '+escapeHtml(r.phone)+' · أُنجز في: '+date(work?work.created_at:(r.updated_at||r.created_at))+'</div></div><span class="pill completed">مكتمل</span></div><div class="details">'+escapeHtml(services[r.service_type]||r.service_type)+' · '+escapeHtml(r.academic_specialization)+'\\n'+escapeHtml(r.description)+'</div>'+(r.admin_notes?'<div class="meta">ملاحظات الإدارة: '+escapeHtml(r.admin_notes)+'</div>':'')+(files?'<div class="files">'+files+'</div>':'')+'</article>';
+  var deleteAction=hasPermission('completed_delete')?'<div class="request-actions completed-request-actions"><button type="button" class="danger" data-completed-delete="'+escapeHtml(r.id)+'">حذف الطلب المكتمل</button></div>':'';
+  return '<article class="request completed-request"><div class="request-top"><div><div class="meta request-number">'+ref+'</div><h2>'+escapeHtml(r.request_title)+'</h2><div class="meta">رقم الطلب: '+escapeHtml(r.request_number==null?'—':r.request_number)+' · '+escapeHtml(r.customer_name)+' · '+escapeHtml(r.phone)+' · أُنجز في: '+date(work?work.created_at:(r.updated_at||r.created_at))+'</div></div><span class="pill completed">مكتمل</span></div><div class="details">'+escapeHtml(services[r.service_type]||r.service_type)+' · '+escapeHtml(r.academic_specialization)+'\\n'+escapeHtml(r.description)+'</div>'+(r.admin_notes?'<div class="meta">ملاحظات الإدارة: '+escapeHtml(r.admin_notes)+'</div>':'')+(files?'<div class="files">'+files+'</div>':'')+deleteAction+'</article>';
  }).join('');
 }
 var reportRows=[];
@@ -412,9 +414,11 @@ $('member-email').value='';await loadAdminMembers();msg('members-message','تم�
 $('members-list').addEventListener('change',function(e){
 if(!isOwner)return;
 var field=e.target.closest('[data-member-permission]');if(!field)return;
-var card=field.closest('.member-row'),manage=card.querySelector('[data-member-permission="requests_manage"]'),view=card.querySelector('[data-member-permission="requests_view"]');
+var card=field.closest('.member-row'),manage=card.querySelector('[data-member-permission="requests_manage"]'),view=card.querySelector('[data-member-permission="requests_view"]'),completedDelete=card.querySelector('[data-member-permission="completed_delete"]'),completedView=card.querySelector('[data-member-permission="completed_view"]');
 if(field.dataset.memberPermission==='requests_manage'&&field.checked)view.checked=true;
 if(field.dataset.memberPermission==='requests_view'&&!field.checked)manage.checked=false;
+if(field.dataset.memberPermission==='completed_delete'&&field.checked)completedView.checked=true;
+if(field.dataset.memberPermission==='completed_view'&&!field.checked)completedDelete.checked=false;
 });
 $('members-list').addEventListener('click',async function(e){
 if(!isOwner)return;
@@ -444,6 +448,25 @@ await loadAdminMembers();msg('members-message',result.data?'تم إلغاء صل
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
 $('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;await client.auth.signOut();isOwner=false;currentPermissions={};currentRoleLabel='عضو عادي';applyAdminAccess();show('login');msg('login-message','تم تسجيل الخروج.')};
 $('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-list').addEventListener('click',async function(e){
+var deleteButton=e.target.closest('[data-completed-delete]');
+if(deleteButton){
+ if(!hasPermission('completed_delete'))return;
+ var requestId=deleteButton.dataset.completedDelete,row=current.find(function(item){return item.id===requestId;});
+ if(!row||row.status!=='completed'){msg('completed-message','هذا الطلب غير موجود ضمن سجل الأعمال المكتملة. حدّث السجل وحاول مجدداً.');return;}
+ var work=completedRegistry.find(function(item){return item.service_request_id===requestId;}),workRef=work?'EP-W-'+String(work.registry_number).padStart(6,'0'):'سجل التوثيق';
+ if(!window.confirm('هل أنت متأكد من حذف الطلب المكتمل "'+(row.request_title||'')+'"? سيتم حذف بيانات طلب العميل ومرفقاته نهائياً. سيبقى سجل توثيق العمل '+workRef+' محفوظاً. لا يمكن التراجع عن حذف المرفقات.'))return;
+ deleteButton.disabled=true;msg('completed-message','جارٍ حذف الطلب المكتمل ومرفقاته…');
+ var paths=(row.request_files||[]).map(function(file){return file.storage_path;});
+ if(paths.length){
+  var removed=await client.storage.from('ep-request-files').remove(paths);
+  if(removed.error){deleteButton.disabled=false;msg('completed-message','تعذر حذف المرفقات؛ لم نحذف سجل الطلب: '+removed.error.message);return;}
+ }
+ var deleted=await client.from('service_requests').delete().eq('id',requestId).eq('status','completed').select('id').maybeSingle();
+ if(deleted.error){deleteButton.disabled=false;msg('completed-message','تم حذف المرفقات، لكن تعذر حذف سجل الطلب: '+deleted.error.message);return;}
+ if(!deleted.data){deleteButton.disabled=false;msg('completed-message','لم يُحذف الطلب. تأكد أن الطلب ما زال مكتملاً وأن صلاحية حذف الطلب المكتمل مفعّلة لهذا الحساب.');return;}
+ await load();msg('completed-message','تم حذف الطلب المكتمل ومرفقاته. بقي سجل توثيق العمل محفوظاً.');
+ return;
+}
 var file=e.target.closest('[data-file]');if(!file)return;e.preventDefault();
 var tab=window.open('about:blank','_blank');if(!tab){msg('completed-message','اسمح بالنوافذ المنبثقة لفتح المرفق.');return;}
 var r=await client.storage.from('ep-request-files').createSignedUrl(file.dataset.file,60);

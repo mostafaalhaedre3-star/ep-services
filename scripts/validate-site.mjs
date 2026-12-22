@@ -204,3 +204,21 @@ for (const id of themeAdminIds) {
 if (!appSource.includes('--home-bg') || !appSource.includes('--inner-bg') || !appSource.includes('--ep-accent-ink')) {
   problems.push('Saved design settings must drive both the homepage and inner-page theme tokens.');
 }
+
+const adminStyles = fs.readFileSync(path.join(root, 'css/admin.css'), 'utf8');
+for (const required of ['.design-studio-layout', '.design-preset-cards', '.design-theme-grid', '.design-live-preview-frame']) {
+  if (!adminStyles.includes(required)) problems.push('The admin design studio is missing its layout styling: ' + required);
+}
+if (adminStyles.includes('\\\\n.content-tabs') || adminStyles.includes('\\\\n.dashboard-workspace')) {
+  problems.push('The admin stylesheet contains malformed escaped newlines before layout selectors.');
+}
+for (const required of ['id="design-live-preview"', 'id="design-brightness"', 'id="design-siteBg"', 'class="layout-control design-control design-studio wide"']) {
+  if (!adminPage.includes(required)) problems.push('The admin design studio is missing required editor markup: ' + required);
+}
+if (!adminSource.includes('function updateDesignMiniPreview()') || !adminSource.includes('updateDesignMiniPreview();')) {
+  problems.push('The design editor must update its color preview when a control changes.');
+}
+if (problems.length) {
+  console.error(problems.join('\\n'));
+  process.exit(1);
+}

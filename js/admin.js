@@ -213,6 +213,11 @@ var DESIGN_PRESETS={
  graphite:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#111820',panel:'#202b35',panelRaised:'#30404d',accent:'#8db7d2',accentSoft:'#d1e8f6',text:'#f4f9fc',muted:'#bdcbd4',brightness:0}),
  sand:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#f0ede6',panel:'#fffdf8',panelRaised:'#e6ded0',accent:'#946633',accentSoft:'#70502d',text:'#fffdf8',muted:'#a89b87',brightness:0})
 };
+function syncDesignPresetSelection(){
+ var keys=['siteBg','panel','panelRaised','accent','accentSoft','text','muted','brightness'];
+ var selected=Object.keys(DESIGN_PRESETS).find(function(name){return keys.every(function(key){return String(DESIGN_PRESETS[name][key])===String(designWorking[key]);});});
+ document.querySelectorAll('[data-design-preset]').forEach(function(btn){btn.setAttribute('aria-pressed',btn.dataset.designPreset===selected?'true':'false');});
+}
 var designWorking=Object.assign({},DESIGN_DEFAULTS);
 function normalizeDesign(value){
  var d=Object.assign({},DESIGN_DEFAULTS,value||{});
@@ -250,6 +255,7 @@ function updateDesignMiniPreview(){
    '--design-preview-text':designSafeInk(designWorking.text,[bg]),
    '--design-preview-muted':designSafeInk(designWorking.muted,[raised]),
    '--design-preview-panel-text':designSafeInk(designWorking.text,[panel]),
+   '--design-preview-panel-muted':designSafeInk(designWorking.muted,[panel]),
    '--design-preview-raised-text':designSafeInk(designWorking.text,[raised]),
    '--design-preview-brightness':'0',
    '--design-preview-radius':designWorking.radius+'px'
@@ -267,6 +273,7 @@ function renderDesignControls(){
  $('design-brightness').value=designWorking.brightness;$('design-brightness-value').textContent=designWorking.brightness+'%';
  $('design-font').value=designWorking.font;
  updateDesignMiniPreview();
+ syncDesignPresetSelection();
 }
 function readDesignControls(){
  var d={};
@@ -275,9 +282,10 @@ function readDesignControls(){
  designWorking=normalizeDesign(d);
  $('design-radius-value').textContent=designWorking.radius+'px';$('design-width-value').textContent=designWorking.width+'px';$('design-brightness-value').textContent=designWorking.brightness+'%';
  updateDesignMiniPreview();
+ syncDesignPresetSelection();
  return designWorking;
 }
-function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();setSettingsDirty(true);sendContentPreview();}
+function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();syncDesignPresetSelection();setSettingsDirty(true);sendContentPreview();}
 function bindDesignControls(){
  $('settings-form').addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});
  $('settings-form').addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});

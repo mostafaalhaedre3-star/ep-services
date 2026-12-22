@@ -78,7 +78,10 @@ revoke all on public.homepage_feedback from public, anon, authenticated;
 grant select, insert, update, delete on public.homepage_design_poll_rounds to authenticated;
 grant select, insert, update, delete on public.homepage_design_options to authenticated;
 grant select, insert, update, delete on public.homepage_feedback to authenticated;
-grant select, insert on public.homepage_feedback to anon;
+revoke select, insert on public.homepage_feedback from anon;
+grant select (id, feedback_type, name, message, rating, created_at) on public.homepage_feedback to anon;
+grant insert (feedback_type, name, message, rating) on public.homepage_feedback to anon;
+grant usage, select on sequence public.homepage_design_poll_rounds_id_seq to authenticated;
 
 drop policy if exists "Owner manages homepage design rounds" on public.homepage_design_poll_rounds;
 create policy "Owner manages homepage design rounds"
@@ -107,9 +110,6 @@ drop policy if exists "Visitors can read approved homepage feedback" on public.h
 create policy "Visitors can read approved homepage feedback"
   on public.homepage_feedback for select to anon, authenticated
   using (status = 'approved');
-
-revoke all on function public.ep_get_homepage_design_poll(uuid) from public, anon, authenticated;
-revoke all on function public.ep_vote_homepage_design(text, uuid) from public, anon, authenticated;
 
 create or replace function public.ep_get_homepage_design_poll(p_voter_key uuid default null)
 returns jsonb
@@ -146,8 +146,8 @@ begin
       'description_en', o.description_en,
       'image_url', o.image_url,
       'sort_order', o.sort_order,
-      'vote_count', (select count(*) from public.homepage_design_votes v
-                    where v.round_id = o.round_id and v.option_key = o.option_key)
+      'vote_count', case when poll_open then 0 else (select count(*) from public.homepage_design_votes v
+                    where v.round_id = o.round_id and v.option_key = o.option_key) end
     ) order by o.sort_order, o.created_at
   ), '[]'::jsonb)
   into options_json
@@ -220,6 +220,8 @@ begin
 end;
 $$;
 
+revoke all on function public.ep_get_homepage_design_poll(uuid) from public, anon, authenticated;
+revoke all on function public.ep_vote_homepage_design(text, uuid) from public, anon, authenticated;
 grant execute on function public.ep_get_homepage_design_poll(uuid) to anon, authenticated;
 grant execute on function public.ep_vote_homepage_design(text, uuid) to anon, authenticated;
 

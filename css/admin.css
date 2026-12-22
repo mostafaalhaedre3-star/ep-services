@@ -695,10 +695,7 @@ body.admin-app :focus-visible{outline-color:var(--admin-accent)}
 
 /* Admin control-center consistency and the redesigned theme editor */
 body.admin-app{
- --admin-bg:#07111e;--admin-surface:#0c1b2c;--admin-surface-raised:#11273c;
- --admin-ink:#edf6fc;--admin-muted:#a8bdcc;--admin-border:rgba(133,183,211,.22);
- --admin-accent:#29bdf0;--admin-accent-soft:#9be5ff;
- background:radial-gradient(ellipse at 88% 0%,rgba(41,189,240,.12),transparent 36%),radial-gradient(ellipse at 6% 36%,rgba(41,189,240,.055),transparent 38%),var(--admin-bg);
+background:radial-gradient(ellipse at 88% 0%,rgba(41,189,240,.12),transparent 36%),radial-gradient(ellipse at 6% 36%,rgba(41,189,240,.055),transparent 38%),var(--admin-bg);
  color:var(--admin-ink);
 }
 body.admin-app .admin-tabs,

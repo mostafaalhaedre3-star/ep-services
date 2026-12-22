@@ -77,13 +77,13 @@ else {
     problems.push('The homepage refresh must provide responsive hero styling and reduced-motion support.');
   }
 }
-if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-05')) {
+if (!publicPage.includes('css/home.css?v=20261222-06') || !publicPage.includes('js/app.js?v=20261222-06')) {
   problems.push('The public page must load the current homepage stylesheet and application script.');
 }
 if (!appSource.includes("return '<div class=\"home-page\">") || !appSource.includes("classList.toggle('home-view', name === 'home')")) {
   problems.push('The redesigned homepage must remain isolated from the other public routes.');
 }
-if (!worker.includes('./css/home.css?v=20261222-05') || !worker.includes('./js/app.js?v=20261222-05')) {
+if (!worker.includes('./css/home.css?v=20261222-06') || !worker.includes('./js/app.js?v=20261222-06')) {
   problems.push('The service worker must precache the current homepage assets.');
 }
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
@@ -190,6 +190,24 @@ if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') ||
   problems.push('Manual work registry and rights-report panels must not appear in the admin dashboard.');
 }
 
+const communityMigration = fs.readFileSync(path.join(root, 'supabase/homepage-community-preview.sql'), 'utf8');
+const communityHomeStyles = fs.readFileSync(path.join(root, 'css/home.css'), 'utf8');
+for (const token of ['homepage_design_poll_rounds','homepage_design_options','homepage_design_votes','homepage_feedback','ep_get_homepage_design_poll','ep_vote_homepage_design','public.ep_is_owner()']) {
+  if (!communityMigration.includes(token)) problems.push('The community preview migration is missing required database object: ' + token);
+}
+for (const asset of ['assets/design-votes/pulse-core.svg','assets/design-votes/bright-grid.svg','assets/design-votes/midnight-signal.svg','assets/design-votes/editorial-tech.svg']) {
+  if (!fs.existsSync(path.join(root, asset))) problems.push('Missing original homepage design concept: ' + asset);
+}
+if (!appSource.includes('function bindHomepageCommunity()') || !appSource.includes('ep_get_homepage_design_poll') || !appSource.includes('ep_vote_homepage_design') || !appSource.includes('homepage_feedback')) {
+  problems.push('The homepage community poll and feedback UI must use the secured Supabase endpoints.');
+}
+if (!adminSource.includes('function loadCommunityAdmin()') || !adminSource.includes("view==='community'") || !adminSource.includes("client.rpc('ep_is_owner')") || !adminPage.includes('id="tab-community"') || !adminPage.includes('id="community-view"')) {
+  problems.push('Community poll management and feedback moderation must stay in the owner-only admin area.');
+}
+if (!communityHomeStyles.includes('.home-design-card') || !communityHomeStyles.includes('.home-feedback-form') || !adminStyles.includes('.community-admin-option') || !adminStyles.includes('.community-admin-feedback')) {
+  problems.push('The community preview and moderation interfaces are missing their responsive styles.');
+}
+if (!adminPage.includes('js/admin.js?v=20261222-05')) problems.push('The admin page must load the latest community-management script.');
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -249,10 +267,10 @@ if (!adminSource.includes("localStorage.setItem('ep-site-settings-updated'") || 
 if (/body\.admin-app\{\s*--admin-bg:#07111e/.test(adminStyles)) {
   problems.push('A body-scoped static admin palette must not shadow the shared theme tokens.');
 }
-if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-05')) {
+if (!publicPage.includes('css/home.css?v=20261222-06') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-06')) {
   problems.push('The public page must load the current contrast-aware design assets.');
 }
-if (!worker.includes('ep-services-shell-v37') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-05')) {
+if (!worker.includes('ep-services-shell-v38') || !worker.includes('css/home.css?v=20261222-06') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-06')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
 
@@ -262,7 +280,7 @@ for (const token of ['--ink:var(--admin-panel-ink', '--muted:var(--admin-panel-m
 for (const selector of ['body.admin-app .design-theme-grid label','body.admin-app .design-legacy-grid label','body.admin-app .design-range-grid label']) {
   if (!adminStyles.includes(selector)) problems.push('The admin theme editor has a hard-coded text color: ' + selector);
 }
-if (!adminPage.includes('css/admin.css?v=20261222-09')) {
+if (!adminPage.includes('css/admin.css?v=20261222-10')) {
   problems.push('The admin page must load the latest compatibility theme stylesheet.');
 }
 

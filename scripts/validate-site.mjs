@@ -127,6 +127,28 @@ else {
     if (!requestDeleteSql.includes(required.toLowerCase())) problems.push('Request deletion migration is missing its scope restriction: ' + required);
   }
 }
+const completedDeleteSqlPath = path.join(root, 'supabase/completed-request-deletion.sql');
+if (!fs.existsSync(completedDeleteSqlPath)) problems.push('Completed-request deletion migration must be present.');
+else {
+  const completedDeleteSql = fs.readFileSync(completedDeleteSqlPath, 'utf8').toLowerCase();
+  for (const required of [
+    "public.ep_owner_update_member_access",
+    "'completed_delete'",
+    "grant delete on table public.service_requests to authenticated",
+    "status = 'completed'",
+    "public.ep_admin_has_permission('completed_delete')",
+    "public.ep_admin_can_read_request_folder"
+  ]) {
+    if (!completedDeleteSql.includes(required.toLowerCase())) problems.push('Completed-request deletion migration is missing its permission or status restriction: ' + required);
+  }
+}
+if (!adminSource.includes("key:'completed_delete'") ||
+    !adminSource.includes('data-completed-delete=') ||
+    !adminSource.includes("hasPermission('completed_delete')") ||
+    !adminSource.includes("client.storage.from('ep-request-files').remove(paths)") ||
+    !adminSource.includes(".eq('status','completed').select('id').maybeSingle()")) {
+  problems.push('The completed-requests view must expose a permission-checked delete action that removes attachments and only completed requests.');
+}
 if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
   problems.push('Completing a request must automatically create its private work record.');
 }

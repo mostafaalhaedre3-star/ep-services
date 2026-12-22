@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261222-09">
+<link rel="stylesheet" href="css/admin.css?v=20261222-10">
 </head>
 <body class="admin-app">
 <header class="admin-topbar"><a href="./#/home" class="brand"><img class="admin-brand-logo" src="assets/logo.jpg.jpg" alt="EP Services"><span>EP Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -17,7 +17,7 @@
 <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required><button class="primary" type="submit">تسجيل الدخول</button><p id="login-message" class="message" role="status"></p></form></section>
 <section id="dashboard" hidden>
 <div class="welcome"><div><p class="eyebrow">EP SERVICES / CONTROL CENTER</p><h1 id="dashboard-view-title">الطلبات الحالية</h1><p id="dashboard-view-subtitle" class="muted">تابع الطلبات الواردة وحدّث مراحل تنفيذها.</p></div><div class="welcome-actions"><a class="secondary" href="./index.html" target="_blank" rel="noopener">عرض الموقع</a><button id="refresh" class="secondary">تحديث الطلبات</button></div></div>
-<nav class="admin-tabs" tabindex="0" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">صفحات الموقع</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button><button id="tab-members" class="admin-tab" type="button" aria-pressed="false" hidden>إدارة الأعضاء</button></nav>
+<nav class="admin-tabs" tabindex="0" aria-label="أقسام لوحة الإدارة"><button id="tab-requests" class="admin-tab active" type="button" aria-pressed="true">الطلبات الحالية</button><button id="tab-completed" class="admin-tab" type="button" aria-pressed="false">سجل الأعمال المكتملة</button><button id="tab-reports" class="admin-tab" type="button" aria-pressed="false">التقارير الجاهزة</button><button id="tab-portfolio" class="admin-tab" type="button" aria-pressed="false">أعمالنا</button><button id="tab-pages" class="admin-tab" type="button" aria-pressed="false">صفحات الموقع</button><button id="tab-content" class="admin-tab" type="button" aria-pressed="false">محتوى الموقع</button><button id="tab-members" class="admin-tab" type="button" aria-pressed="false" hidden>إدارة الأعضاء</button><button id="tab-community" class="admin-tab" type="button" aria-pressed="false" hidden>آراء الزوار والتصويت</button></nav>
 <div id="dashboard-workspace" class="dashboard-workspace"><div class="dashboard-main-views">
 <div id="requests-view">
 <div class="stats" id="stats"></div>
@@ -265,6 +265,50 @@
     <p id="members-message" class="message" role="status" aria-live="polite"></p>
   </form>
   <div id="members-list" class="catalog-list"><div class="empty">اضغط تحديث القائمة لعرض الأعضاء.</div></div>
+<section id="community-view" class="catalog-admin" hidden aria-labelledby="community-heading">
+  <div class="catalog-heading"><div><h2 id="community-heading">معاينة المجتمع والتصويت</h2><p class="muted">إدارة جولات اختيار تصميم الرئيسية، إضافة نماذج جديدة، ومراجعة آراء الزوار. هذا القسم خاص بالمالك الرئيسي.</p></div><button id="community-refresh" class="secondary" type="button">تحديث البيانات</button></div>
+  <div class="community-admin-grid">
+    <section class="community-admin-card">
+      <h3>جولة التصويت الحالية</h3>
+      <div id="community-round-status" class="community-poll-status"><span>جارٍ تحميل الجولة…</span></div>
+      <p class="muted">يمكن إغلاق الجولة عند اكتمال الآراء. النتائج تُعرض للزوار بعد الإغلاق فقط.</p>
+      <button id="community-close-poll" class="danger" type="button" hidden>إنهاء التصويت الحالي</button>
+    </section>
+    <form id="community-round-form" class="community-admin-card">
+      <h3>بدء جولة تصويت جديدة</h3>
+      <p class="muted">تبدأ الجولة بنسخ النماذج الحالية تلقائياً، وتبقى نتائج الجولة السابقة محفوظة.</p>
+      <div class="editor-grid">
+        <label class="wide">عنوان الجولة بالعربية<input id="community-round-title-ar" maxlength="180" value="اختاروا ويا EP Services شكل الرئيسية القادم" required></label>
+        <label class="wide">عنوان الجولة بالإنكليزية<input id="community-round-title-en" maxlength="180" value="Help choose the next EP Services homepage" required></label>
+        <label class="wide">مقدمة الجولة بالعربية<textarea id="community-round-intro-ar" rows="2" maxlength="500">شوف النماذج وصوّت للتصميم الأقرب لذوقك.</textarea></label>
+        <label class="wide">مقدمة الجولة بالإنكليزية<textarea id="community-round-intro-en" rows="2" maxlength="500">Explore the design concepts and vote for your favorite.</textarea></label>
+        <label>مدة التصويت بالأيام<input id="community-round-days" type="number" min="1" max="30" value="7" required></label>
+      </div>
+      <button class="primary" type="submit">إنشاء جولة جديدة</button>
+      <p id="community-round-message" class="message" role="status"></p>
+    </form>
+  </div>
+  <section class="community-admin-card">
+    <div class="catalog-heading"><div><h3>نماذج التصاميم</h3><p class="muted">أضف تصميماً للجولة الحالية أو أوقف عرضه دون حذف بيانات التصويت السابقة.</p></div></div>
+    <div id="community-options-list" class="catalog-list"><div class="community-admin-empty">جارٍ تحميل النماذج…</div></div>
+    <form id="community-option-form" class="report-editor">
+      <h4>إضافة نموذج تصميم جديد</h4>
+      <div class="editor-grid">
+        <label>اسم النموذج بالعربية<input id="community-option-title-ar" maxlength="100" required></label>
+        <label>اسم النموذج بالإنكليزية<input id="community-option-title-en" maxlength="100" required></label>
+        <label class="wide">وصف بالعربية<textarea id="community-option-desc-ar" rows="2" maxlength="360"></textarea></label>
+        <label class="wide">وصف بالإنكليزية<textarea id="community-option-desc-en" rows="2" maxlength="360"></textarea></label>
+        <label class="wide">صورة النموذج (PNG / JPG / WEBP)<input id="community-option-image" type="file" accept="image/png,image/jpeg,image/webp" required><small>ارفع صورة معاينة للتصميم، بحد أقصى 8MB.</small></label>
+      </div>
+      <button class="primary" type="submit">إضافة النموذج للجولة</button>
+      <p id="community-option-message" class="message" role="status"></p>
+    </form>
+  </section>
+  <section class="community-admin-card" style="margin-top:18px">
+    <div class="catalog-heading"><div><h3>آراء وملاحظات الزوار</h3><p class="muted">كل مشاركة تدخل هنا بحالة «بانتظار المراجعة». لن تظهر على الموقع إلا بعد اعتمادها.</p></div></div>
+    <div id="community-feedback-list"><div class="community-admin-empty">جارٍ تحميل المشاركات…</div></div>
+    <p id="community-feedback-message" class="message" role="status"></p>
+  </section>
 </section>
 </div><aside id="site-preview-panel" class="content-preview-column">
 <div class="preview-toolbar"><div class="preview-title"><div><b>معاينة مباشرة</b><small>تظهر في صفحات الموقع ومحرر المحتوى فقط</small></div><button id="preview-collapse" class="secondary" type="button" aria-expanded="true">تصغير</button></div><div class="preview-controls">
@@ -278,5 +322,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261222-04"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261222-05"></script>
 </body></html>

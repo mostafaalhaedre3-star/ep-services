@@ -188,7 +188,70 @@ $('portfolio-list').addEventListener('click',async function(e){var edit=e.target
 
 
 /* ---- owner-only community voting and feedback moderation ---- */
-var communityRound=null,communityOptions=[],communityFeedback=[];
+var communityRound=null,communityOptions=[],communityFeedback=[],communityVoteChannel=null,communityVoteChannelRound=null,communityVoteRefreshBusy=false,communityVoteRefreshQueued=false;
+function renderCommunityVoteResults(data){
+ var root=$('community-vote-results'),status=$('community-live-status');if(!root)return;
+ if(!data||!communityRound||Number(data.round_id)!==Number(communityRound.id)){
+  root.innerHTML='<div class="community-admin-empty">لا توجد نتائج متاحة لهذه الجولة.</div>';
+  if(status)status.textContent='بانتظار البيانات';
+  return;
+ }
+ var options=Array.isArray(data.options)?data.options:[],total=Number(data.total_votes)||0;
+ if(status)status.textContent='متصل — تحديث مباشر';
+ root.innerHTML='<div class="community-live-results-total"><span>إجمالي الأصوات المسجّلة</span><strong>'+total.toLocaleString('ar-IQ')+'</strong></div>'+
+ (options.length?options.map(function(option){
+  var count=Number(option.vote_count)||0,percent=total?Math.round(count*100/total):0;
+  return '<article class="community-live-row"><div class="community-live-row-head"><b>'+escapeHtml(option.title_ar||option.option_key)+'</b><strong>'+count.toLocaleString('ar-IQ')+' صوت · '+percent+'%</strong></div><div class="community-live-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+percent+'"><i style="width:'+percent+'%"></i></div><small>'+(option.is_active?'مفعّل في التصويت':'موقوف عن التصويت')+'</small></article>';
+ }).join(''):'<div class="community-admin-empty">لا توجد نماذج في هذه الجولة.</div>')+
+ '<p class="community-live-note">تُحدّث هذه الأرقام تلقائياً عند وصول صوت جديد أو تغيير اختيار. لا تظهر النتائج للزوار إلا بعد إغلاق الجولة.</p>';
+}
+async function refreshCommunityVoteResults(){
+ if(!isOwner||!communityRound||!client)return;
+ if(communityVoteRefreshBusy){communityVoteRefreshQueued=true;return;}
+ communityVoteRefreshBusy=true;
+ do{
+  communityVoteRefreshQueued=false;
+  var result=await client.rpc('ep_get_homepage_design_vote_results',{p_round_id:communityRound.id});
+  if(result.error){
+   var root=$('community-vote-results'),status=$('community-live-status');
+   if(root)root.innerHTML='<div class="community-admin-empty">تعذر تحميل النتائج المباشرة. تأكد من تنفيذ ملف supabase/homepage-voting-realtime.sql في Supabase.</div>';
+   if(status)status.textContent='يتطلب تفعيل قاعدة البيانات';
+   break;
+  }
+  renderCommunityVoteResults(result.data);
+ }while(communityVoteRefreshQueued);
+ communityVoteRefreshBusy=false;
+}
+function stopCommunityVoteRealtime(){
+ if(communityVoteChannel&&client){client.removeChannel(communityVoteChannel);}
+ communityVoteChannel=null;communityVoteChannelRound=null;
+}
+function subscribeCommunityVoteRealtime(){
+ if(!isOwner||!communityRound||!client){stopCommunityVoteRealtime();return;}
+ var roundId=Number(communityRound.id);
+ if(communityVoteChannel&&communityVoteChannelRound===roundId)return;
+ stopCommunityVoteRealtime();
+ communityVoteChannelRound=roundId;
+ communityVoteChannel=client.channel('homepage-design-poll:'+roundId,{config:{private:false}})
+  .on('broadcast',{event:'vote_changed'},function(message){
+   var payload=message&&message.payload?message.payload:{};
+   if(Number(payload.round_id)!==roundId)return;
+   refreshCommunityVoteResults();
+  })
+  .on('broadcast',{event:'poll_state_changed'},function(message){
+   var payload=message&&message.payload?message.payload:{};
+   if(Number(payload.round_id)!==roundId)return;
+   if(communityRound){communityRound.is_open=!!payload.is_open;if(payload.ends_at)communityRound.ends_at=payload.ends_at;renderCommunityAdmin();}
+   refreshCommunityVoteResults();
+  })
+  .subscribe(function(state){
+   var status=$('community-live-status');
+   if(!status)return;
+   if(state==='SUBSCRIBED')status.textContent='متصل — تحديث مباشر';
+   else if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')status.textContent='انقطع الاتصال المباشر';
+   else if(state==='CLOSED')status.textContent='غير متصل';
+  });
+}
 function renderCommunityAdmin(){
  var status=$('community-round-status'),close=$('community-close-poll'),list=$('community-options-list');
  if(!communityRound){
@@ -228,6 +291,8 @@ async function loadCommunityAdmin(){
  if(feedbackResult.error){msg('community-round-message','تعذر تحميل الآراء: '+feedbackResult.error.message);return;}
  communityFeedback=feedbackResult.data||[];
  renderCommunityAdmin();
+ if(communityRound){await refreshCommunityVoteResults();subscribeCommunityVoteRealtime();}
+ else{stopCommunityVoteRealtime();renderCommunityVoteResults(null);}
  msg('community-round-message','');
 }
 function renderCommunityFeedback(){
@@ -677,7 +742,7 @@ if(result.error){button.disabled=false;msg('members-message','تعذر إلغا�
 await loadAdminMembers();msg('members-message',result.data?'تم إلغاء صلاحية الإدارة.':'هذا الحساب غير موجود ضمن أعضاء الإدارة.');
 });
 $('login-form').addEventListener('submit',async function(e){e.preventDefault();msg('login-message','جارٍ التحقق…');var r=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(r.error){msg('login-message','تعذر تسجيل الدخول. تحقق من البيانات أو إعداد الحساب.');return}await verifyAdmin()});
-$('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;await client.auth.signOut();isOwner=false;currentPermissions={};currentRoleLabel='عضو عادي';applyAdminAccess();show('login');msg('login-message','تم تسجيل الخروج.')};
+$('logout').onclick=async function(){if((contentDirty||settingsDirty||pagesDirty||pageElementsDirty)&&!window.confirm('توجد تغييرات غير محفوظة. هل تريد تسجيل الخروج وإهمالها؟'))return;stopCommunityVoteRealtime();await client.auth.signOut();isOwner=false;currentPermissions={};currentRoleLabel='عضو عادي';applyAdminAccess();show('login');msg('login-message','تم تسجيل الخروج.')};
 $('refresh').onclick=load;$('search').oninput=function(){render();renderCompletedWorks()};$('status-filter').onchange=render;$('service-filter').onchange=function(){render();renderCompletedWorks()};$('completed-list').addEventListener('click',async function(e){
 var deleteButton=e.target.closest('[data-completed-delete]');
 if(deleteButton){

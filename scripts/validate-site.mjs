@@ -262,7 +262,7 @@ for (const token of ['--ink:var(--admin-panel-ink', '--muted:var(--admin-panel-m
 for (const selector of ['body.admin-app .design-theme-grid label','body.admin-app .design-legacy-grid label','body.admin-app .design-range-grid label']) {
   if (!adminStyles.includes(selector)) problems.push('The admin theme editor has a hard-coded text color: ' + selector);
 }
-if (!adminPage.includes('css/admin.css?v=20261222-07')) {
+if (!adminPage.includes('css/admin.css?v=20261222-08')) {
   problems.push('The admin page must load the latest compatibility theme stylesheet.');
 }
 
@@ -278,6 +278,11 @@ for (const selector of [
 
 if (!adminStyles.includes('/* Contrast-safe admin welcome banner follows active theme tokens. */')) {
   problems.push('The admin welcome banner must follow the active theme surface and text tokens.');
+}
+if (!adminStyles.includes('/* Dark theme surfaces for every secondary admin tab. */') ||
+    !adminStyles.includes('body.admin-app main.admin-main :is(.catalog-admin,.completed-admin)') ||
+    !adminStyles.includes('background:linear-gradient(145deg,var(--admin-surface),var(--admin-surface-raised));')) {
+  problems.push('Secondary admin tabs must use the active dark surface tokens with matching panel text colors.');
 }
 if (!appSource.includes("mergePublicContent(C[data.locale],data.content)")) {
   problems.push('Live preview messages must preserve default locale sections when preview content is partial.');

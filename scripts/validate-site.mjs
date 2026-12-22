@@ -77,13 +77,13 @@ else {
     problems.push('The homepage refresh must provide responsive hero styling and reduced-motion support.');
   }
 }
-if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
+if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-05')) {
   problems.push('The public page must load the current homepage stylesheet and application script.');
 }
 if (!appSource.includes("return '<div class=\"home-page\">") || !appSource.includes("classList.toggle('home-view', name === 'home')")) {
   problems.push('The redesigned homepage must remain isolated from the other public routes.');
 }
-if (!worker.includes('./css/home.css?v=20261222-05') || !worker.includes('./js/app.js?v=20261222-04')) {
+if (!worker.includes('./css/home.css?v=20261222-05') || !worker.includes('./js/app.js?v=20261222-05')) {
   problems.push('The service worker must precache the current homepage assets.');
 }
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
@@ -190,6 +190,16 @@ if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') ||
   problems.push('Manual work registry and rights-report panels must not appear in the admin dashboard.');
 }
 
+if (!adminStyles.includes('/* Contrast-safe admin welcome banner follows active theme tokens. */')) {
+  problems.push('The admin welcome banner must follow the active theme surface and text tokens.');
+}
+if (!appSource.includes("mergePublicContent(C[data.locale],data.content)")) {
+  problems.push('Live preview messages must preserve default locale sections when preview content is partial.');
+}
+if (!worker.includes('Clone before returning the response so Cache Storage never reads a consumed body.')) {
+  problems.push('The service worker must clone fresh responses before asynchronous cache writes.');
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -249,10 +259,10 @@ if (!adminSource.includes("localStorage.setItem('ep-site-settings-updated'") || 
 if (/body\.admin-app\{\s*--admin-bg:#07111e/.test(adminStyles)) {
   problems.push('A body-scoped static admin palette must not shadow the shared theme tokens.');
 }
-if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
+if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-05')) {
   problems.push('The public page must load the current contrast-aware design assets.');
 }
-if (!worker.includes('ep-services-shell-v36') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
+if (!worker.includes('ep-services-shell-v37') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-05')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
 
@@ -262,7 +272,7 @@ for (const token of ['--ink:var(--admin-panel-ink', '--muted:var(--admin-panel-m
 for (const selector of ['body.admin-app .design-theme-grid label','body.admin-app .design-legacy-grid label','body.admin-app .design-range-grid label']) {
   if (!adminStyles.includes(selector)) problems.push('The admin theme editor has a hard-coded text color: ' + selector);
 }
-if (!adminPage.includes('css/admin.css?v=20261222-06')) {
+if (!adminPage.includes('css/admin.css?v=20261222-07')) {
   problems.push('The admin page must load the latest compatibility theme stylesheet.');
 }
 

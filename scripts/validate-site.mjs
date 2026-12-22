@@ -55,6 +55,20 @@ const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 if (!styles.includes('prefers-reduced-motion:reduce')) problems.push('The public stylesheet must respect reduced-motion preferences.');
 
 const appSource = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const innerStylesPath = path.join(root, 'css/inner.css');
+if (!fs.existsSync(innerStylesPath)) problems.push('The unified public inner-pages stylesheet is missing.');
+else {
+  const innerStyles = fs.readFileSync(innerStylesPath, 'utf8');
+  for (const required of ['body:not(.home-view)', '#rf', '#report-order-form', '#portfolio-public-list', 'prefers-reduced-motion']) {
+    if (!innerStyles.includes(required)) problems.push('The public inner-pages stylesheet is missing expected design coverage: ' + required);
+  }
+}
+if (!publicPage.includes('css/inner.css?v=20261222-02')) {
+  problems.push('The public page must load the unified inner-pages stylesheet.');
+}
+if (!worker.includes('./css/inner.css?v=20261222-02')) {
+  problems.push('The service worker must precache the unified inner-pages stylesheet.');
+}
 const homeStylesPath = path.join(root, 'css/home.css');
 if (!fs.existsSync(homeStylesPath)) problems.push('The isolated homepage stylesheet is missing.');
 else {

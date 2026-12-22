@@ -26,17 +26,20 @@
 
   var V = {
     home: function (t) {
-      var blocks={
-        hero:'<section class="hero"><div class="w"><h1>'+t.hero.h+'</h1><p>'+t.hero.s+'</p><div class="row"><a class="btn" href="#/services">'+t.hero.b1+'</a><a class="btn ghost" href="#/request">'+t.hero.b2+'</a></div></div></section>',
-        intro:'<section class="sec"><div class="w narrow"><h2>'+t.intro.h+'</h2><p>'+t.intro.p+'</p></div></section>',
-        services:'<section class="sec alt"><div class="w"><h2>'+t.nav.services+'</h2>'+cards(t)+'</div></section>',
-        why:'<section class="sec"><div class="w"><h2>'+t.why.h+'</h2><div class="grid">'+t.why.i.map(box).join('')+'</div></div></section>',
-        flow:'<section class="sec alt"><div class="w"><h2>'+t.flow.h+'</h2>'+steps(t.flow.s)+'</div></section>',
-        preflight:'<section class="sec"><div class="w"><h2>'+t.preflight.h+'</h2><div class="grid">'+t.preflight.i.map(box).join('')+'</div><p class="policy-links"><a href="#/privacy">'+t.privacy.nav+'</a><span aria-hidden="true"> · </span><a href="#/terms">'+t.terms.nav+'</a></p></div></section>',
-        cta:'<section class="cta"><div class="w"><h2>'+t.cta.h+'</h2><p>'+t.cta.p+'</p><a class="btn" href="#/request">'+t.hero.b2+'</a></div></section>'
+      function sectionHeading(title, index) {
+        return '<div class="home-section-heading"><span class="home-section-index">' + index + ' / <bdi>EP SERVICES</bdi></span><h2>' + title + '</h2><span class="home-heading-rule" aria-hidden="true"></span></div>';
+      }
+      var blocks = {
+        hero: '<section class="hero home-hero"><div class="w home-hero-inner"><div class="home-hero-copy"><span class="home-eyebrow"><span class="home-eyebrow-dot" aria-hidden="true"></span>' + t.tag + '</span><h1>' + t.hero.h + '</h1><p>' + t.hero.s + '</p><div class="row"><a class="btn home-primary-btn" href="#/services"><span>' + t.hero.b1 + '</span><span class="home-btn-arrow" aria-hidden="true">↗</span></a><a class="btn ghost home-secondary-btn" href="#/request">' + t.hero.b2 + '</a></div><div class="home-hero-caption"><span class="home-caption-line" aria-hidden="true"></span><span><bdi>EP SERVICES</bdi> · ' + (lang === 'ar' ? 'دعم أكاديمي وهندسي' : 'Academic &amp; Engineering Support') + '</span></div></div><div class="home-hero-visual" aria-hidden="true"><div class="home-circuit-ring home-circuit-ring-one"></div><div class="home-circuit-ring home-circuit-ring-two"></div><div class="home-logo-halo"><img src="assets/logo.jpg.jpg" alt="" width="640" height="640" decoding="async"></div><span class="home-orbit-point"></span><span class="home-signal-line"></span></div></div></section>',
+        intro: '<section class="sec home-intro"><div class="w narrow"><span class="home-section-index">' + (lang === 'ar' ? 'نبذة عن المنصة' : 'ABOUT THE PLATFORM') + '</span><h2>' + t.intro.h + '</h2><p>' + t.intro.p + '</p></div></section>',
+        services: '<section class="sec alt home-services"><div class="w">' + sectionHeading(t.nav.services, '01') + '<div class="home-services-grid">' + cards(t) + '</div></div></section>',
+        why: '<section class="sec home-why"><div class="w">' + sectionHeading(t.why.h, '02') + '<div class="grid">' + t.why.i.map(box).join('') + '</div></div></section>',
+        flow: '<section class="sec alt home-flow"><div class="w">' + sectionHeading(t.flow.h, '03') + steps(t.flow.s) + '</div></section>',
+        preflight: '<section class="sec home-preflight"><div class="w">' + sectionHeading(t.preflight.h, '04') + '<div class="grid">' + t.preflight.i.map(box).join('') + '</div><p class="policy-links"><a href="#/privacy">' + t.privacy.nav + '</a><span aria-hidden="true"> · </span><a href="#/terms">' + t.terms.nav + '</a></p></div></section>',
+        cta: '<section class="cta home-cta"><div class="w"><div class="home-cta-copy"><span class="home-section-index">' + (lang === 'ar' ? 'خطوتك التالية' : 'YOUR NEXT STEP') + '</span><h2>' + t.cta.h + '</h2><p>' + t.cta.p + '</p></div><a class="btn home-primary-btn" href="#/request"><span>' + t.hero.b2 + '</span><span class="home-btn-arrow" aria-hidden="true">↗</span></a><span class="home-cta-glow" aria-hidden="true"></span></div></section>'
       };
-      var layout=Array.isArray(CFG.homeLayout)&&CFG.homeLayout.length?CFG.homeLayout:[{key:'hero',visible:true},{key:'intro',visible:true},{key:'services',visible:true},{key:'why',visible:true},{key:'flow',visible:true},{key:'preflight',visible:true},{key:'cta',visible:true}];
-      return layout.filter(function(x){return x.visible!==false;}).map(function(x){return blocks[x.key]||'';}).join('');
+      var layout = Array.isArray(CFG.homeLayout) && CFG.homeLayout.length ? CFG.homeLayout : [{key:'hero',visible:true},{key:'intro',visible:true},{key:'services',visible:true},{key:'why',visible:true},{key:'flow',visible:true},{key:'preflight',visible:true},{key:'cta',visible:true}];
+      return '<div class="home-page">' + layout.filter(function (x) { return x.visible !== false; }).map(function (x) { return blocks[x.key] || ''; }).join('') + '</div>';
     },
     about: function (t) {
       var a = t.about;
@@ -340,6 +343,7 @@
     if (route.charAt(0) === '/') route = route.slice(1);
     route = route.split('?')[0].split('&')[0];
     h = route.split('/'); var customPage=null;if(h[0]==='page'){customPage=(CFG.customPages||[]).filter(function(p){return p.slug===h[1];})[0]||null;if(customPage&&(!customPage.published&&!adminPreview))customPage=null;name=customPage?'page':'home';}else{name=V[h[0]]?h[0]:'home';}
+    document.body.classList.toggle('home-view', name === 'home');
     var pageKey=name==='service'?'service/'+h[1]:name,pageMarkup=customPage?renderCustomPage(customPage):V[name](t,h[1]);app.innerHTML = '<div class="view">' + (customPage?'':renderManagedPageBlocks(pageKey,'before')) + pageMarkup + (customPage?'':renderManagedPageBlocks(pageKey,'after')) + '</div>';
     var s=name==='service'&&svc(t,h[1]),rawService=name==='service'&&svc(rawT,h[1]);
     var descriptionMeta=document.querySelector('meta[name="description"]');if(descriptionMeta)descriptionMeta.setAttribute('content',customPage&&customPage.description?customPage.description:(CFG.siteDescription||''));document.title=(customPage?(lang==='ar'||!customPage.titleEn?customPage.titleAr:customPage.titleEn):name==='reports'?rawT.reports.h:name==='report-order'?(lang==='ar'?'طلب تقرير مخصص':'Personalized Report Order'):rawService?rawService.t:name==='privacy'?rawT.privacy.h:name==='terms'?rawT.terms.h:rawT.nav[name]||rawT.nav.home)+' | '+(CFG.siteTitle||'EP Services');

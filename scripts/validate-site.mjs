@@ -255,6 +255,17 @@ if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('
 if (!worker.includes('ep-services-shell-v34') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
+
+for (const token of ['--ink:var(--admin-panel-ink', '--muted:var(--admin-panel-muted', '--navy:var(--admin-surface-raised', '--line:var(--admin-border']) {
+  if (!adminStyles.includes(token)) problems.push('Legacy admin color aliases must use the active contrast-safe theme tokens: ' + token);
+}
+for (const selector of ['body.admin-app .design-theme-grid label','body.admin-app .design-legacy-grid label','body.admin-app .design-range-grid label']) {
+  if (!adminStyles.includes(selector)) problems.push('The admin theme editor has a hard-coded text color: ' + selector);
+}
+if (!adminPage.includes('css/admin.css?v=20261222-05')) {
+  problems.push('The admin page must load the latest compatibility theme stylesheet.');
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

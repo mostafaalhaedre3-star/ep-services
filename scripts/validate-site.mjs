@@ -208,7 +208,7 @@ if (!adminSource.includes('function loadCommunityAdmin()') || !adminSource.inclu
 if (!communityHomeStyles.includes('.home-design-card') || !communityHomeStyles.includes('.home-feedback-form') || !communityAdminStyles.includes('.community-admin-option') || !communityAdminStyles.includes('.community-admin-feedback')) {
   problems.push('The community preview and moderation interfaces are missing their responsive styles.');
 }
-if (!adminPage.includes('js/admin.js?v=20261222-05')) problems.push('The admin page must load the latest community-management script.');
+if (!adminPage.includes('js/admin.js?v=20261222-06')) problems.push('The admin page must load the latest community-management script.');
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

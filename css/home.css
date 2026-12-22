@@ -772,3 +772,7 @@ body.home-view .home-page .home-cta p{color:var(--home-raised-muted)}
 body.home-view footer{color:var(--home-muted);background:var(--home-bg);border-color:var(--home-line)}
 body.home-view footer a{color:var(--home-text)}
 body.home-view #top{color:var(--home-text);background:var(--home-panel);border-color:var(--home-line)}
+
+body.home-view .home-page .sec.alt h2,
+body.home-view .home-page .sec.alt h3{color:var(--home-panel-text)}
+body.home-view .home-page .sec.alt p{color:var(--home-panel-muted)}

@@ -1096,3 +1096,8 @@ body.admin-app .design-preset-button[aria-pressed="true"] .design-preset-copy st
 @media(max-width:430px){
  body.admin-app .design-preset-cards{grid-template-columns:1fr}
 }
+
+body.admin-app .design-live-badge{color:var(--admin-raised-ink)}
+body.admin-app .design-live-badge i{background:var(--admin-accent)}
+body.admin-app .design-preview-hero p{color:var(--design-preview-muted)}
+body.admin-app .design-preview-cards small{color:var(--design-preview-panel-muted)}

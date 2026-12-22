@@ -1122,3 +1122,29 @@ body.admin-app .member-management-note strong,
 body.admin-app .member-permission-item b{color:var(--admin-panel-ink)}
 body.admin-app .member-permission-item small{color:var(--admin-panel-muted)}
 body.admin-app .symbol{color:var(--admin-accent-ink)!important;background:linear-gradient(135deg,var(--admin-accent-soft),var(--admin-accent))}
+
+
+/* Final admin text contrast pass: override legacy fixed foreground colors using the active theme tokens. */
+body.admin-app main.admin-main{color:var(--admin-ink)!important}
+body.admin-app main.admin-main :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th){color:var(--admin-ink)!important}
+body.admin-app main.admin-main :is(.panel,.stat,.request,.empty,.report-editor,.catalog-item,.member-management-note,.custom-pages-column,.custom-page-block,.content-search,.layout-control,.content-preview-column,.ordered-row,.content-search-result,.admin-tabs,.content-mode-tabs,.design-studio,.member-permission-editor,.member-permission-item) :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th){color:var(--admin-panel-ink)!important}
+body.admin-app main.admin-main :is(.design-preset-button,.design-color-field,.design-advanced,.design-preview-panel) :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th){color:var(--admin-raised-ink)!important}
+body.admin-app main.admin-main :is(.muted,.meta,.portfolio-admin-note,.result-count,.ordered-position,.content-search-result small,.content-search-result em,.site-page-group-title,.site-page-item .site-page-description,.site-page-item .site-page-meta,.member-permission-item small,.design-help,.design-control-hint,.design-preset-copy small,.design-color-field small,.design-advanced>summary small,.design-studio-footer p,.design-preview-heading small,.design-preview-note){color:var(--admin-panel-muted)!important}
+body.admin-app main.admin-main :is(input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea){color:var(--admin-raised-ink)!important}
+body.admin-app main.admin-main :is(.admin-tab.active,.content-mode-tab.active,.primary,.request-actions button){color:var(--admin-accent-ink)!important}
+body.admin-app main.admin-main :is(.admin-tab,.content-mode-tab,.secondary,.welcome-actions a,.catalog-actions button,.custom-page-block-top button,.ordered-row button,.preview-controls button,.content-search-input button){color:var(--admin-panel-ink)!important}
+body.admin-app main.admin-main :is(.pill,.design-live-badge){color:var(--admin-raised-ink)!important}
+body.admin-app main.admin-main :is(.message,.dirty-state,.danger){color:var(--admin-panel-ink)!important}
+body.admin-app main.admin-main :is(.files a,.customer-wa){color:var(--admin-panel-ink)!important;text-decoration:underline}
+body.admin-app main.admin-main .site-page-type{color:var(--admin-accent-ink)!important}
+body.admin-app main.admin-main .eyebrow{color:var(--admin-muted)!important}
+
+/* Preserve the independent live website preview palette inside the admin editor. */
+body.admin-app .design-live-preview-frame{color:var(--design-preview-text)!important}
+body.admin-app .design-live-preview-frame .design-preview-topbar{color:var(--design-preview-text)!important}
+body.admin-app .design-live-preview-frame .design-preview-topbar span,
+body.admin-app .design-live-preview-frame .design-preview-hero p,
+body.admin-app .design-live-preview-frame .design-preview-cards small{color:var(--design-preview-muted)!important}
+body.admin-app .design-live-preview-frame .design-preview-hero h3,
+body.admin-app .design-live-preview-frame .design-preview-cards strong{color:var(--design-preview-panel-text,var(--design-preview-text))!important}
+body.admin-app .design-live-preview-frame .design-preview-action{color:#041522!important}

@@ -466,3 +466,66 @@ body:not(.home-view) #top {
   body:not(.home-view) #app *,
   body:not(.home-view) header * { transition: none !important; animation: none !important; }
 }
+
+/* Admin-controlled theme tokens: every public inner page */
+body:not(.home-view) { color:var(--inner-text); background:var(--inner-bg); }
+body:not(.home-view) header { color:var(--inner-text); background:color-mix(in srgb,var(--inner-bg) 94%,transparent); border-color:var(--inner-line); }
+body:not(.home-view).open nav ul { color:var(--inner-text); background:var(--inner-bg); border-color:var(--inner-line); }
+body:not(.home-view) #app { color:var(--inner-text); background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--inner-cyan) 10%,transparent),transparent 48%),var(--inner-bg); }
+body:not(.home-view) #app .sec { color:var(--inner-text); background:var(--inner-bg)!important; }
+body:not(.home-view) #app .sec.alt { background:linear-gradient(180deg,var(--inner-panel),var(--inner-bg))!important; }
+body:not(.home-view) #app .sec > .w > h1,
+body:not(.home-view) #app .sec > .w > h2,
+body:not(.home-view) #app .head h1,
+body:not(.home-view) #app .custom-page h1,
+body:not(.home-view) #app .custom-page h2,
+body:not(.home-view) #app .card h3,
+body:not(.home-view) #app .box h3,
+body:not(.home-view) #app details summary,
+body:not(.home-view) #app .legal-section h2 { color:var(--inner-text); }
+body:not(.home-view) #app .sec p,
+body:not(.home-view) #app .custom-page p,
+body:not(.home-view) #app .card p,
+body:not(.home-view) #app .box p,
+body:not(.home-view) #app details p,
+body:not(.home-view) #app .steps span,
+body:not(.home-view) #app .report-meta,
+body:not(.home-view) #app .legal-section p { color:var(--inner-muted); }
+body:not(.home-view) #app a:not(.btn),
+body:not(.home-view) #app .report-price,
+body:not(.home-view) #app .custom-page-kicker,
+body:not(.home-view) #app .policy-links a { color:var(--inner-cyan-soft); }
+body:not(.home-view) #app .head,
+body:not(.home-view) #app .card,
+body:not(.home-view) #app .box,
+body:not(.home-view) #app details,
+body:not(.home-view) #rf,
+body:not(.home-view) #report-order-form { color:var(--inner-text); border-color:var(--inner-line); background:linear-gradient(145deg,var(--inner-panel),var(--inner-panel-raised))!important; }
+body:not(.home-view) #app .card:hover,
+body:not(.home-view) #app .box:hover,
+body:not(.home-view) #app details[open] { border-color:var(--inner-cyan); background:linear-gradient(145deg,var(--inner-panel-raised),var(--inner-panel))!important; }
+body:not(.home-view) #app .note,
+body:not(.home-view) #app .steps li,
+body:not(.home-view) #fl,
+body:not(.home-view) #app .report-outline { color:var(--inner-text); border-color:var(--inner-line); background:var(--inner-panel); }
+body:not(.home-view) #app input,
+body:not(.home-view) #app select,
+body:not(.home-view) #app textarea { color:var(--inner-text); border-color:var(--inner-line); background:var(--inner-panel); }
+body:not(.home-view) #app input::placeholder,
+body:not(.home-view) #app textarea::placeholder { color:var(--inner-muted); }
+body:not(.home-view) #app select option { color:var(--inner-text); background:var(--inner-panel); }
+body:not(.home-view) #app input:focus,
+body:not(.home-view) #app select:focus,
+body:not(.home-view) #app textarea:focus { border-color:var(--inner-cyan); box-shadow:0 0 0 4px color-mix(in srgb,var(--inner-cyan) 18%,transparent); }
+body:not(.home-view) #app .btn { color:var(--ep-accent-ink); border-color:var(--inner-cyan); background:linear-gradient(130deg,var(--inner-cyan-soft),var(--inner-cyan)); }
+body:not(.home-view) #app .btn.ghost { color:var(--inner-cyan-soft); border-color:var(--inner-line); background:color-mix(in srgb,var(--inner-cyan) 8%,transparent); }
+body:not(.home-view) #app .btn.off { color:var(--inner-muted); border-color:var(--inner-line); background:var(--inner-panel); }
+body:not(.home-view) #app .steps li::before { color:var(--ep-accent-ink); background:linear-gradient(135deg,var(--inner-cyan-soft),var(--inner-cyan)); }
+body:not(.home-view) #app .ic { color:var(--inner-cyan); }
+body:not(.home-view) #app .custom-page-hero,
+body:not(.home-view) #app .custom-page-cta,
+body:not(.home-view) #app .page-extra-hero,
+body:not(.home-view) #app .page-extra-cta { color:var(--inner-text); background:linear-gradient(120deg,var(--inner-bg),var(--inner-panel-raised)); border-color:var(--inner-line); }
+body:not(.home-view) footer { color:var(--inner-muted); background:var(--inner-bg); border-color:var(--inner-line); }
+body:not(.home-view) footer a { color:var(--inner-text); }
+body:not(.home-view) #top { color:var(--inner-text); background:var(--inner-panel); border-color:var(--inner-line); }

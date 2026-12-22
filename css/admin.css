@@ -886,7 +886,7 @@ body.admin-app .design-preview-topbar{
 }
 body.admin-app .design-preview-topbar strong{font-size:10px;letter-spacing:1px}
 body.admin-app .design-preview-topbar span{color:var(--design-preview-muted);font-size:8px;white-space:nowrap}
-body.admin-app .design-preview-hero{padding:22px 13px 18px}
+body.admin-app .design-preview-hero{padding:22px 13px 18px;background:var(--design-preview-raised,#10243a)}
 body.admin-app .design-preview-hero>small{color:var(--design-preview-accent-soft);font-size:7px;letter-spacing:.6px}
 body.admin-app .design-preview-hero h3{margin:9px 0 5px;color:var(--design-preview-text);font-size:17px;line-height:1.6}
 body.admin-app .design-preview-hero p{margin:0 0 13px;color:var(--design-preview-muted);font-size:10px;line-height:1.7}

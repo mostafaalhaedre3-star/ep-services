@@ -190,16 +190,6 @@ if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') ||
   problems.push('Manual work registry and rights-report panels must not appear in the admin dashboard.');
 }
 
-if (!adminStyles.includes('/* Contrast-safe admin welcome banner follows active theme tokens. */')) {
-  problems.push('The admin welcome banner must follow the active theme surface and text tokens.');
-}
-if (!appSource.includes("mergePublicContent(C[data.locale],data.content)")) {
-  problems.push('Live preview messages must preserve default locale sections when preview content is partial.');
-}
-if (!worker.includes('Clone before returning the response so Cache Storage never reads a consumed body.')) {
-  problems.push('The service worker must clone fresh responses before asynchronous cache writes.');
-}
-
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);
@@ -284,6 +274,16 @@ for (const selector of [
   'body.admin-app .design-live-preview-frame .design-preview-hero h3'
 ]) {
   if (!adminStyles.includes(selector)) problems.push('The admin full-page text contrast guard is missing selector: ' + selector);
+}
+
+if (!adminStyles.includes('/* Contrast-safe admin welcome banner follows active theme tokens. */')) {
+  problems.push('The admin welcome banner must follow the active theme surface and text tokens.');
+}
+if (!appSource.includes("mergePublicContent(C[data.locale],data.content)")) {
+  problems.push('Live preview messages must preserve default locale sections when preview content is partial.');
+}
+if (!worker.includes('Clone before returning the response so Cache Storage never reads a consumed body.')) {
+  problems.push('The service worker must clone fresh responses before asynchronous cache writes.');
 }
 
 if (problems.length) {

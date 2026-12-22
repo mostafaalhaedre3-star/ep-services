@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261222-01">
+<link rel="stylesheet" href="css/admin.css?v=20261222-02">
 </head>
 <body class="admin-app">
 <header class="admin-topbar"><a href="./#/home" class="brand"><img class="admin-brand-logo" src="assets/logo.jpg.jpg" alt="EP Services"><span>EP Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -121,36 +121,112 @@
 <label class="wide">وصف الموقع لمحركات البحث<textarea id="set-site-description" rows="2" maxlength="300"></textarea></label>
 <label class="wide">رابط الشعار الحالي (HTTPS)<input id="set-logo-url" type="url" maxlength="1000"></label><label class="wide">رفع شعار جديد<input id="set-logo-file" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG أو JPG أو WEBP، بحد أقصى 8MB.</small></label>
 <label class="wide">رابط صورة خلفية الواجهة الرئيسية (HTTPS)<input id="set-hero-image-url" type="url" maxlength="1000" placeholder="https://..."></label><label class="wide">رفع صورة خلفية جديدة<input id="set-hero-image-file" type="file" accept="image/png,image/jpeg,image/webp"><small>اختياري، JPG أو PNG أو WEBP حتى 8MB. ستُعرض خلف نص الواجهة مع طبقة تظليل لسهولة القراءة.</small></label>
-<div class="layout-control design-control">
-<h4>الهوية البصرية والألوان</h4><p>اختَر قالباً جاهزاً أو خصّص ألوان الموقع وخطه وحجم صفحاته. التغيير يظهر في المعاينة قبل الحفظ.</p>
-<div class="design-presets"><button type="button" class="secondary" data-design-preset="classic">الهوية الحالية</button><button type="button" class="secondary" data-design-preset="steel">أزرق هندسي</button><button type="button" class="secondary" data-design-preset="midnight">داكن راقٍ</button></div>
-<div class="design-color-grid">
-<label>اللون الأساسي<input id="design-navy" type="color" value="#18212b"></label>
-<label>لون الخلفية الداكنة<input id="design-char" type="color" value="#20252b"></label>
-<label>لون النص الثانوي<input id="design-silver" type="color" value="#c5cbd2"></label>
-<label>الخلفية الفاتحة<input id="design-light" type="color" value="#e8ebef"></label>
-<label>لون الأزرار والتأكيد<input id="design-steel" type="color" value="#7893aa"></label>
-</div>
+<div class="layout-control design-control design-studio wide" id="design-studio">
+  <div class="design-studio-heading">
+    <div>
+      <span class="design-studio-kicker">ELECTRIC PULSE / DESIGN STUDIO</span>
+      <h4>استوديو تصميم الموقع</h4>
+      <p>غيّر هوية الموقع من مكان واحد. كل تعديل يظهر في المعاينة مباشرة، ولن يُنشر قبل حفظ إعدادات الموقع.</p>
+    </div>
+    <span class="design-live-badge"><i></i> معاينة مباشرة</span>
+  </div>
 
-<h4 class="design-subheading">ألوان التصميم الجديد</h4>
-<p class="design-help">هذه الألوان تتحكم بالرئيسية وبقية صفحات الموقع، ويمكنك مشاهدة أثرها مباشرة في المعاينة.</p>
-<div class="design-theme-grid">
-<label>الخلفية الأساسية<input id="design-siteBg" type="color" value="#050c16"></label>
-<label>لون البطاقات<input id="design-panel" type="color" value="#0b1a2a"></label>
-<label>لون البطاقات البارزة<input id="design-panelRaised" type="color" value="#10243a"></label>
-<label>اللون الكهربائي<input id="design-accent" type="color" value="#20bdf5"></label>
-<label>لون التأكيد الفاتح<input id="design-accentSoft" type="color" value="#8bdfff"></label>
-<label>لون النص الرئيسي<input id="design-text" type="color" value="#eef6fc"></label>
-<label>لون النص الثانوي<input id="design-muted" type="color" value="#adbdcb"></label>
-</div>
-<div class="design-range-grid">
-<label>استدارة الزوايا <output id="design-radius-value">10px</output><input id="design-radius" type="range" min="0" max="24" step="1" value="10"></label>
-<label>عرض المحتوى <output id="design-width-value">1040px</output><input id="design-width" type="range" min="860" max="1440" step="20" value="1040"></label>
-<label>نوع الخط<select id="design-font"><option value="ibm">IBM Plex Arabic</option><option value="system">خط النظام</option><option value="tahoma">Tahoma</option><option value="arial">Arial</option></select></label>
+  <div class="design-studio-layout">
+    <div class="design-editor-panel">
+      <section class="design-section" aria-labelledby="design-presets-title">
+        <div class="design-section-heading">
+          <span class="design-section-number">01</span>
+          <div><h5 id="design-presets-title">ابدأ بقالب جاهز</h5><p>اختَر لوحة ألوان متناسقة، وبعدها عدّل أي لون تريد.</p></div>
+        </div>
+        <div class="design-presets design-preset-cards">
+          <button type="button" class="design-preset-button" data-design-preset="classic">
+            <span class="design-preset-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="design-preset-copy"><strong>الهوية الحالية</strong><small>كحلي وأزرق كهربائي</small></span>
+          </button>
+          <button type="button" class="design-preset-button" data-design-preset="steel">
+            <span class="design-preset-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="design-preset-copy"><strong>أزرق هندسي</strong><small>ألوان هادئة وواضحة</small></span>
+          </button>
+          <button type="button" class="design-preset-button" data-design-preset="midnight">
+            <span class="design-preset-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="design-preset-copy"><strong>داكن راقٍ</strong><small>لمسة بنفسجية عصرية</small></span>
+          </button>
+        </div>
+      </section>
 
-<label>تفتيح الخلفيات <output id="design-brightness-value">0%</output><input id="design-brightness" type="range" min="0" max="35" step="1" value="0"></label>
-</div>
-<button id="design-reset" type="button" class="secondary">إعادة الهوية الافتراضية</button>
+      <section class="design-section" aria-labelledby="design-colors-title">
+        <div class="design-section-heading">
+          <span class="design-section-number">02</span>
+          <div><h5 id="design-colors-title">ألوان الموقع الأساسية</h5><p>اضغط على مربع اللون لاختيار لون جديد. قيمة اللون تظهر أسفله.</p></div>
+        </div>
+        <div class="design-theme-grid">
+          <label class="design-color-field"><span>الخلفية الرئيسية</span><input id="design-siteBg" type="color" value="#050c16"><output data-design-hex="siteBg">#050C16</output><small>الخلفية العامة للصفحات</small></label>
+          <label class="design-color-field"><span>البطاقات</span><input id="design-panel" type="color" value="#0b1a2a"><output data-design-hex="panel">#0B1A2A</output><small>المساحات والبطاقات</small></label>
+          <label class="design-color-field"><span>البطاقات البارزة</span><input id="design-panelRaised" type="color" value="#10243a"><output data-design-hex="panelRaised">#10243A</output><small>العناصر المرتفعة</small></label>
+          <label class="design-color-field"><span>اللون الكهربائي</span><input id="design-accent" type="color" value="#20bdf5"><output data-design-hex="accent">#20BDF5</output><small>الأزرار والعناصر المهمة</small></label>
+          <label class="design-color-field"><span>اللون المضيء</span><input id="design-accentSoft" type="color" value="#8bdfff"><output data-design-hex="accentSoft">#8BDFFF</output><small>التفاصيل والتمييز</small></label>
+          <label class="design-color-field"><span>النص الرئيسي</span><input id="design-text" type="color" value="#eef6fc"><output data-design-hex="text">#EEF6FC</output><small>العناوين والنصوص</small></label>
+          <label class="design-color-field"><span>النص الثانوي</span><input id="design-muted" type="color" value="#adbdcb"><output data-design-hex="muted">#ADBDCB</output><small>الوصف والمعلومات الثانوية</small></label>
+        </div>
+      </section>
+
+      <section class="design-section" aria-labelledby="design-brightness-title">
+        <div class="design-section-heading">
+          <span class="design-section-number">03</span>
+          <div><h5 id="design-brightness-title">سطوع الخلفيات</h5><p>خفّف الخلفيات تدريجياً من دون تغيير درجات الألوان الأصلية.</p></div>
+        </div>
+        <label class="design-brightness-control">مقدار التفتيح <output id="design-brightness-value">0%</output>
+          <input id="design-brightness" type="range" min="0" max="35" step="1" value="0">
+        </label>
+        <p class="design-control-hint">ابدأ بنسبة بسيطة مثل 5% إلى 10% حتى تحافظ على وضوح النصوص.</p>
+      </section>
+
+      <details class="design-advanced">
+        <summary><span><strong>إعدادات متقدمة</strong><small>الهوية القديمة، الخط، عرض المحتوى واستدارة الزوايا</small></span><b>+</b></summary>
+        <div class="design-advanced-content">
+          <h5>ألوان التوافق القديمة</h5>
+          <p>هذه الإعدادات موجودة للتوافق مع أجزاء الموقع السابقة. غالبية الصفحات الجديدة تعتمد لوحة الألوان الأساسية أعلاه.</p>
+          <div class="design-color-grid design-legacy-grid">
+            <label>اللون الأساسي القديم<input id="design-navy" type="color" value="#18212b"></label>
+            <label>الخلفية الداكنة القديمة<input id="design-char" type="color" value="#20252b"></label>
+            <label>الفضي القديم<input id="design-silver" type="color" value="#c5cbd2"></label>
+            <label>الخلفية الفاتحة القديمة<input id="design-light" type="color" value="#e8ebef"></label>
+            <label>اللون الفولاذي القديم<input id="design-steel" type="color" value="#7893aa"></label>
+          </div>
+          <h5>تخطيط الموقع والخط</h5>
+          <div class="design-range-grid">
+            <label>استدارة الزوايا <output id="design-radius-value">10px</output><input id="design-radius" type="range" min="0" max="24" step="1" value="10"></label>
+            <label>عرض المحتوى <output id="design-width-value">1040px</output><input id="design-width" type="range" min="860" max="1440" step="20" value="1040"></label>
+            <label class="design-font-control">نوع الخط<select id="design-font"><option value="ibm">IBM Plex Arabic</option><option value="system">خط النظام</option><option value="tahoma">Tahoma</option><option value="arial">Arial</option></select></label>
+          </div>
+        </div>
+      </details>
+
+      <div class="design-studio-footer">
+        <button id="design-reset" type="button" class="secondary">استعادة الإعدادات الافتراضية</button>
+        <p>بعد مراجعة النتيجة، اضغط <strong>حفظ إعدادات الموقع</strong> أسفل النموذج لتطبيق التغييرات على الموقع.</p>
+      </div>
+    </div>
+
+    <aside class="design-preview-panel" aria-label="معاينة ألوان التصميم">
+      <div class="design-preview-heading"><div><b>معاينة الألوان</b><small>شكل تقريبي يتحدث مع كل تعديل</small></div><span>LIVE</span></div>
+      <div class="design-live-preview-frame" id="design-live-preview">
+        <div class="design-preview-topbar"><strong>EP SERVICES</strong><span>الرئيسية　 الخدمات　 تواصل</span></div>
+        <div class="design-preview-hero">
+          <small>ENGINEERING • ACADEMIC • SERVICES</small>
+          <h3>مرحباً بك في EP Services</h3>
+          <p>مساحة عمل منظمة بهوية واضحة وألوان متناسقة.</p>
+          <span class="design-preview-action">استكشف الخدمات</span>
+        </div>
+        <div class="design-preview-cards">
+          <div><i></i><strong>خدماتنا</strong><small>حلول أكاديمية وهندسية</small></div>
+          <div><i></i><strong>أعمالنا</strong><small>نماذج ومشاريع مختارة</small></div>
+        </div>
+      </div>
+      <div class="design-preview-palette"><span>لون التمييز</span><b id="design-live-preview-accent">#20BDF5</b></div>
+      <p class="design-preview-note">هذه معاينة مصغّرة لتناسق الألوان. المعاينة الكاملة لبقية الصفحات تبقى في لوحة معاينة الموقع.</p>
+    </aside>
+  </div>
 </div><label>رقم واتساب الدولي (964...)<input id="set-whatsapp" inputmode="numeric" required></label><label>رقم الهاتف الظاهر<input id="set-phone" inputmode="tel" required></label><label>رابط تيليغرام الرئيسي<input id="set-telegram" type="url"></label><label>رابط فيسبوك<input id="set-facebook" type="url"></label><label>رابط إنستغرام<input id="set-instagram" type="url"></label><label>رابط يوتيوب<input id="set-youtube" type="url"></label><label>قناة Electric Pulse على تيليغرام<input id="set-ep-telegram" type="url"></label><label>قناة EP Services على تيليغرام<input id="set-services-telegram" type="url"></label>
 </div><button class="primary editor-save" type="submit">حفظ إعدادات الموقع</button><p id="settings-message" class="message" role="status"></p></form>
 </div></div>
@@ -178,5 +254,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261222-01"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261222-02"></script>
 </body></html>

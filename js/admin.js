@@ -217,6 +217,29 @@ function normalizeDesign(value){
  if(['ibm','system','tahoma','arial'].indexOf(d.font)<0)d.font='ibm';
  return d;
 }
+function updateDesignMiniPreview(){
+ var preview=$('design-live-preview');
+ if(preview){
+  var vars={
+   '--design-preview-bg':designWorking.siteBg,
+   '--design-preview-panel':designWorking.panel,
+   '--design-preview-raised':designWorking.panelRaised,
+   '--design-preview-accent':designWorking.accent,
+   '--design-preview-accent-soft':designWorking.accentSoft,
+   '--design-preview-text':designWorking.text,
+   '--design-preview-muted':designWorking.muted,
+   '--design-preview-brightness':String(designWorking.brightness/100),
+   '--design-preview-radius':designWorking.radius+'px'
+  };
+  Object.keys(vars).forEach(function(key){preview.style.setProperty(key,vars[key]);});
+ }
+ DESIGN_THEME_COLORS.forEach(function(key){
+  var output=document.querySelector('[data-design-hex="'+key+'"]');
+  if(output)output.textContent=designWorking[key].toUpperCase();
+ });
+ var accentOutput=$('design-live-preview-accent');
+ if(accentOutput)accentOutput.textContent=designWorking.accent.toUpperCase();
+}
 function renderDesignControls(){
  designWorking=normalizeDesign(designWorking);
  ['navy','char','silver','light','steel'].concat(DESIGN_THEME_COLORS).forEach(function(k){$('design-'+k).value=designWorking[k];});
@@ -224,6 +247,7 @@ function renderDesignControls(){
  $('design-width').value=designWorking.width;$('design-width-value').textContent=designWorking.width+'px';
  $('design-brightness').value=designWorking.brightness;$('design-brightness-value').textContent=designWorking.brightness+'%';
  $('design-font').value=designWorking.font;
+ updateDesignMiniPreview();
 }
 function readDesignControls(){
  var d={};
@@ -231,6 +255,7 @@ function readDesignControls(){
  d.radius=Number($('design-radius').value);d.width=Number($('design-width').value);d.font=$('design-font').value;d.brightness=Number($('design-brightness').value);
  designWorking=normalizeDesign(d);
  $('design-radius-value').textContent=designWorking.radius+'px';$('design-width-value').textContent=designWorking.width+'px';$('design-brightness-value').textContent=designWorking.brightness+'%';
+ updateDesignMiniPreview();
  return designWorking;
 }
 function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();setSettingsDirty(true);sendContentPreview();}

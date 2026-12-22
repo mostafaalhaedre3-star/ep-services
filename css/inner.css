@@ -529,3 +529,88 @@ body:not(.home-view) #app .page-extra-cta { color:var(--inner-text); background:
 body:not(.home-view) footer { color:var(--inner-muted); background:var(--inner-bg); border-color:var(--inner-line); }
 body:not(.home-view) footer a { color:var(--inner-text); }
 body:not(.home-view) #top { color:var(--inner-text); background:var(--inner-panel); border-color:var(--inner-line); }
+
+
+/* Contrast-aware theme application: all inner pages and their separate surfaces */
+body:not(.home-view){color:var(--inner-text);background:var(--inner-bg)}
+body:not(.home-view) header{color:var(--inner-text);background:var(--inner-bg);border-color:var(--inner-line)}
+body:not(.home-view) .brand,body:not(.home-view) .brand span{color:var(--inner-text)}
+body:not(.home-view) header nav a,body:not(.home-view) #lang,body:not(.home-view) #menu{color:var(--inner-text)}
+body:not(.home-view) header nav a[aria-current],body:not(.home-view) header nav a:hover{color:var(--inner-text);background:var(--inner-panel)}
+body:not(.home-view).open nav ul{color:var(--inner-text);background:var(--inner-panel);border-color:var(--inner-line)}
+body:not(.home-view) #app{color:var(--inner-text);background:var(--inner-bg)}
+body:not(.home-view) #app .sec{color:var(--inner-text);background:var(--inner-bg)!important}
+body:not(.home-view) #app .sec.alt{color:var(--inner-panel-text);background:var(--inner-panel)!important}
+body:not(.home-view) #app .sec> .w>h1,
+body:not(.home-view) #app .sec> .w>h2,
+body:not(.home-view) #app .head h1,
+body:not(.home-view) #app .custom-page h1,
+body:not(.home-view) #app .custom-page h2,
+body:not(.home-view) #app .legal-section h2{color:var(--inner-text)}
+body:not(.home-view) #app .sec p,
+body:not(.home-view) #app .custom-page p,
+body:not(.home-view) #app .legal-section p{color:var(--inner-muted)}
+body:not(.home-view) #app .card,
+body:not(.home-view) #app .box,
+body:not(.home-view) #app details{color:var(--inner-panel-text);border-color:var(--inner-line);background:var(--inner-panel)!important}
+body:not(.home-view) #app .card h3,
+body:not(.home-view) #app .box h3,
+body:not(.home-view) #app details summary{color:var(--inner-panel-text)}
+body:not(.home-view) #app .card p,
+body:not(.home-view) #app .box p,
+body:not(.home-view) #app details p,
+body:not(.home-view) #app .steps span{color:var(--inner-panel-muted)}
+body:not(.home-view) #app .card:hover,
+body:not(.home-view) #app .box:hover,
+body:not(.home-view) #app details[open]{color:var(--inner-raised-text);border-color:var(--inner-cyan);background:var(--inner-panel-raised)!important}
+body:not(.home-view) #app .card:hover h3,
+body:not(.home-view) #app .box:hover h3,
+body:not(.home-view) #app details[open] summary{color:var(--inner-raised-text)}
+body:not(.home-view) #app .card:hover p,
+body:not(.home-view) #app .box:hover p,
+body:not(.home-view) #app details[open] p{color:var(--inner-raised-muted)}
+body:not(.home-view) #app a:not(.btn){color:var(--inner-link)}
+body:not(.home-view) #app .card a:not(.btn),
+body:not(.home-view) #app .box a:not(.btn),
+body:not(.home-view) #app details a:not(.btn){color:var(--inner-panel-link)}
+body:not(.home-view) #app .card:hover a:not(.btn),
+body:not(.home-view) #app .box:hover a:not(.btn),
+body:not(.home-view) #app details[open] a:not(.btn){color:var(--inner-raised-link)}
+body:not(.home-view) #app .head,
+body:not(.home-view) #app .custom-page-hero,
+body:not(.home-view) #app .custom-page-cta,
+body:not(.home-view) #app .page-extra-hero,
+body:not(.home-view) #app .page-extra-cta{color:var(--inner-raised-text);border-color:var(--inner-line);background:var(--inner-panel-raised)!important}
+body:not(.home-view) #app .head h1,
+body:not(.home-view) #app .custom-page-hero h1,
+body:not(.home-view) #app .custom-page-hero h2,
+body:not(.home-view) #app .page-extra-hero h1,
+body:not(.home-view) #app .page-extra-hero h2{color:var(--inner-raised-text)}
+body:not(.home-view) #app .custom-page-hero p,
+body:not(.home-view) #app .page-extra-hero p,
+body:not(.home-view) #app .custom-page-cta p,
+body:not(.home-view) #app .page-extra-cta p{color:var(--inner-raised-muted)}
+body:not(.home-view) #app .custom-page-kicker{color:var(--inner-raised-link)}
+body:not(.home-view) #app .note,
+body:not(.home-view) #app .steps li,
+body:not(.home-view) #fl,
+body:not(.home-view) #app .report-outline{color:var(--inner-panel-text);border-color:var(--inner-line);background:var(--inner-panel)!important}
+body:not(.home-view) #app .note p,
+body:not(.home-view) #app .steps li span,
+body:not(.home-view) #app .report-outline p{color:var(--inner-panel-muted)}
+body:not(.home-view) #app input,
+body:not(.home-view) #app select,
+body:not(.home-view) #app textarea{color:var(--inner-panel-text);border-color:var(--inner-line);background:var(--inner-panel)}
+body:not(.home-view) #app input::placeholder,
+body:not(.home-view) #app textarea::placeholder{color:var(--inner-panel-muted);opacity:1}
+body:not(.home-view) #app select option{color:var(--inner-panel-text);background:var(--inner-panel)}
+body:not(.home-view) #app input:focus,
+body:not(.home-view) #app select:focus,
+body:not(.home-view) #app textarea:focus{border-color:var(--inner-cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--inner-cyan) 18%,transparent)}
+body:not(.home-view) #app .btn:not(.ghost){color:var(--ep-accent-ink);border-color:var(--inner-cyan);background:linear-gradient(130deg,var(--inner-cyan-soft),var(--inner-cyan))}
+body:not(.home-view) #app .btn.ghost{color:var(--inner-link);border-color:var(--inner-line);background:var(--inner-panel)}
+body:not(.home-view) #app .btn.off{color:var(--inner-panel-muted);border-color:var(--inner-line);background:var(--inner-panel)}
+body:not(.home-view) #app .steps li:before{color:var(--ep-accent-ink);background:linear-gradient(135deg,var(--inner-cyan-soft),var(--inner-cyan))}
+body:not(.home-view) footer{color:var(--inner-muted);background:var(--inner-bg);border-color:var(--inner-line)}
+body:not(.home-view) footer a{color:var(--inner-text)}
+body:not(.home-view) #top{color:var(--inner-text);background:var(--inner-panel);border-color:var(--inner-line)}

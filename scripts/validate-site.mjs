@@ -192,6 +192,7 @@ if (adminPage.includes('registry-admin') || adminPage.includes('rights-list') ||
 
 const communityMigration = fs.readFileSync(path.join(root, 'supabase/homepage-community-preview.sql'), 'utf8');
 const communityHomeStyles = fs.readFileSync(path.join(root, 'css/home.css'), 'utf8');
+const communityAdminStyles = fs.readFileSync(path.join(root, 'css/admin.css'), 'utf8');
 for (const token of ['homepage_design_poll_rounds','homepage_design_options','homepage_design_votes','homepage_feedback','ep_get_homepage_design_poll','ep_vote_homepage_design','public.ep_is_owner()']) {
   if (!communityMigration.includes(token)) problems.push('The community preview migration is missing required database object: ' + token);
 }
@@ -204,7 +205,7 @@ if (!appSource.includes('function bindHomepageCommunity()') || !appSource.includ
 if (!adminSource.includes('function loadCommunityAdmin()') || !adminSource.includes("view==='community'") || !adminSource.includes("client.rpc('ep_is_owner')") || !adminPage.includes('id="tab-community"') || !adminPage.includes('id="community-view"')) {
   problems.push('Community poll management and feedback moderation must stay in the owner-only admin area.');
 }
-if (!communityHomeStyles.includes('.home-design-card') || !communityHomeStyles.includes('.home-feedback-form') || !adminStyles.includes('.community-admin-option') || !adminStyles.includes('.community-admin-feedback')) {
+if (!communityHomeStyles.includes('.home-design-card') || !communityHomeStyles.includes('.home-feedback-form') || !communityAdminStyles.includes('.community-admin-option') || !communityAdminStyles.includes('.community-admin-feedback')) {
   problems.push('The community preview and moderation interfaces are missing their responsive styles.');
 }
 if (!adminPage.includes('js/admin.js?v=20261222-05')) problems.push('The admin page must load the latest community-management script.');

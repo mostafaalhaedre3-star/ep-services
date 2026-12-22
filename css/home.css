@@ -728,3 +728,47 @@ body.home-view .home-page .home-cta { color:var(--home-text); background:linear-
 body.home-view footer { color:var(--home-muted); background:var(--home-bg); border-color:var(--home-line); }
 body.home-view footer a { color:var(--home-text); }
 body.home-view #top { color:var(--home-text); background:var(--home-panel); border-color:var(--home-line); }
+
+
+/* Contrast-aware theme application: homepage surfaces and hero copy */
+body.home-view header{color:var(--home-text);background:var(--home-bg);border-color:var(--home-line)}
+body.home-view .brand,body.home-view .brand span{color:var(--home-text)}
+body.home-view header nav a,body.home-view #lang,body.home-view #menu{color:var(--home-text)}
+body.home-view header nav a[aria-current],body.home-view header nav a:hover{color:var(--home-text);background:var(--home-panel)}
+body.home-view.open nav ul{color:var(--home-panel-text);background:var(--home-panel);border-color:var(--home-line)}
+body.home-view.open nav a{color:var(--home-panel-text)}
+body.home-view .home-page{color:var(--home-text);background:var(--home-bg)}
+body.home-view .home-page .hero{color:var(--home-raised-text);background:var(--home-panel-raised)!important;background-image:none!important}
+body.home-view .home-page .hero h1,
+body.home-view .home-page .hero h2{color:var(--home-raised-text)}
+body.home-view .home-page .hero p{color:var(--home-raised-muted)}
+body.home-view .home-page .hero .home-eyebrow,
+body.home-view .home-page .hero .home-hero-caption{color:var(--home-raised-link)}
+body.home-view .home-page .sec{color:var(--home-text);background:var(--home-bg)!important}
+body.home-view .home-page .sec.alt{color:var(--home-panel-text);background:var(--home-panel)!important}
+body.home-view .home-page .home-intro h2,
+body.home-view .home-page .home-section-heading h2{color:var(--home-text)}
+body.home-view .home-page .sec p{color:var(--home-muted)}
+body.home-view .home-page .card,
+body.home-view .home-page .box{color:var(--home-panel-text)!important;border-color:var(--home-line)!important;background:var(--home-panel)!important}
+body.home-view .home-page .card h3,
+body.home-view .home-page .box h3{color:var(--home-panel-text)}
+body.home-view .home-page .card p,
+body.home-view .home-page .box p{color:var(--home-panel-muted)}
+body.home-view .home-page .card:hover,
+body.home-view .home-page .box:hover{color:var(--home-raised-text)!important;border-color:var(--home-cyan)!important;background:var(--home-panel-raised)!important}
+body.home-view .home-page .card:hover h3,
+body.home-view .home-page .box:hover h3{color:var(--home-raised-text)}
+body.home-view .home-page .card:hover p,
+body.home-view .home-page .box:hover p{color:var(--home-raised-muted)}
+body.home-view .home-page .home-services .card .btn.ghost{color:var(--home-panel-link);border-color:var(--home-line);background:transparent}
+body.home-view .home-page .home-services .card .btn:not(.ghost){color:var(--ep-accent-ink);border-color:var(--home-cyan);background:linear-gradient(130deg,var(--home-cyan-bright),var(--home-cyan))}
+body.home-view .home-page .home-flow .steps li{color:var(--home-panel-text);border-color:var(--home-line);background:var(--home-panel)}
+body.home-view .home-page .home-flow .steps b{color:var(--home-panel-text)}
+body.home-view .home-page .home-flow .steps span{color:var(--home-panel-muted)}
+body.home-view .home-page .home-cta{color:var(--home-raised-text);background:var(--home-panel-raised);border-color:var(--home-line)}
+body.home-view .home-page .home-cta h2{color:var(--home-raised-text)}
+body.home-view .home-page .home-cta p{color:var(--home-raised-muted)}
+body.home-view footer{color:var(--home-muted);background:var(--home-bg);border-color:var(--home-line)}
+body.home-view footer a{color:var(--home-text)}
+body.home-view #top{color:var(--home-text);background:var(--home-panel);border-color:var(--home-line)}

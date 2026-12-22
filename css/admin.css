@@ -1148,3 +1148,24 @@ body.admin-app .design-live-preview-frame .design-preview-cards small{color:var(
 body.admin-app .design-live-preview-frame .design-preview-hero h3,
 body.admin-app .design-live-preview-frame .design-preview-cards strong{color:var(--design-preview-panel-text,var(--design-preview-text))!important}
 body.admin-app .design-live-preview-frame .design-preview-action{color:#041522!important}
+
+
+/* Contrast-safe admin welcome banner follows active theme tokens. */
+body.admin-app main.admin-main .welcome{
+  color:var(--admin-panel-ink);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--admin-surface) 94%,var(--admin-accent) 6%),var(--admin-surface-raised));
+  border-color:var(--admin-border);
+  box-shadow:0 8px 28px rgba(0,0,0,.18);
+}
+body.admin-app main.admin-main .welcome h1{color:var(--admin-panel-ink)!important}
+body.admin-app main.admin-main .welcome .eyebrow,
+body.admin-app main.admin-main .welcome .muted{color:var(--admin-panel-muted)!important}
+body.admin-app main.admin-main .welcome-actions .secondary{
+  color:var(--admin-raised-ink)!important;
+  background:var(--admin-surface-raised);
+  border-color:var(--admin-border);
+}
+body.admin-app main.admin-main .welcome-actions .secondary:hover{
+  background:color-mix(in srgb,var(--admin-accent) 12%,var(--admin-surface-raised));
+  border-color:var(--admin-accent);
+}

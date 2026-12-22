@@ -204,9 +204,20 @@ var DESIGN_DEFAULTS={
 var DESIGN_THEME_COLORS=['siteBg','panel','panelRaised','accent','accentSoft','text','muted'];
 var DESIGN_PRESETS={
  classic:Object.assign({},DESIGN_DEFAULTS),
- steel:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#071522',panel:'#10283a',panelRaised:'#17384f',accent:'#35bdf0',accentSoft:'#a2e5ff',text:'#eff9ff',muted:'#b7cbd9',brightness:3}),
- midnight:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#070711',panel:'#111426',panelRaised:'#1a2038',accent:'#9a8cff',accentSoft:'#c9c1ff',text:'#f4f2ff',muted:'#b9b5ca',brightness:0})
+ steel:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#071522',panel:'#10283a',panelRaised:'#17384f',accent:'#35bdf0',accentSoft:'#a2e5ff',text:'#eff9ff',muted:'#b7cbd9',brightness:0}),
+ midnight:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#070711',panel:'#111426',panelRaised:'#1a2038',accent:'#9a8cff',accentSoft:'#c9c1ff',text:'#f4f2ff',muted:'#b9b5ca',brightness:0}),
+ arctic:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#eaf1f7',panel:'#ffffff',panelRaised:'#dce8f2',accent:'#126f9c',accentSoft:'#285b7a',text:'#f7fbff',muted:'#a6b5c2',brightness:0}),
+ emerald:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#071a15',panel:'#0e2b22',panelRaised:'#174133',accent:'#35d69b',accentSoft:'#a0f1ce',text:'#f0fff8',muted:'#b6d2c5',brightness:0}),
+ violet:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#100c22',panel:'#1b1636',panelRaised:'#2a2250',accent:'#9b83ff',accentSoft:'#d0c4ff',text:'#f8f5ff',muted:'#c5bddc',brightness:0}),
+ ember:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#1a100d',panel:'#2c1b16',panelRaised:'#40271e',accent:'#ff925c',accentSoft:'#ffd0ae',text:'#fff7f1',muted:'#dfc2b4',brightness:0}),
+ graphite:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#111820',panel:'#202b35',panelRaised:'#30404d',accent:'#8db7d2',accentSoft:'#d1e8f6',text:'#f4f9fc',muted:'#bdcbd4',brightness:0}),
+ sand:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#f0ede6',panel:'#fffdf8',panelRaised:'#e6ded0',accent:'#946633',accentSoft:'#70502d',text:'#fffdf8',muted:'#a89b87',brightness:0})
 };
+function syncDesignPresetSelection(){
+ var keys=['siteBg','panel','panelRaised','accent','accentSoft','text','muted','brightness'];
+ var selected=Object.keys(DESIGN_PRESETS).find(function(name){return keys.every(function(key){return String(DESIGN_PRESETS[name][key])===String(designWorking[key]);});});
+ document.querySelectorAll('[data-design-preset]').forEach(function(btn){btn.setAttribute('aria-pressed',btn.dataset.designPreset===selected?'true':'false');});
+}
 var designWorking=Object.assign({},DESIGN_DEFAULTS);
 function normalizeDesign(value){
  var d=Object.assign({},DESIGN_DEFAULTS,value||{});
@@ -217,28 +228,42 @@ function normalizeDesign(value){
  if(['ibm','system','tahoma','arial'].indexOf(d.font)<0)d.font='ibm';
  return d;
 }
+function designMixWithWhite(hex,amount){var n=parseInt(String(hex).slice(1),16),p=Math.max(0,Math.min(35,Number(amount)||0))/100,r=(n>>16)&255,g=(n>>8)&255,b=n&255;return '#'+[r,g,b].map(function(v){return Math.round(v+(255-v)*p).toString(16).padStart(2,'0');}).join('');}
+function designLuminance(hex){var n=parseInt(String(hex).slice(1),16),a=[(n>>16)&255,(n>>8)&255,n&255].map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
+function designContrast(a,b){var x=designLuminance(a),y=designLuminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function designSafeInk(preferred,surfaces){surfaces=(surfaces||[]).filter(Boolean);if(surfaces.every(function(bg){return designContrast(preferred,bg)>=4.5;}))return preferred;var dark='#071522',light='#f7fbff',d=Math.min.apply(null,surfaces.map(function(bg){return designContrast(dark,bg);})),l=Math.min.apply(null,surfaces.map(function(bg){return designContrast(light,bg);}));return l>=d?light:dark;}
+function applyAdminDesignTheme(){
+ var root=document.documentElement,bg=designMixWithWhite(designWorking.siteBg,designWorking.brightness),panel=designMixWithWhite(designWorking.panel,designWorking.brightness),raised=designMixWithWhite(designWorking.panelRaised,designWorking.brightness);
+ var bgInk=designSafeInk(designWorking.text,[bg]),bgMuted=designSafeInk(designWorking.muted,[bg]),panelInk=designSafeInk(designWorking.text,[panel]),panelMuted=designSafeInk(designWorking.muted,[panel]),raisedInk=designSafeInk(designWorking.text,[raised]),raisedMuted=designSafeInk(designWorking.muted,[raised]),accentInk=designSafeInk('#071522',[designWorking.accent,designWorking.accentSoft]);
+ var vars={
+  '--admin-bg':bg,'--admin-surface':panel,'--admin-surface-raised':raised,
+  '--admin-ink':bgInk,'--admin-muted':bgMuted,'--admin-panel-ink':panelInk,'--admin-panel-muted':panelMuted,
+  '--admin-raised-ink':raisedInk,'--admin-raised-muted':raisedMuted,
+  '--admin-accent':designWorking.accent,'--admin-accent-soft':designWorking.accentSoft,'--admin-accent-ink':accentInk,
+  '--admin-border':'rgba('+parseInt(designWorking.accent.slice(1,3),16)+', '+parseInt(designWorking.accent.slice(3,5),16)+', '+parseInt(designWorking.accent.slice(5,7),16)+', .34)'
+ };
+ Object.keys(vars).forEach(function(key){root.style.setProperty(key,vars[key]);});
+}
 function updateDesignMiniPreview(){
+ applyAdminDesignTheme();
  var preview=$('design-live-preview');
  if(preview){
+  var bg=designMixWithWhite(designWorking.siteBg,designWorking.brightness),panel=designMixWithWhite(designWorking.panel,designWorking.brightness),raised=designMixWithWhite(designWorking.panelRaised,designWorking.brightness);
   var vars={
-   '--design-preview-bg':designWorking.siteBg,
-   '--design-preview-panel':designWorking.panel,
-   '--design-preview-raised':designWorking.panelRaised,
-   '--design-preview-accent':designWorking.accent,
-   '--design-preview-accent-soft':designWorking.accentSoft,
-   '--design-preview-text':designWorking.text,
-   '--design-preview-muted':designWorking.muted,
-   '--design-preview-brightness':String(designWorking.brightness/100),
+   '--design-preview-bg':bg,'--design-preview-panel':panel,'--design-preview-raised':raised,
+   '--design-preview-accent':designWorking.accent,'--design-preview-accent-soft':designWorking.accentSoft,
+   '--design-preview-text':designSafeInk(designWorking.text,[bg]),
+   '--design-preview-muted':designSafeInk(designWorking.muted,[raised]),
+   '--design-preview-panel-text':designSafeInk(designWorking.text,[panel]),
+   '--design-preview-panel-muted':designSafeInk(designWorking.muted,[panel]),
+   '--design-preview-raised-text':designSafeInk(designWorking.text,[raised]),
+   '--design-preview-brightness':'0',
    '--design-preview-radius':designWorking.radius+'px'
   };
   Object.keys(vars).forEach(function(key){preview.style.setProperty(key,vars[key]);});
  }
- DESIGN_THEME_COLORS.forEach(function(key){
-  var output=document.querySelector('[data-design-hex="'+key+'"]');
-  if(output)output.textContent=designWorking[key].toUpperCase();
- });
- var accentOutput=$('design-live-preview-accent');
- if(accentOutput)accentOutput.textContent=designWorking.accent.toUpperCase();
+ DESIGN_THEME_COLORS.forEach(function(key){var output=document.querySelector('[data-design-hex="'+key+'"]');if(output)output.textContent=designWorking[key].toUpperCase();});
+ var accentOutput=$('design-live-preview-accent');if(accentOutput)accentOutput.textContent=designWorking.accent.toUpperCase();
 }
 function renderDesignControls(){
  designWorking=normalizeDesign(designWorking);
@@ -248,6 +273,7 @@ function renderDesignControls(){
  $('design-brightness').value=designWorking.brightness;$('design-brightness-value').textContent=designWorking.brightness+'%';
  $('design-font').value=designWorking.font;
  updateDesignMiniPreview();
+ syncDesignPresetSelection();
 }
 function readDesignControls(){
  var d={};
@@ -256,9 +282,10 @@ function readDesignControls(){
  designWorking=normalizeDesign(d);
  $('design-radius-value').textContent=designWorking.radius+'px';$('design-width-value').textContent=designWorking.width+'px';$('design-brightness-value').textContent=designWorking.brightness+'%';
  updateDesignMiniPreview();
+ syncDesignPresetSelection();
  return designWorking;
 }
-function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();setSettingsDirty(true);sendContentPreview();}
+function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();syncDesignPresetSelection();setSettingsDirty(true);sendContentPreview();}
 function bindDesignControls(){
  $('settings-form').addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});
  $('settings-form').addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});

@@ -63,10 +63,10 @@ else {
     if (!innerStyles.includes(required)) problems.push('The public inner-pages stylesheet is missing expected design coverage: ' + required);
   }
 }
-if (!publicPage.includes('css/inner.css?v=20261222-03')) {
+if (!publicPage.includes('css/inner.css?v=20261222-04')) {
   problems.push('The public page must load the unified inner-pages stylesheet.');
 }
-if (!worker.includes('./css/inner.css?v=20261222-03')) {
+if (!worker.includes('./css/inner.css?v=20261222-04')) {
   problems.push('The service worker must precache the unified inner-pages stylesheet.');
 }
 const homeStylesPath = path.join(root, 'css/home.css');
@@ -77,13 +77,13 @@ else {
     problems.push('The homepage refresh must provide responsive hero styling and reduced-motion support.');
   }
 }
-if (!publicPage.includes('css/home.css?v=20261222-03') || !publicPage.includes('js/app.js?v=20261222-02')) {
+if (!publicPage.includes('css/home.css?v=20261222-04') || !publicPage.includes('js/app.js?v=20261222-03')) {
   problems.push('The public page must load the current homepage stylesheet and application script.');
 }
 if (!appSource.includes("return '<div class=\"home-page\">") || !appSource.includes("classList.toggle('home-view', name === 'home')")) {
   problems.push('The redesigned homepage must remain isolated from the other public routes.');
 }
-if (!worker.includes('./css/home.css?v=20261222-03') || !worker.includes('./js/app.js?v=20261222-02')) {
+if (!worker.includes('./css/home.css?v=20261222-04') || !worker.includes('./js/app.js?v=20261222-03')) {
   problems.push('The service worker must precache the current homepage assets.');
 }
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
@@ -217,8 +217,37 @@ for (const required of ['id="design-live-preview"', 'id="design-brightness"', 'i
 if (!adminSource.includes('function updateDesignMiniPreview()') || !adminSource.includes('updateDesignMiniPreview();')) {
   problems.push('The design editor must update its color preview when a control changes.');
 }
+
+const innerStylesForTheme = fs.readFileSync(path.join(root, 'css/inner.css'), 'utf8');
+const homeStylesForTheme = fs.readFileSync(path.join(root, 'css/home.css'), 'utf8');
+const requiredPublicTokens = ['--home-panel-text','--home-panel-muted','--home-raised-text','--inner-panel-text','--inner-panel-muted','--inner-raised-text','--ep-accent-ink'];
+for (const token of requiredPublicTokens) {
+  if (!appSource.includes(token)) problems.push('The public design system is missing contrast-safe token: ' + token);
+}
+for (const rule of ['.card:hover','.sec.alt','.custom-page-hero','input::placeholder','.cta','.empty','.report-meta','#report-order-form','#rf']) {
+  if (!innerStylesForTheme.includes(rule)) problems.push('Inner-page contrast styles are missing selector coverage: ' + rule);
+}
+for (const rule of ['.home-page .card:hover','.home-page .hero','.home-flow .steps li']) {
+  if (!homeStylesForTheme.includes(rule)) problems.push('Homepage contrast styles are missing selector coverage: ' + rule);
+}
+for (const preset of ['classic','steel','midnight','arctic','emerald','violet','ember','graphite','sand']) {
+  if (!adminSource.includes(preset + ':Object.assign')) problems.push('The design editor is missing preset: ' + preset);
+  if (!adminPage.includes('data-design-preset="' + preset + '"')) problems.push('The design editor is missing preset button: ' + preset);
+}
+for (const token of ['--admin-panel-ink','--admin-raised-ink','--admin-accent-ink']) {
+  if (!adminSource.includes(token)) problems.push('The admin theme sync is missing contrast-safe token: ' + token);
+}
+if (!adminSource.includes('function applyAdminDesignTheme()') || !adminSource.includes('applyAdminDesignTheme();') || !adminSource.includes('function syncDesignPresetSelection()')) {
+  problems.push('The admin interface must follow the current public design settings live.');
+}
+if (!publicPage.includes('css/home.css?v=20261222-04') || !publicPage.includes('css/inner.css?v=20261222-04') || !publicPage.includes('js/app.js?v=20261222-03')) {
+  problems.push('The public page must load the current contrast-aware design assets.');
+}
+if (!worker.includes('ep-services-shell-v33') || !worker.includes('css/home.css?v=20261222-04') || !worker.includes('css/inner.css?v=20261222-04') || !worker.includes('js/app.js?v=20261222-03')) {
+  problems.push('The service worker must precache the current contrast-aware public assets.');
+}
 if (problems.length) {
-  console.error(problems.join('\\n'));
+  console.error(problems.join('\n'));
   process.exit(1);
 }
-console.log('Site validation passed: local assets, PWA manifest/icon, admin design studio, service-worker boundaries, and public Supabase configuration are valid.');
+console.log('Site validation passed: all pages use contrast-aware theme tokens, presets are complete, and the admin control center follows the saved site design.');

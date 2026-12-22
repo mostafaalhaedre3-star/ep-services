@@ -926,3 +926,178 @@ body.admin-app .design-studio :focus-visible{outline-color:var(--admin-accent);o
  body.admin-app .design-studio-footer{align-items:stretch;flex-direction:column}
  body.admin-app .design-studio-footer .secondary{width:100%}
 }
+
+
+/* The admin console follows the current public-site theme automatically */
+body.admin-app{
+ background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--admin-accent) 12%,transparent),transparent 38%),var(--admin-bg);
+ color:var(--admin-ink);
+}
+body.admin-app header.admin-topbar{color:var(--admin-ink);background:color-mix(in srgb,var(--admin-bg) 94%,transparent);border-color:var(--admin-border)}
+body.admin-app .brand,body.admin-app .brand span,body.admin-app .head-actions a{color:var(--admin-ink)}
+body.admin-app .brand small{color:var(--admin-accent-soft)}
+body.admin-app main.admin-main{color:var(--admin-ink)}
+body.admin-app .panel,
+body.admin-app .stat,
+body.admin-app .request,
+body.admin-app .empty,
+body.admin-app .report-editor,
+body.admin-app .catalog-item,
+body.admin-app .member-management-note{
+ color:var(--admin-panel-ink);
+ border-color:var(--admin-border);
+ background:var(--admin-surface);
+}
+body.admin-app .custom-pages-column,
+body.admin-app .custom-page-block,
+body.admin-app .content-search,
+body.admin-app .layout-control,
+body.admin-app .content-preview-column,
+body.admin-app .ordered-row,
+body.admin-app .content-search-result{color:var(--admin-panel-ink);border-color:var(--admin-border);background:var(--admin-surface)}
+body.admin-app .panel h1,
+body.admin-app .welcome h1,
+body.admin-app .request h2,
+body.admin-app .catalog-heading h2,
+body.admin-app .completed-heading h2,
+body.admin-app .custom-page-form-heading h3,
+body.admin-app .custom-page-blocks-heading h3,
+body.admin-app .stat b,
+body.admin-app .ordered-row label{color:var(--admin-panel-ink)}
+body.admin-app .muted,
+body.admin-app .meta,
+body.admin-app .stat span,
+body.admin-app .result-count,
+body.admin-app .portfolio-admin-note,
+body.admin-app .content-search-result small,
+body.admin-app .content-search-result em,
+body.admin-app .site-page-group-title,
+body.admin-app .site-page-item .site-page-description,
+body.admin-app .site-page-item .site-page-meta{color:var(--admin-panel-muted)}
+body.admin-app .details,
+body.admin-app .content-field,
+body.admin-app .panel label,
+body.admin-app .editor-grid label,
+body.admin-app .request-actions label{color:var(--admin-panel-ink)}
+body.admin-app input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+body.admin-app select,
+body.admin-app textarea,
+body.admin-app .content-search-input input,
+body.admin-app .site-pages-search input,
+body.admin-app .request-actions select,
+body.admin-app .request-actions textarea{
+ color:var(--admin-panel-ink);background:var(--admin-surface-raised);border-color:var(--admin-border)
+}
+body.admin-app input::placeholder,body.admin-app textarea::placeholder{color:var(--admin-raised-muted);opacity:1}
+body.admin-app .admin-tabs,body.admin-app .content-mode-tabs{color:var(--admin-panel-ink);background:var(--admin-surface);border-color:var(--admin-border)}
+body.admin-app .admin-tab,body.admin-app .content-mode-tab{color:var(--admin-panel-muted)}
+body.admin-app .admin-tab.active,body.admin-app .content-mode-tab.active{
+ color:var(--admin-accent-ink);background:linear-gradient(130deg,var(--admin-accent-soft),var(--admin-accent));border-color:var(--admin-accent)
+}
+body.admin-app .primary,
+body.admin-app .request-actions button{
+ color:var(--admin-accent-ink);background:linear-gradient(130deg,var(--admin-accent-soft),var(--admin-accent));border-color:var(--admin-accent)
+}
+body.admin-app .secondary,
+body.admin-app .head-actions button,
+body.admin-app .welcome-actions a,
+body.admin-app .catalog-actions button,
+body.admin-app .custom-page-block-top button,
+body.admin-app .ordered-row button,
+body.admin-app .preview-controls button,
+body.admin-app .content-search-input button{
+ color:var(--admin-panel-ink);background:var(--admin-surface-raised);border-color:var(--admin-border)
+}
+body.admin-app .secondary:hover,
+body.admin-app .catalog-actions button:hover,
+body.admin-app .custom-page-block-top button:hover,
+body.admin-app .ordered-row button:hover,
+body.admin-app .preview-controls button:hover{color:var(--admin-panel-ink);border-color:var(--admin-accent);background:color-mix(in srgb,var(--admin-accent) 13%,var(--admin-surface-raised))}
+body.admin-app .pill{color:var(--admin-raised-ink);background:var(--admin-surface-raised)}
+body.admin-app .pill.new,body.admin-app .pill.accepted{color:var(--admin-raised-ink);background:color-mix(in srgb,var(--admin-accent) 18%,var(--admin-surface-raised))}
+body.admin-app .pill.completed{color:var(--admin-raised-ink);background:color-mix(in srgb,#39b982 18%,var(--admin-surface-raised))}
+body.admin-app .pill.rejected{color:var(--admin-raised-ink);background:color-mix(in srgb,#df6565 18%,var(--admin-surface-raised))}
+body.admin-app .pill.reviewing,body.admin-app .pill.waiting_customer{color:var(--admin-raised-ink);background:color-mix(in srgb,#e4ad49 18%,var(--admin-surface-raised))}
+body.admin-app .details{color:var(--admin-panel-ink)}
+body.admin-app .files a,body.admin-app .customer-wa{color:var(--admin-accent)}
+body.admin-app .content-preview-column{background:var(--admin-surface);border-color:var(--admin-border)}
+body.admin-app #preview-frame-wrap{background:var(--admin-bg);border-color:var(--admin-border)}
+body.admin-app .design-studio{color:var(--admin-panel-ink);background:var(--admin-surface);border-color:var(--admin-border)}
+body.admin-app .design-studio-heading h4,
+body.admin-app .design-section-heading h5,
+body.admin-app .design-advanced-content h5,
+body.admin-app .design-preview-heading b{color:var(--admin-panel-ink)}
+body.admin-app .design-studio-heading p,
+body.admin-app .design-section-heading p,
+body.admin-app .design-advanced-content p,
+body.admin-app .design-help,
+body.admin-app .design-preview-heading small,
+body.admin-app .design-preview-note,
+body.admin-app .design-preview-palette{color:var(--admin-panel-muted)}
+body.admin-app .design-live-badge{color:var(--admin-panel-ink);border-color:var(--admin-border);background:var(--admin-surface-raised)}
+body.admin-app .design-preset-button,
+body.admin-app .design-color-field,
+body.admin-app .design-advanced,
+body.admin-app .design-preview-panel{color:var(--admin-panel-ink);border-color:var(--admin-border);background:var(--admin-surface-raised)}
+body.admin-app .design-preset-copy strong,
+body.admin-app .design-color-field>span,
+body.admin-app .design-brightness-control,
+body.admin-app .design-advanced>summary,
+body.admin-app .design-preview-heading b{color:var(--admin-raised-ink)}
+body.admin-app .design-preset-copy small,
+body.admin-app .design-color-field small,
+body.admin-app .design-advanced>summary small{color:var(--admin-raised-muted)}
+body.admin-app .design-preview-topbar{color:var(--design-preview-text)}
+body.admin-app .design-preview-hero{background:var(--design-preview-raised)}
+body.admin-app .design-preview-hero h3{color:var(--design-preview-raised-text)}
+body.admin-app .design-preview-hero p{color:var(--design-preview-muted)}
+body.admin-app .design-preview-cards>div{background:var(--design-preview-panel)}
+body.admin-app .design-preview-cards strong{color:var(--design-preview-panel-text)}
+body.admin-app .design-preview-cards small{color:var(--design-preview-panel-muted)}
+body.admin-app .dirty-state{color:var(--admin-panel-ink)}
+body.admin-app .danger{color:#c33;background:color-mix(in srgb,#de6565 12%,var(--admin-surface-raised));border-color:color-mix(in srgb,#de6565 60%,var(--admin-border))}
+body.admin-app .message{color:#c33}
+body.admin-app .design-section-number{color:var(--admin-accent-ink);background:linear-gradient(130deg,var(--admin-accent-soft),var(--admin-accent))}
+body.admin-app .design-live-badge i{background:var(--admin-accent)}
+body.admin-app :focus-visible{outline-color:var(--admin-accent)}
+
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(1){background:#eaf1f7}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(2){background:#fff}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(3){background:#126f9c}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(4){background:#dce8f2}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(1){background:#071a15}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(2){background:#174133}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(3){background:#35d69b}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(4){background:#a0f1ce}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(1){background:#100c22}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(2){background:#2a2250}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(3){background:#9b83ff}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(4){background:#d0c4ff}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(1){background:#1a100d}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(2){background:#40271e}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(3){background:#ff925c}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(4){background:#ffd0ae}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(1){background:#111820}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(2){background:#30404d}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(3){background:#8db7d2}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(4){background:#d1e8f6}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(1){background:#f0ede6}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(2){background:#fffdf8}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(3){background:#946633}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(4){background:#e6ded0}
+body.admin-app .design-preset-button[aria-pressed="true"]{border-color:var(--admin-accent);background:color-mix(in srgb,var(--admin-accent) 13%,var(--admin-surface-raised));box-shadow:0 0 0 1px var(--admin-accent)}
+body.admin-app .design-preset-button[aria-pressed="true"] .design-preset-copy strong{color:var(--admin-accent)}
+@media(min-width:761px){
+ body.admin-app .design-preset-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.admin-app .design-preset-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ body.admin-app .design-preset-cards{grid-template-columns:1fr}
+}
+
+body.admin-app .design-live-badge{color:var(--admin-raised-ink)}
+body.admin-app .design-live-badge i{background:var(--admin-accent)}
+body.admin-app .design-preview-hero p{color:var(--design-preview-muted)}
+body.admin-app .design-preview-cards small{color:var(--design-preview-panel-muted)}

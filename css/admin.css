@@ -1053,10 +1053,46 @@ body.admin-app .design-preview-hero h3{color:var(--design-preview-raised-text)}
 body.admin-app .design-preview-hero p{color:var(--design-preview-muted)}
 body.admin-app .design-preview-cards>div{background:var(--design-preview-panel)}
 body.admin-app .design-preview-cards strong{color:var(--design-preview-panel-text)}
-body.admin-app .design-preview-cards small{color:var(--design-preview-muted)}
+body.admin-app .design-preview-cards small{color:var(--design-preview-panel-muted)}
 body.admin-app .dirty-state{color:var(--admin-panel-ink)}
 body.admin-app .danger{color:#c33;background:color-mix(in srgb,#de6565 12%,var(--admin-surface-raised));border-color:color-mix(in srgb,#de6565 60%,var(--admin-border))}
 body.admin-app .message{color:#c33}
 body.admin-app .design-section-number{color:var(--admin-accent-ink);background:linear-gradient(130deg,var(--admin-accent-soft),var(--admin-accent))}
 body.admin-app .design-live-badge i{background:var(--admin-accent)}
 body.admin-app :focus-visible{outline-color:var(--admin-accent)}
+
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(1){background:#eaf1f7}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(2){background:#fff}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(3){background:#126f9c}
+body.admin-app [data-design-preset="arctic"] .design-preset-swatches i:nth-child(4){background:#dce8f2}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(1){background:#071a15}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(2){background:#174133}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(3){background:#35d69b}
+body.admin-app [data-design-preset="emerald"] .design-preset-swatches i:nth-child(4){background:#a0f1ce}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(1){background:#100c22}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(2){background:#2a2250}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(3){background:#9b83ff}
+body.admin-app [data-design-preset="violet"] .design-preset-swatches i:nth-child(4){background:#d0c4ff}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(1){background:#1a100d}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(2){background:#40271e}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(3){background:#ff925c}
+body.admin-app [data-design-preset="ember"] .design-preset-swatches i:nth-child(4){background:#ffd0ae}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(1){background:#111820}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(2){background:#30404d}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(3){background:#8db7d2}
+body.admin-app [data-design-preset="graphite"] .design-preset-swatches i:nth-child(4){background:#d1e8f6}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(1){background:#f0ede6}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(2){background:#fffdf8}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(3){background:#946633}
+body.admin-app [data-design-preset="sand"] .design-preset-swatches i:nth-child(4){background:#e6ded0}
+body.admin-app .design-preset-button[aria-pressed="true"]{border-color:var(--admin-accent);background:color-mix(in srgb,var(--admin-accent) 13%,var(--admin-surface-raised));box-shadow:0 0 0 1px var(--admin-accent)}
+body.admin-app .design-preset-button[aria-pressed="true"] .design-preset-copy strong{color:var(--admin-accent)}
+@media(min-width:761px){
+ body.admin-app .design-preset-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.admin-app .design-preset-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:430px){
+ body.admin-app .design-preset-cards{grid-template-columns:1fr}
+}

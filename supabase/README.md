@@ -54,6 +54,12 @@ The migration also applies the permission checks to the database policies, not o
 
 The owner-controlled permission model intentionally restricts request deletion. To support the dashboard's existing workflow for rejecting and deleting report requests, run `request-delete-permission.sql` once after `member-permissions.sql`. It grants the authenticated role the SQL DELETE privilege but the RLS policy permits deletion only for rows with `service_type = 'reports'` and only when the current user has the `requests_manage` permission (or is the owner). It does not grant delete access for other request types.
 
+## Completed customer-request deletion
+
+To let the owner grant a separate `completed_delete` permission, run `completed-request-deletion.sql` once after `member-permissions.sql` and `request-delete-permission.sql`.
+
+The permission is disabled for existing members until the owner explicitly grants it. Enabling it also grants visibility of the completed-requests tab. The owner always retains this capability. The dashboard asks for confirmation, removes the request's private uploaded files, then deletes only a request whose status is `completed`. The request's linked `work_registry` record is intentionally preserved; its `service_request_id` becomes null through the existing foreign-key behavior.
+
 ## Current website behavior
 - Visitors can submit new requests but cannot list or read customer requests.
 - The form validates fields and attachments before submission.

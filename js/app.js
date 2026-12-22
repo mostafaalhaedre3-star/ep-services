@@ -332,6 +332,24 @@
 
   function bindPortfolio(t){var root=document.getElementById('portfolio-public-list');if(!root)return;if(!db){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}db.from('portfolio_works').select('id,title,category,description,image_url').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false}).then(function(res){if(res.error)throw res.error;var rows=res.data||[];if(!rows.length){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}root.innerHTML='<div class="grid">'+rows.map(function(w){var cat=t.port.cats[w.category]||'';var image=w.image_url&&/^https:\/\//i.test(w.image_url)?'<img src="'+htmlSafe(w.image_url)+'" alt="'+htmlSafe(w.title)+'" loading="lazy">':'<div class="ph">'+ic('projects')+'</div>';return '<article class="card" data-ep-work-id="'+htmlSafe(w.id)+'">'+image+'<h3>'+htmlSafe(w.title)+'</h3><p>'+htmlSafe(w.description||t.port.phd)+'</p><small>'+htmlSafe(cat)+'</small></article>';}).join('')+'</div>';if(adminPreview)markPreviewElements();}).catch(function(){root.innerHTML='<p class="note">'+t.port.empty+'</p>';});}
 
+  var homepagePollRealtimeChannel=null,homepagePollRealtimeRoundId=null;
+  function bindHomepagePollRealtime(roundId){
+    if(!db||!roundId)return;
+    var id=Number(roundId);if(!Number.isFinite(id))return;
+    if(homepagePollRealtimeChannel&&homepagePollRealtimeRoundId===id)return;
+    if(homepagePollRealtimeChannel){db.removeChannel(homepagePollRealtimeChannel);homepagePollRealtimeChannel=null;}
+    homepagePollRealtimeRoundId=id;
+    homepagePollRealtimeChannel=db.channel('homepage-design-poll:'+id,{config:{private:false}})
+      .on('broadcast',{event:'poll_state_changed'},async function(message){
+        var payload=message&&message.payload?message.payload:{};
+        if(Number(payload.round_id)!==id)return;
+        var latest=await db.rpc('ep_get_homepage_design_poll',{p_voter_key:homepageVoterKey()});
+        if(latest.error)return;
+        renderHomepagePoll(latest.data);
+        if(latest.data&&latest.data.round_id&&Number(latest.data.round_id)!==id)bindHomepagePollRealtime(latest.data.round_id);
+      })
+      .subscribe();
+  }
   function homepageVoterKey(){
     var key='';
     try{key=localStorage.getItem('ep-home-design-voter')||'';}catch(e){}
@@ -374,7 +392,7 @@
     var voter=homepageVoterKey();
     if(pollRoot){
       if(!db){pollRoot.innerHTML='<p class="empty">'+(lang==='ar'?'التصويت سيتاح بعد تجهيز قاعدة البيانات.':'Voting will be available after the database setup.')+'</p>';}
-      else{var poll=await db.rpc('ep_get_homepage_design_poll',{p_voter_key:voter});if(poll.error)pollRoot.innerHTML='<p class="empty">'+(lang==='ar'?'سيتم فتح التصويت قريباً.':'Voting will open soon.')+'</p>';else renderHomepagePoll(poll.data);}
+      else{var poll=await db.rpc('ep_get_homepage_design_poll',{p_voter_key:voter});if(poll.error)pollRoot.innerHTML='<p class="empty">'+(lang==='ar'?'سيتم فتح التصويت قريباً.':'Voting will open soon.')+'</p>';else{renderHomepagePoll(poll.data);if(poll.data&&poll.data.round_id)bindHomepagePollRealtime(poll.data.round_id);}}
     }
     var feedbackRoot=document.getElementById('home-approved-feedback');
     async function loadFeedback(){if(!feedbackRoot)return;if(!db){renderApprovedHomepageFeedback([]);return;}var result=await db.from('homepage_feedback').select('id,name,feedback_type,message,rating,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(6);if(result.error){renderApprovedHomepageFeedback([]);return;}renderApprovedHomepageFeedback(result.data||[]);}

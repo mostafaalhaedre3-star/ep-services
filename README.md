@@ -7,6 +7,23 @@ A bilingual Arabic/English academic and engineering services website. It is a st
 - Request form: https://ep-services.pages.dev/#/request
 - Admin center: https://ep-services.pages.dev/admin.html
 
+## Automatic Cloudflare Pages deployment
+
+The existing `ep-services` Pages project uses Direct Upload, so production deployment
+is automated through GitHub Actions and Wrangler without changing the project name
+or public URL. The workflow deploys the `main` branch after validating the site,
+and can also be started manually from the GitHub Actions tab.
+
+One-time GitHub configuration:
+1. In the Cloudflare dashboard, create an API token with **Account → Cloudflare Pages → Edit** permission.
+2. In the repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+3. Add `CLOUDFLARE_API_TOKEN` with the token value.
+4. Add `CLOUDFLARE_ACCOUNT_ID` with the Cloudflare account ID.
+
+Never commit the token or paste it into chat, source files, or workflow logs.
+After both secrets are configured, run **Deploy EP Services to Cloudflare Pages**
+once from GitHub Actions; future pushes to `main` deploy automatically.
+
 ## Services and scope
 - Academic reports and research: all academic disciplines. Customers should provide source material, course files, and assignment instructions before the scope is confirmed.
 - Graduation and practical projects: Electrical and Electronics Engineering only, under specialist engineer supervision.

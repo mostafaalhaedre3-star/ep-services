@@ -317,6 +317,22 @@ if (!worker.includes('Clone before returning the response so Cache Storage never
   problems.push('The service worker must clone fresh responses before asynchronous cache writes.');
 }
 
+
+const cloudflareDeployPath = path.join(root, '.github/workflows/deploy-cloudflare-pages.yml');
+if (!fs.existsSync(cloudflareDeployPath)) problems.push('The automated Cloudflare Pages deployment workflow is missing.');
+else {
+  const deployWorkflow = fs.readFileSync(cloudflareDeployPath, 'utf8');
+  for (const required of [
+    'cloudflare/wrangler-action@v4',
+    'secrets.CLOUDFLARE_API_TOKEN',
+    'secrets.CLOUDFLARE_ACCOUNT_ID',
+    'pages deploy . --project-name=ep-services --branch=main',
+    'workflow_dispatch:'
+  ]) {
+    if (!deployWorkflow.includes(required)) problems.push('The Cloudflare production deployment workflow is missing required configuration: ' + required);
+  }
+}
+
 if (problems.length) {
   console.error(problems.join('\n'));
   process.exit(1);

@@ -638,3 +638,16 @@ body:not(.home-view) #app .cta p{color:var(--inner-raised-muted)}
 body:not(.home-view) #app .policy-links{color:var(--inner-muted)}
 body:not(.home-view) #app .policy-links a{color:var(--inner-link)}
 body:not(.home-view) #app .num{color:var(--inner-text)}
+
+body:not(.home-view) #app #rf,
+body:not(.home-view) #app #report-order-form{color:var(--inner-panel-text);border-color:var(--inner-line);background:var(--inner-panel)!important}
+body:not(.home-view) #app #rf h1,
+body:not(.home-view) #app #rf h2,
+body:not(.home-view) #app #report-order-form h1,
+body:not(.home-view) #app #report-order-form h2{color:var(--inner-panel-text)}
+body:not(.home-view) #app #rf p,
+body:not(.home-view) #app #rf small,
+body:not(.home-view) #app #report-order-form p,
+body:not(.home-view) #app #report-order-form small{color:var(--inner-panel-muted)}
+body:not(.home-view) #app #rf label,
+body:not(.home-view) #app #report-order-form label{color:var(--inner-panel-text)}

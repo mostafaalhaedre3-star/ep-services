@@ -776,3 +776,6 @@ body.home-view #top{color:var(--home-text);background:var(--home-panel);border-c
 body.home-view .home-page .sec.alt h2,
 body.home-view .home-page .sec.alt h3{color:var(--home-panel-text)}
 body.home-view .home-page .sec.alt p{color:var(--home-panel-muted)}
+
+body.home-view .home-page .home-section-index{color:var(--home-link)}
+body.home-view .home-page .ic{color:var(--home-panel-link)}

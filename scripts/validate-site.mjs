@@ -55,6 +55,23 @@ const styles = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
 if (!styles.includes('prefers-reduced-motion:reduce')) problems.push('The public stylesheet must respect reduced-motion preferences.');
 
 const appSource = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+const homeStylesPath = path.join(root, 'css/home.css');
+if (!fs.existsSync(homeStylesPath)) problems.push('The isolated homepage stylesheet is missing.');
+else {
+  const homeStyles = fs.readFileSync(homeStylesPath, 'utf8');
+  if (!homeStyles.includes('.home-page .hero') || !homeStyles.includes('prefers-reduced-motion')) {
+    problems.push('The homepage refresh must provide responsive hero styling and reduced-motion support.');
+  }
+}
+if (!publicPage.includes('css/home.css?v=20261222-01') || !publicPage.includes('js/app.js?v=20261222-01')) {
+  problems.push('The public page must load the current homepage stylesheet and application script.');
+}
+if (!appSource.includes("return '<div class=\"home-page\">") || !appSource.includes("classList.toggle('home-view', name === 'home')")) {
+  problems.push('The redesigned homepage must remain isolated from the other public routes.');
+}
+if (!worker.includes('./css/home.css?v=20261222-01') || !worker.includes('./js/app.js?v=20261222-01')) {
+  problems.push('The service worker must precache the current homepage assets.');
+}
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
 if (!reportOrder.includes('var submitting = false') || !reportOrder.includes('catch (err)') || !(reportOrder.includes('Number pending') || reportOrder.includes('.numberPending'))) {
   problems.push('Ready-report orders must prevent duplicate submits and handle network failures without exposing internal UUIDs.');

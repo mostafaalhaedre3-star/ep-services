@@ -114,6 +114,19 @@ if (!adminSource.includes("client.rpc('ep_admin_my_access')") ||
     !adminSource.includes("hasPermission('requests_manage')")) {
   problems.push('The admin dashboard must apply member permission profiles and use the scoped completion RPC.');
 }
+const requestDeleteSqlPath = path.join(root, 'supabase/request-delete-permission.sql');
+if (!fs.existsSync(requestDeleteSqlPath)) problems.push('Scoped report-request deletion migration must be present.');
+else {
+  const requestDeleteSql = fs.readFileSync(requestDeleteSqlPath, 'utf8').toLowerCase();
+  for (const required of [
+    'grant delete on table public.service_requests to authenticated',
+    'for delete to authenticated',
+    "service_type = 'reports'",
+    "public.ep_admin_has_permission('requests_manage')"
+  ]) {
+    if (!requestDeleteSql.includes(required.toLowerCase())) problems.push('Request deletion migration is missing its scope restriction: ' + required);
+  }
+}
 if (!adminSource.includes('ensureCompletedWork') || !adminSource.includes("nextStatus==='completed'")) {
   problems.push('Completing a request must automatically create its private work record.');
 }

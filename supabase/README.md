@@ -50,6 +50,10 @@ Titles such as `مساعد مالك`, `مسؤول`, `مساعد مدير`, `مس
 
 The migration also applies the permission checks to the database policies, not only the visible tabs. A member cannot regain a removed section by manually opening its URL or calling the Supabase API. The owner account remains exempt from the section restrictions and cannot be edited or removed through member-management RPCs.
 
+## Report-request deletion permission
+
+The owner-controlled permission model intentionally restricts request deletion. To support the dashboard's existing workflow for rejecting and deleting report requests, run `request-delete-permission.sql` once after `member-permissions.sql`. It grants the authenticated role the SQL DELETE privilege but the RLS policy permits deletion only for rows with `service_type = 'reports'` and only when the current user has the `requests_manage` permission (or is the owner). It does not grant delete access for other request types.
+
 ## Current website behavior
 - Visitors can submit new requests but cannot list or read customer requests.
 - The form validates fields and attachments before submission.

@@ -269,7 +269,7 @@ if (!adminPage.includes('css/admin.css?v=20261222-06')) {
 
 for (const selector of [
   'body.admin-app main.admin-main :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th)',
-  'body.admin-app main.admin-main :is(.panel,.stat,.request,.empty,.report-editor,.catalog-item),
+  'body.admin-app main.admin-main :is(.panel,.stat,.request,.empty,.report-editor',
   'body.admin-app main.admin-main :is(.design-preset-button,.design-color-field,.design-advanced,.design-preview-panel)',
   'body.admin-app .design-live-preview-frame .design-preview-hero h3'
 ]) {

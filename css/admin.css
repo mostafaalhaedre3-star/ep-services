@@ -1205,3 +1205,24 @@ body.admin-app main.admin-main .dirty-state.is-dirty{
   background:rgba(218,165,74,.13)!important;
   border-color:rgba(218,165,74,.3)!important;
 }
+
+/* Owner-only controls for community preview, design rounds and feedback moderation. */
+.community-admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:18px 0}
+.community-admin-card{min-width:0;padding:18px;border:1px solid var(--admin-border);border-radius:16px;background:var(--admin-surface-raised)}
+.community-admin-card h3{margin:0 0 10px}
+.community-admin-card .muted{line-height:1.8}
+.community-admin-card .editor-grid{margin-top:14px}
+.community-poll-status{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--admin-border);border-radius:12px;background:var(--admin-surface)}
+.community-poll-status strong{color:var(--admin-panel-ink)}
+.community-poll-status .pill{white-space:nowrap}
+.community-admin-option{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px;margin:10px 0;border:1px solid var(--admin-border);border-radius:14px;background:var(--admin-surface)}
+.community-admin-option img{width:112px;aspect-ratio:1200/760;object-fit:cover;border-radius:9px}
+.community-admin-option b{display:block;color:var(--admin-panel-ink)}
+.community-admin-option small{display:block;margin-top:5px;color:var(--admin-panel-muted)}
+.community-admin-feedback{padding:16px;margin:12px 0;border:1px solid var(--admin-border);border-radius:14px;background:var(--admin-surface)}
+.community-admin-feedback p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
+.community-feedback-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.community-admin-empty{padding:16px;border:1px dashed var(--admin-border);border-radius:12px;color:var(--admin-panel-muted)}
+.community-admin-card .message{min-height:1.5em}
+@media(max-width:850px){.community-admin-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.community-admin-option{grid-template-columns:82px minmax(0,1fr)}.community-admin-option img{width:82px}.community-admin-option .catalog-actions{grid-column:1/-1}}

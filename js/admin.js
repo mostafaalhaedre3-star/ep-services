@@ -18,7 +18,7 @@ var MEMBER_PERMISSION_ITEMS=[
 ];
 function hasPermission(key){return isOwner||currentPermissions[key]===true;}
 function canOpenAdminView(view){
- if(view==='members')return isOwner;
+ if(view==='members'||view==='community')return isOwner;
  var map={requests:'requests_view',completed:'completed_view',reports:'reports_manage',portfolio:'portfolio_manage',pages:'pages_manage',content:'content_manage'};
  return !!map[view]&&hasPermission(map[view]);
 }
@@ -35,7 +35,8 @@ function applyAdminAccess(){
   'tab-portfolio':hasPermission('portfolio_manage'),
   'tab-pages':hasPermission('pages_manage'),
   'tab-content':hasPermission('content_manage'),
-  'tab-members':isOwner
+  'tab-members':isOwner,
+  'tab-community':isOwner
  };
  Object.keys(map).forEach(function(id){$(id).hidden=!map[id];});
  $('refresh').hidden=!hasPermission('requests_view');
@@ -45,8 +46,8 @@ function showAdminView(view){
  var previewAllowed=view==='pages'||view==='content',workspace=$('dashboard-workspace'),previewPanel=$('site-preview-panel');
  if(workspace)workspace.classList.toggle('preview-enabled',previewAllowed);
  if(previewPanel)previewPanel.hidden=!previewAllowed;
- var requests=view==='requests',completed=view==='completed',reports=view==='reports',portfolio=view==='portfolio',pages=view==='pages',content=view==='content',members=view==='members',noAccess=view==='no-access';
- $('requests-view').hidden=!requests;$('completed-view').hidden=!completed;$('reports-view').hidden=!reports;$('portfolio-view').hidden=!portfolio;$('pages-view').hidden=!pages;$('content-view').hidden=!content;$('members-view').hidden=!members;
+ var requests=view==='requests',completed=view==='completed',reports=view==='reports',portfolio=view==='portfolio',pages=view==='pages',content=view==='content',members=view==='members',community=view==='community',noAccess=view==='no-access';
+ $('requests-view').hidden=!requests;$('completed-view').hidden=!completed;$('reports-view').hidden=!reports;$('portfolio-view').hidden=!portfolio;$('pages-view').hidden=!pages;$('content-view').hidden=!content;$('members-view').hidden=!members;$('community-view').hidden=!community;
  var noAccessPanel=$('no-access-view');if(noAccessPanel)noAccessPanel.hidden=!noAccess;
  var meta={
   requests:['الطلبات الحالية','تابع الطلبات الواردة وحدّث مراحل تنفيذها.'],
@@ -56,11 +57,12 @@ function showAdminView(view){
   pages:['صفحات الموقع','اختر أي صفحة لتحرير محتواها ومعاينتها أو أنشئ صفحة جديدة.'],
   content:['محرر الموقع المرئي','ابحث عن أي نص، عدّله وشاهد أثر التغيير مباشرة في المعاينة.'],
   members:['إدارة أعضاء الإدارة','إضافة أعضاء الإدارة وتحديد رتبهم وصلاحياتهم.'],
+  community:['آراء الزوار والتصويت','إدارة جولات اختيار تصميم الرئيسية ومراجعة تعليقات الزوار.'],
   'no-access':['لا توجد صلاحيات مفعّلة','لم يمنحك مالك المنصة صلاحية لأي قسم بعد. تواصل معه لتحديد الأقسام المسموح بها.']
  };
  $('dashboard-view-title').textContent=meta[view][0];$('dashboard-view-subtitle').textContent=meta[view][1];
  $('refresh').hidden=!requests;
- [['tab-requests',requests],['tab-completed',completed],['tab-reports',reports],['tab-portfolio',portfolio],['tab-pages',pages],['tab-content',content],['tab-members',members]].forEach(function(x){$(x[0]).classList.toggle('active',x[1]);$(x[0]).setAttribute('aria-pressed',String(x[1]));});
+ [['tab-requests',requests],['tab-completed',completed],['tab-reports',reports],['tab-portfolio',portfolio],['tab-pages',pages],['tab-content',content],['tab-members',members],['tab-community',community]].forEach(function(x){$(x[0]).classList.toggle('active',x[1]);$(x[0]).setAttribute('aria-pressed',String(x[1]));});
 }
 function msg(id,s){$(id).textContent=s||''}
 function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -185,12 +187,144 @@ $('work-form').addEventListener('submit',async function(e){e.preventDefault();va
 $('portfolio-list').addEventListener('click',async function(e){var edit=e.target.closest('[data-work-edit]'),toggle=e.target.closest('[data-work-toggle]'),del=e.target.closest('[data-work-delete]');if(edit){var w=portfolioRows.find(function(x){return x.id===edit.dataset.workEdit;});if(!w)return;$('work-id').value=w.id;$('wk-title').value=w.title;$('wk-category').value=String(w.category);$('wk-description').value=w.description||'';$('wk-image').value=w.image_url||'';$('wk-image-file').value='';$('wk-sort').value=w.sort_order||0;$('wk-published').checked=!!w.is_published;$('work-form').hidden=false;$('wk-title').focus();return;}if(toggle){var row=portfolioRows.find(function(x){return x.id===toggle.dataset.workToggle;});if(!row)return;var tr=await client.from('portfolio_works').update({is_published:!row.is_published,updated_at:new Date().toISOString()}).eq('id',row.id);if(tr.error){msg('work-message','تعذر تغيير حالة النشر: '+tr.error.message);return;}await loadPortfolioAdmin();return;}if(del){if(!window.confirm('حذف هذا العمل نهائياً من معرض أعمالنا؟'))return;var dr=await client.from('portfolio_works').delete().eq('id',del.dataset.workDelete);if(dr.error){msg('work-message','تعذر الحذف: '+dr.error.message);return;}await loadPortfolioAdmin();}});
 
 
+/* ---- owner-only community voting and feedback moderation ---- */
+var communityRound=null,communityOptions=[],communityFeedback=[];
+function renderCommunityAdmin(){
+ var status=$('community-round-status'),close=$('community-close-poll'),list=$('community-options-list');
+ if(!communityRound){
+  status.innerHTML='<strong>لا توجد جولة تصويت حالية.</strong><span class="pill">غير مفعّلة</span>';
+  close.hidden=true;
+  list.innerHTML='<div class="community-admin-empty">أنشئ جولة تصويت جديدة، ثم أضف النماذج التي تريد عرضها.</div>';
+ }else{
+  var ended=new Date(communityRound.ends_at),active=!!communityRound.is_open&&ended.getTime()>Date.now(),remaining=ended&&!isNaN(ended.getTime())?ended.toLocaleString('ar-IQ'):'—';
+  status.innerHTML='<strong>'+escapeHtml(communityRound.title_ar||'جولة التصويت')+'</strong><span class="pill '+(active?'completed':'')+'">'+(active?'التصويت مفتوح':'التصويت مغلق')+'</span><small class="meta">رقم الجولة: '+escapeHtml(communityRound.id)+' · موعد الإغلاق: '+escapeHtml(remaining)+'</small>';
+  close.hidden=!communityRound.is_open;
+  list.innerHTML=communityOptions.length?communityOptions.map(function(option){
+   return '<article class="community-admin-option"><img src="'+escapeHtml(option.image_url)+'" alt="'+escapeHtml(option.title_ar)+'" loading="lazy"><div><b>'+escapeHtml(option.title_ar)+'</b><small>'+escapeHtml(option.title_en)+' · '+(option.is_active?'ظاهر في التصويت':'موقوف عن التصويت')+'</small><small>'+escapeHtml(option.description_ar||'')+'</small></div><div class="catalog-actions"><button type="button" class="secondary" data-community-option-toggle="'+escapeHtml(option.option_key)+'">'+(option.is_active?'إيقاف':'إعادة تفعيل')+'</button></div></article>';
+  }).join(''):'<div class="community-admin-empty">لا توجد نماذج في هذه الجولة. أضف أول نموذج من النموذج أدناه.</div>';
+ }
+ renderCommunityFeedback();
+}
+async function loadCommunityAdmin(){
+ if(!isOwner)return;
+ msg('community-round-message','جارٍ تحميل جولة التصويت…');
+ var roundResult=await client.from('homepage_design_poll_rounds').select('*').order('id',{ascending:false}).limit(1).maybeSingle();
+ if(roundResult.error){
+  communityRound=null;communityOptions=[];communityFeedback=[];
+  $('community-round-status').innerHTML='<strong>قاعدة بيانات التصويت غير مفعّلة.</strong><small>نفّذ مرة واحدة ملف supabase/homepage-community-preview.sql في SQL Editor داخل Supabase.</small>';
+  $('community-options-list').innerHTML='<div class="community-admin-empty">بانتظار تفعيل قاعدة البيانات.</div>';
+  $('community-feedback-list').innerHTML='<div class="community-admin-empty">بانتظار تفعيل قاعدة البيانات.</div>';
+  $('community-close-poll').hidden=true;
+  msg('community-round-message','');
+  return;
+ }
+ communityRound=roundResult.data||null;
+ if(communityRound){
+  var optionsResult=await client.from('homepage_design_options').select('*').eq('round_id',communityRound.id).order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+  if(optionsResult.error){msg('community-round-message','تعذر تحميل النماذج: '+optionsResult.error.message);return;}
+  communityOptions=optionsResult.data||[];
+ }else communityOptions=[];
+ var feedbackResult=await client.from('homepage_feedback').select('*').order('created_at',{ascending:false}).limit(250);
+ if(feedbackResult.error){msg('community-round-message','تعذر تحميل الآراء: '+feedbackResult.error.message);return;}
+ communityFeedback=feedbackResult.data||[];
+ renderCommunityAdmin();
+ msg('community-round-message','');
+}
+function renderCommunityFeedback(){
+ var root=$('community-feedback-list');if(!root)return;
+ if(!communityFeedback.length){root.innerHTML='<div class="community-admin-empty">لا توجد مشاركات حتى الآن.</div>';return;}
+ var labels={opinion:'رأي',suggestion:'اقتراح',change_request:'تعديل مطلوب'},statusLabels={pending:'بانتظار المراجعة',approved:'معتمد ومنشور',rejected:'مرفوض'};
+ root.innerHTML=communityFeedback.map(function(item){
+  var actions=item.status==='pending'
+   ?'<button type="button" class="primary" data-community-feedback-action="approved" data-feedback-id="'+escapeHtml(item.id)+'">اعتماد ونشر</button><button type="button" class="secondary" data-community-feedback-action="rejected" data-feedback-id="'+escapeHtml(item.id)+'">رفض</button>'
+   :item.status==='approved'
+    ?'<button type="button" class="secondary" data-community-feedback-action="rejected" data-feedback-id="'+escapeHtml(item.id)+'">إخفاء من الموقع</button>'
+    :'<button type="button" class="secondary" data-community-feedback-action="pending" data-feedback-id="'+escapeHtml(item.id)+'">إرجاع للمراجعة</button>';
+  actions+='<button type="button" class="danger" data-community-feedback-delete="'+escapeHtml(item.id)+'">حذف</button>';
+  return '<article class="community-admin-feedback"><div class="catalog-heading"><div><b>'+escapeHtml(item.name||'زائر')+'</b><div class="meta">'+escapeHtml(labels[item.feedback_type]||'مشاركة')+' · '+escapeHtml(statusLabels[item.status]||item.status)+' · '+date(item.created_at)+'</div></div>'+(item.rating?'<span class="pill">'+item.rating+'/5</span>':'')+'</div><p>'+escapeHtml(item.message)+'</p><div class="community-feedback-actions">'+actions+'</div></article>';
+ }).join('');
+}
+$('community-refresh').onclick=loadCommunityAdmin;
+$('community-close-poll').onclick=async function(){
+ if(!isOwner||!communityRound)return;
+ if(!window.confirm('إنهاء التصويت لهذه الجولة؟ ستظهر النتائج النهائية للزوار، ولن يمكن إضافة أصوات جديدة إليها.'))return;
+ var result=await client.from('homepage_design_poll_rounds').update({is_open:false}).eq('id',communityRound.id);
+ if(result.error){msg('community-round-message','تعذر إغلاق الجولة: '+result.error.message);return;}
+ await loadCommunityAdmin();msg('community-round-message','تم إغلاق التصويت وحفظ نتائجه.');
+};
+$('community-round-form').addEventListener('submit',async function(event){
+ event.preventDefault();if(!isOwner)return;
+ var button=this.querySelector('[type=submit]'),days=Number($('community-round-days').value),now=new Date();
+ if(!Number.isInteger(days)||days<1||days>30){msg('community-round-message','مدة التصويت يجب أن تكون من يوم إلى 30 يوماً.');return;}
+ button.disabled=true;msg('community-round-message','جارٍ إنشاء الجولة ونسخ النماذج الحالية…');
+ var oldOptions=communityOptions.filter(function(option){return option.is_active;});
+ var closed=await client.from('homepage_design_poll_rounds').update({is_open:false}).eq('is_open',true);
+ if(closed.error){button.disabled=false;msg('community-round-message','تعذر إغلاق الجولة السابقة: '+closed.error.message);return;}
+ var created=await client.from('homepage_design_poll_rounds').insert({
+  title_ar:$('community-round-title-ar').value.trim(),title_en:$('community-round-title-en').value.trim(),
+  intro_ar:$('community-round-intro-ar').value.trim(),intro_en:$('community-round-intro-en').value.trim(),
+  starts_at:now.toISOString(),ends_at:new Date(now.getTime()+days*86400000).toISOString(),is_open:true
+ }).select('*').single();
+ if(created.error){button.disabled=false;msg('community-round-message','تعذر إنشاء الجولة: '+created.error.message);return;}
+ if(oldOptions.length){
+  var copies=oldOptions.map(function(option){return {round_id:created.data.id,option_key:option.option_key,title_ar:option.title_ar,title_en:option.title_en,description_ar:option.description_ar,description_en:option.description_en,image_url:option.image_url,sort_order:option.sort_order,is_active:true};});
+  var copied=await client.from('homepage_design_options').insert(copies);
+  if(copied.error){button.disabled=false;msg('community-round-message','تم إنشاء الجولة، لكن تعذر نسخ كل النماذج: '+copied.error.message+'. أعد إضافة النماذج يدوياً.');await loadCommunityAdmin();return;}
+ }
+ button.disabled=false;await loadCommunityAdmin();msg('community-round-message','تم إنشاء جولة جديدة وحفظ الجولة السابقة.');
+});
+$('community-option-form').addEventListener('submit',async function(event){
+ event.preventDefault();if(!isOwner)return;
+ if(!communityRound||!communityRound.is_open||new Date(communityRound.ends_at).getTime()<=Date.now()){msg('community-option-message','أنشئ جولة تصويت مفتوحة أولاً.');return;}
+ var button=this.querySelector('[type=submit]'),file=$('community-option-image').files[0];
+ if(!file){msg('community-option-message','اختر صورة معاينة للتصميم.');return;}
+ button.disabled=true;msg('community-option-message','جارٍ رفع الصورة وإضافة النموذج…');
+ try{
+  var imageUrl=await uploadPortfolioImage(file),key='design-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+  var payload={round_id:communityRound.id,option_key:key,title_ar:$('community-option-title-ar').value.trim(),title_en:$('community-option-title-en').value.trim(),description_ar:$('community-option-desc-ar').value.trim(),description_en:$('community-option-desc-en').value.trim(),image_url:imageUrl,sort_order:communityOptions.length+1,is_active:true};
+  var saved=await client.from('homepage_design_options').insert(payload);
+  if(saved.error)throw saved.error;
+  this.reset();await loadCommunityAdmin();msg('community-option-message','تمت إضافة النموذج إلى الجولة الحالية.');
+ }catch(error){msg('community-option-message','تعذرت إضافة النموذج: '+(error.message||'خطأ غير معروف'));}
+ button.disabled=false;
+});
+$('community-options-list').addEventListener('click',async function(event){
+ var button=event.target.closest('[data-community-option-toggle]');if(!button||!isOwner||!communityRound)return;
+ var key=button.getAttribute('data-community-option-toggle'),option=communityOptions.find(function(item){return item.option_key===key;});if(!option)return;
+ button.disabled=true;
+ var result=await client.from('homepage_design_options').update({is_active:!option.is_active}).eq('round_id',communityRound.id).eq('option_key',key);
+ if(result.error){button.disabled=false;msg('community-option-message','تعذر تحديث النموذج: '+result.error.message);return;}
+ await loadCommunityAdmin();msg('community-option-message','تم تحديث ظهور النموذج في التصويت.');
+});
+$('community-feedback-list').addEventListener('click',async function(event){
+ if(!isOwner)return;
+ var action=event.target.closest('[data-community-feedback-action]'),remove=event.target.closest('[data-community-feedback-delete]');
+ if(action){
+  var id=action.getAttribute('data-feedback-id'),status=action.getAttribute('data-community-feedback-action');
+  action.disabled=true;
+  var result=await client.from('homepage_feedback').update({status:status,moderated_at:new Date().toISOString()}).eq('id',id);
+  if(result.error){action.disabled=false;msg('community-feedback-message','تعذر تحديث المشاركة: '+result.error.message);return;}
+  await loadCommunityAdmin();msg('community-feedback-message',status==='approved'?'تم اعتماد الملاحظة ونشرها.':'تم تحديث حالة الملاحظة.');
+  return;
+ }
+ if(remove){
+  var removeId=remove.getAttribute('data-community-feedback-delete');
+  if(!window.confirm('حذف هذه المشاركة نهائياً؟'))return;
+  remove.disabled=true;
+  var deleted=await client.from('homepage_feedback').delete().eq('id',removeId);
+  if(deleted.error){remove.disabled=false;msg('community-feedback-message','تعذر حذف المشاركة: '+deleted.error.message);return;}
+  await loadCommunityAdmin();msg('community-feedback-message','تم حذف المشاركة.');
+ }
+});
 
 
-var HOME_LAYOUT_DEFAULTS=[{key:'hero',label:'واجهة البداية'},{key:'intro',label:'المقدمة'},{key:'services',label:'الخدمات'},{key:'why',label:'لماذا EP Services'},{key:'flow',label:'آلية العمل'},{key:'preflight',label:'قبل تقديم الطلب'},{key:'cta',label:'الدعوة لتقديم الطلب'}];
+
+
+
+var HOME_LAYOUT_DEFAULTS=[{key:'hero',label:'واجهة البداية'},{key:'intro',label:'المقدمة'},{key:'services',label:'الخدمات'},{key:'why',label:'لماذا EP Services'},{key:'flow',label:'آلية العمل'},{key:'preflight',label:'قبل تقديم الطلب'},{key:'designPoll',label:'تصويت تصميم الرئيسية (مؤقت)'},{key:'cta',label:'الدعوة لتقديم الطلب'}];
 var NAV_ITEMS_DEFAULTS=[{key:'home',label:'الرئيسية'},{key:'about',label:'من نحن'},{key:'services',label:'خدماتنا'},{key:'reports',label:'مكتبة التقارير'},{key:'portfolio',label:'أعمالنا'},{key:'request',label:'قدّم طلبك'},{key:'contact',label:'تواصل معنا'},{key:'faq',label:'الأسئلة الشائعة'}];
 var homeLayoutWorking=HOME_LAYOUT_DEFAULTS.map(function(x){return {key:x.key,visible:true};}),navItemsWorking=NAV_ITEMS_DEFAULTS.map(function(x){return {key:x.key,visible:true};});
-function normalizeOrderedItems(saved,defaults){var source=Array.isArray(saved)?saved:[],out=[];source.forEach(function(x){if(defaults.some(function(d){return d.key===x.key;})&&!out.some(function(y){return y.key===x.key;}))out.push({key:x.key,visible:x.visible!==false});});defaults.forEach(function(d){if(!out.some(function(x){return x.key===d.key;}))out.push({key:d.key,visible:true});});return out;}
+function normalizeOrderedItems(saved,defaults){var source=Array.isArray(saved)?saved:[],out=[];source.forEach(function(x){if(defaults.some(function(d){return d.key===x.key;})&&!out.some(function(y){return y.key===x.key;}))out.push({key:x.key,visible:x.visible!==false});});defaults.forEach(function(d,index){if(!out.some(function(x){return x.key===d.key;})){var next=defaults.slice(index+1).find(function(candidate){return out.some(function(x){return x.key===candidate.key;});});var insertAt=next?out.findIndex(function(x){return x.key===next.key;}):out.length;out.splice(insertAt,0,{key:d.key,visible:true});}});return out;}
 function renderOrderedEditor(id,items,defaults,prefix){var root=$(id);root.innerHTML=items.map(function(x,i){var label=(defaults.find(function(d){return d.key===x.key;})||{}).label||x.key;return '<div class="ordered-row"><label><input type="checkbox" data-'+prefix+'-visible="'+i+'" '+(x.visible?'checked':'')+'> '+escapeHtml(label)+'</label><span class="ordered-position">'+(i+1)+'</span><div><button type="button" class="secondary" data-'+prefix+'-move="up" data-index="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button type="button" class="secondary" data-'+prefix+'-move="down" data-index="'+i+'" '+(i===items.length-1?'disabled':'')+'>↓</button></div></div>';}).join('');}
 function bindOrderedEditor(id,items,defaults,prefix){var root=$(id);root.addEventListener('change',function(e){var el=e.target;if(!el.matches('[data-'+prefix+'-visible]'))return;var i=Number(el.getAttribute('data-'+prefix+'-visible'));if(items[i])items[i].visible=el.checked;setSettingsDirty(true);sendContentPreview();});root.addEventListener('click',function(e){var b=e.target.closest('[data-'+prefix+'-move]');if(!b)return;var i=Number(b.getAttribute('data-index')),to=b.getAttribute('data-'+prefix+'-move')==='up'?i-1:i+1;if(to<0||to>=items.length)return;var v=items.splice(i,1)[0];items.splice(to,0,v);renderOrderedEditor(id,items,defaults,prefix);setSettingsDirty(true);sendContentPreview();});}
 bindOrderedEditor('home-layout-editor',homeLayoutWorking,HOME_LAYOUT_DEFAULTS,'home');
@@ -475,6 +609,7 @@ if(hasPermission('reports_manage'))await loadReports();
 if(hasPermission('portfolio_manage'))await loadPortfolioAdmin();
 if(hasPermission('pages_manage'))await loadSiteSettingsAdmin();else await loadAdminThemeOnly();
 if(hasPermission('content_manage'))await loadSiteContentAdmin();
+if(isOwner)await loadCommunityAdmin();
 }
 async function loadAdminMembers(){
 if(!isOwner)return;
@@ -570,7 +705,7 @@ if(r.error){tab.close();msg('completed-message','تعذر فتح الملف: '+r
 tab.location.href=r.data.signedUrl;
 });
 $('completed-refresh').onclick=load;
-$('tab-requests').onclick=function(){showAdminView('requests')};$('tab-completed').onclick=function(){showAdminView('completed')};$('tab-reports').onclick=function(){showAdminView('reports')};$('tab-portfolio').onclick=function(){showAdminView('portfolio')};$('tab-pages').onclick=function(){showAdminView('pages')};$('tab-content').onclick=function(){resetContentEditorHeading();showAdminView('content')};$('tab-members').onclick=function(){if(!isOwner)return;showAdminView('members');loadAdminMembers()};
+$('tab-requests').onclick=function(){showAdminView('requests')};$('tab-completed').onclick=function(){showAdminView('completed')};$('tab-reports').onclick=function(){showAdminView('reports')};$('tab-portfolio').onclick=function(){showAdminView('portfolio')};$('tab-pages').onclick=function(){showAdminView('pages')};$('tab-content').onclick=function(){resetContentEditorHeading();showAdminView('content')};$('tab-members').onclick=function(){if(!isOwner)return;showAdminView('members');loadAdminMembers()};$('tab-community').onclick=function(){if(!isOwner)return;showAdminView('community');loadCommunityAdmin()};
 $('export').onclick=function(){var rows=filteredRows();if(!rows.length){msg('dash-message','لا توجد طلبات لتصديرها.');return}exportCsv(rows);msg('dash-message','تم تجهيز ملف CSV للطلبات الظاهرة حسب البحث والتصفية.')};
 async function ensureCompletedWork(requestId,requestRow){
 var types={reports:'report',projects:'graduation_project',sim:'simulation',courses:'other'};

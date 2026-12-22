@@ -60,6 +60,22 @@ To let the owner grant a separate `completed_delete` permission, run `completed-
 
 The permission is disabled for existing members until the owner explicitly grants it. Enabling it also grants visibility of the completed-requests tab. The owner always retains this capability. The dashboard asks for confirmation, removes the request's private uploaded files, then deletes only a request whose status is `completed`. The request's linked `work_registry` record is intentionally preserved; its `service_request_id` becomes null through the existing foreign-key behavior.
 
+## Homepage design preview and community feedback
+
+The owner-only community workspace uses supabase/homepage-community-preview.sql.
+Apply this migration once **after** owner-member-management.sql has created
+public.ep_is_owner(). It creates temporary homepage design-poll rounds, original
+preview options, anonymous browser-token voting, and a permanent visitor-feedback
+inbox. The public site exposes only approved feedback; only the owner can create
+or close rounds, manage design options, and moderate submissions. Existing
+requests, private attachments, work records, and member permissions are unchanged.
+
+The initial migration seeds four original homepage directions and opens a seven-day
+voting round. The owner can close the round, preserve its results, and start another
+round from the dashboard; active options are copied into the new round automatically.
+Voting uses a persistent per-browser random token as best-effort duplicate reduction,
+not identity verification.
+
 ## Current website behavior
 - Visitors can submit new requests but cannot list or read customer requests.
 - The form validates fields and attachments before submission.

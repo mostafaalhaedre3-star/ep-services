@@ -618,3 +618,12 @@ body:not(.home-view) #top{color:var(--inner-text);background:var(--inner-panel);
 body:not(.home-view) #app .sec.alt> .w>h1,
 body:not(.home-view) #app .sec.alt> .w>h2{color:var(--inner-panel-text)}
 body:not(.home-view) #app .sec.alt p{color:var(--inner-panel-muted)}
+
+body:not(.home-view) #app .card .report-meta,
+body:not(.home-view) #app .box .report-meta,
+body:not(.home-view) #app .steps li span{color:var(--inner-panel-muted)}
+body:not(.home-view) #app .card .report-price,
+body:not(.home-view) #app .box .report-price{color:var(--inner-panel-link)}
+body:not(.home-view) #app .sec.alt .legal-section p{color:var(--inner-panel-muted)}
+body:not(.home-view) #app .custom-page-hero .custom-page-kicker,
+body:not(.home-view) #app .page-extra-hero .custom-page-kicker{color:var(--inner-raised-link)}

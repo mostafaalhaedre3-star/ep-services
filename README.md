@@ -24,6 +24,12 @@ Never commit the token or paste it into chat, source files, or workflow logs.
 After both secrets are configured, run **Deploy EP Services to Cloudflare Pages**
 once from GitHub Actions; future pushes to `main` deploy automatically.
 
+## Homepage design poll and visitor feedback
+- The homepage includes a temporary design poll with four initial visual directions. Visitors can change their vote while a round is open; results are revealed after the round closes.
+- A permanent visitor-feedback form accepts opinions, suggestions, and change requests. Submissions remain hidden until an administrator reviews them.
+- The admin center includes a moderation tab for managing poll rounds, design options, and feedback.
+- Apply `supabase/homepage-community-preview.sql` once to the existing Supabase project to create the community tables, security policies, and initial seven-day poll round.
+
 ## Services and scope
 - Academic reports and research: all academic disciplines. Customers should provide source material, course files, and assignment instructions before the scope is confirmed.
 - Graduation and practical projects: Electrical and Electronics Engineering only, under specialist engineer supervision.

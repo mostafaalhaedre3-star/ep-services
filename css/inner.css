@@ -614,3 +614,7 @@ body:not(.home-view) #app .steps li:before{color:var(--ep-accent-ink);background
 body:not(.home-view) footer{color:var(--inner-muted);background:var(--inner-bg);border-color:var(--inner-line)}
 body:not(.home-view) footer a{color:var(--inner-text)}
 body:not(.home-view) #top{color:var(--inner-text);background:var(--inner-panel);border-color:var(--inner-line)}
+
+body:not(.home-view) #app .sec.alt> .w>h1,
+body:not(.home-view) #app .sec.alt> .w>h2{color:var(--inner-panel-text)}
+body:not(.home-view) #app .sec.alt p{color:var(--inner-panel-muted)}

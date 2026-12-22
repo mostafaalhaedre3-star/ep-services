@@ -197,18 +197,49 @@ bindOrderedEditor('home-layout-editor',homeLayoutWorking,HOME_LAYOUT_DEFAULTS,'h
 bindOrderedEditor('nav-layout-editor',navItemsWorking,NAV_ITEMS_DEFAULTS,'nav');
 
 
-var DESIGN_DEFAULTS={navy:'#18212b',char:'#20252b',silver:'#c5cbd2',light:'#e8ebef',steel:'#7893aa',radius:10,width:1040,font:'ibm'};
+var DESIGN_DEFAULTS={
+ navy:'#18212b',char:'#20252b',silver:'#c5cbd2',light:'#e8ebef',steel:'#7893aa',radius:10,width:1040,font:'ibm',
+ siteBg:'#050c16',panel:'#0b1a2a',panelRaised:'#10243a',accent:'#20bdf5',accentSoft:'#8bdfff',text:'#eef6fc',muted:'#adbdcb',brightness:0
+};
+var DESIGN_THEME_COLORS=['siteBg','panel','panelRaised','accent','accentSoft','text','muted'];
 var DESIGN_PRESETS={
- classic:{navy:'#18212b',char:'#20252b',silver:'#c5cbd2',light:'#e8ebef',steel:'#7893aa',radius:10,width:1040,font:'ibm'},
- steel:{navy:'#17324a',char:'#102535',silver:'#d2dbe3',light:'#edf3f7',steel:'#5b91b8',radius:12,width:1120,font:'ibm'},
- midnight:{navy:'#111827',char:'#0b1220',silver:'#cbd5e1',light:'#e5e7eb',steel:'#94a3b8',radius:8,width:1040,font:'system'}
+ classic:Object.assign({},DESIGN_DEFAULTS),
+ steel:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#071522',panel:'#10283a',panelRaised:'#17384f',accent:'#35bdf0',accentSoft:'#a2e5ff',text:'#eff9ff',muted:'#b7cbd9',brightness:3}),
+ midnight:Object.assign({},DESIGN_DEFAULTS,{siteBg:'#070711',panel:'#111426',panelRaised:'#1a2038',accent:'#9a8cff',accentSoft:'#c9c1ff',text:'#f4f2ff',muted:'#b9b5ca',brightness:0})
 };
 var designWorking=Object.assign({},DESIGN_DEFAULTS);
-function normalizeDesign(value){var d=Object.assign({},DESIGN_DEFAULTS,value||{});['navy','char','silver','light','steel'].forEach(function(k){if(!/^#[0-9a-f]{6}$/i.test(String(d[k]||'')))d[k]=DESIGN_DEFAULTS[k];});d.radius=Math.max(0,Math.min(24,Number(d.radius)||0));d.width=Math.max(860,Math.min(1440,Number(d.width)||1040));if(['ibm','system','tahoma','arial'].indexOf(d.font)<0)d.font='ibm';return d;}
-function renderDesignControls(){designWorking=normalizeDesign(designWorking);['navy','char','silver','light','steel'].forEach(function(k){$('design-'+k).value=designWorking[k];});$('design-radius').value=designWorking.radius;$('design-radius-value').textContent=designWorking.radius+'px';$('design-width').value=designWorking.width;$('design-width-value').textContent=designWorking.width+'px';$('design-font').value=designWorking.font;}
-function readDesignControls(){var d={};['navy','char','silver','light','steel'].forEach(function(k){d[k]=$('design-'+k).value;});d.radius=Number($('design-radius').value);d.width=Number($('design-width').value);d.font=$('design-font').value;designWorking=normalizeDesign(d);$('design-radius-value').textContent=designWorking.radius+'px';$('design-width-value').textContent=designWorking.width+'px';return designWorking;}
+function normalizeDesign(value){
+ var d=Object.assign({},DESIGN_DEFAULTS,value||{});
+ ['navy','char','silver','light','steel'].concat(DESIGN_THEME_COLORS).forEach(function(k){if(!/^#[0-9a-f]{6}$/i.test(String(d[k]||'')))d[k]=DESIGN_DEFAULTS[k];});
+ d.radius=Math.max(0,Math.min(24,Number(d.radius)||0));
+ d.width=Math.max(860,Math.min(1440,Number(d.width)||1040));
+ d.brightness=Math.max(0,Math.min(35,Math.round(Number(d.brightness)||0)));
+ if(['ibm','system','tahoma','arial'].indexOf(d.font)<0)d.font='ibm';
+ return d;
+}
+function renderDesignControls(){
+ designWorking=normalizeDesign(designWorking);
+ ['navy','char','silver','light','steel'].concat(DESIGN_THEME_COLORS).forEach(function(k){$('design-'+k).value=designWorking[k];});
+ $('design-radius').value=designWorking.radius;$('design-radius-value').textContent=designWorking.radius+'px';
+ $('design-width').value=designWorking.width;$('design-width-value').textContent=designWorking.width+'px';
+ $('design-brightness').value=designWorking.brightness;$('design-brightness-value').textContent=designWorking.brightness+'%';
+ $('design-font').value=designWorking.font;
+}
+function readDesignControls(){
+ var d={};
+ ['navy','char','silver','light','steel'].concat(DESIGN_THEME_COLORS).forEach(function(k){d[k]=$('design-'+k).value;});
+ d.radius=Number($('design-radius').value);d.width=Number($('design-width').value);d.font=$('design-font').value;d.brightness=Number($('design-brightness').value);
+ designWorking=normalizeDesign(d);
+ $('design-radius-value').textContent=designWorking.radius+'px';$('design-width-value').textContent=designWorking.width+'px';$('design-brightness-value').textContent=designWorking.brightness+'%';
+ return designWorking;
+}
 function applyPreset(name){if(!DESIGN_PRESETS[name])return;designWorking=Object.assign({},DESIGN_PRESETS[name]);renderDesignControls();setSettingsDirty(true);sendContentPreview();}
-function bindDesignControls(){$('settings-form').addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});$('settings-form').addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});$('settings-form').addEventListener('click',function(e){var p=e.target.closest('[data-design-preset]');if(p)applyPreset(p.dataset.designPreset);});$('design-reset').onclick=function(){designWorking=Object.assign({},DESIGN_DEFAULTS);renderDesignControls();setSettingsDirty(true);sendContentPreview();};}
+function bindDesignControls(){
+ $('settings-form').addEventListener('input',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});
+ $('settings-form').addEventListener('change',function(e){if(e.target.id&&e.target.id.indexOf('design-')===0){readDesignControls();sendContentPreview();}});
+ $('settings-form').addEventListener('click',function(e){var p=e.target.closest('[data-design-preset]');if(p)applyPreset(p.dataset.designPreset);});
+ $('design-reset').onclick=function(){designWorking=Object.assign({},DESIGN_DEFAULTS);renderDesignControls();setSettingsDirty(true);sendContentPreview();};
+}
 bindDesignControls();
 
 async function loadSiteSettingsAdmin(){var r=await client.from('site_settings').select('settings').eq('id',1).maybeSingle();if(r.error){homeLayoutWorking=normalizeOrderedItems(null,HOME_LAYOUT_DEFAULTS);navItemsWorking=normalizeOrderedItems(null,NAV_ITEMS_DEFAULTS);renderOrderedEditor('home-layout-editor',homeLayoutWorking,HOME_LAYOUT_DEFAULTS,'home');renderOrderedEditor('nav-layout-editor',navItemsWorking,NAV_ITEMS_DEFAULTS,'nav');$('set-brand-name').value='EP Services';$('set-site-title').value='EP Services | الخدمات الأكاديمية والهندسية';$('set-site-description').value='منصة مستقلة للخدمات الأكاديمية والهندسية.';$('set-whatsapp').value='9647838455282';$('set-phone').value='07838455282';$('set-telegram').value='https://t.me/t_electricpulse';$('set-ep-telegram').value='https://t.me/t_electricpulse';$('set-services-telegram').value='https://t.me/EPservicces';$('set-logo-url').value='';$('set-hero-image-url').value='';$('set-hero-image-file').value='';customPagesWorking=[];pageBlocksWorking={};renderCustomPagesList();syncCustomPreviewOptions();designWorking=Object.assign({},DESIGN_DEFAULTS);renderDesignControls();msg('settings-message','نفّذ supabase/site-content.sql لتفعيل حفظ إعدادات الموقع.');sendContentPreview();return;}var v=r.data&&r.data.settings||{};customPagesWorking=normalizeCustomPages(v.customPages);pageBlocksWorking=normalizePageBlocks(v.pageBlocks);renderCustomPagesList();syncCustomPreviewOptions();designWorking=normalizeDesign(v.design);renderDesignControls();homeLayoutWorking=normalizeOrderedItems(v.homeLayout,HOME_LAYOUT_DEFAULTS);navItemsWorking=normalizeOrderedItems(v.navItems,NAV_ITEMS_DEFAULTS);renderOrderedEditor('home-layout-editor',homeLayoutWorking,HOME_LAYOUT_DEFAULTS,'home');renderOrderedEditor('nav-layout-editor',navItemsWorking,NAV_ITEMS_DEFAULTS,'nav');$('set-brand-name').value=v.brandName||'EP Services';$('set-site-title').value=v.siteTitle||'EP Services | الخدمات الأكاديمية والهندسية';$('set-site-description').value=v.siteDescription||'منصة مستقلة للخدمات الأكاديمية والهندسية.';$('set-logo-url').value=v.logoUrl||'';$('set-logo-file').value='';$('set-hero-image-url').value=v.heroImage||'';$('set-hero-image-file').value='';$('set-whatsapp').value=v.whatsapp||'9647838455282';$('set-phone').value=v.phoneDisplay||'07838455282';$('set-telegram').value=v.telegram||'https://t.me/t_electricpulse';var social={};(v.socials||[]).forEach(function(x){social[x.name]=x.url||'';});$('set-facebook').value=social.Facebook||'';$('set-instagram').value=social.Instagram||'';$('set-youtube').value=social.YouTube||'';$('set-ep-telegram').value=social['Electric Pulse Telegram']||'https://t.me/t_electricpulse';$('set-services-telegram').value=social['EP Services Telegram']||'https://t.me/EPservicces';setSettingsDirty(false);sendContentPreview();}

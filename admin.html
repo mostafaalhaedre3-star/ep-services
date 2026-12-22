@@ -7,7 +7,7 @@
 <title>EP Services | لوحة الإدارة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/admin.css?v=20261221-38">
+<link rel="stylesheet" href="css/admin.css?v=20261222-01">
 </head>
 <body class="admin-app">
 <header class="admin-topbar"><a href="./#/home" class="brand"><img class="admin-brand-logo" src="assets/logo.jpg.jpg" alt="EP Services"><span>EP Services</span><small>لوحة الإدارة</small></a><div class="head-actions"><a href="./#/home">عرض الموقع</a><button id="logout" hidden>تسجيل الخروج</button></div></header>
@@ -131,10 +131,24 @@
 <label>الخلفية الفاتحة<input id="design-light" type="color" value="#e8ebef"></label>
 <label>لون الأزرار والتأكيد<input id="design-steel" type="color" value="#7893aa"></label>
 </div>
+
+<h4 class="design-subheading">ألوان التصميم الجديد</h4>
+<p class="design-help">هذه الألوان تتحكم بالرئيسية وبقية صفحات الموقع، ويمكنك مشاهدة أثرها مباشرة في المعاينة.</p>
+<div class="design-theme-grid">
+<label>الخلفية الأساسية<input id="design-siteBg" type="color" value="#050c16"></label>
+<label>لون البطاقات<input id="design-panel" type="color" value="#0b1a2a"></label>
+<label>لون البطاقات البارزة<input id="design-panelRaised" type="color" value="#10243a"></label>
+<label>اللون الكهربائي<input id="design-accent" type="color" value="#20bdf5"></label>
+<label>لون التأكيد الفاتح<input id="design-accentSoft" type="color" value="#8bdfff"></label>
+<label>لون النص الرئيسي<input id="design-text" type="color" value="#eef6fc"></label>
+<label>لون النص الثانوي<input id="design-muted" type="color" value="#adbdcb"></label>
+</div>
 <div class="design-range-grid">
 <label>استدارة الزوايا <output id="design-radius-value">10px</output><input id="design-radius" type="range" min="0" max="24" step="1" value="10"></label>
 <label>عرض المحتوى <output id="design-width-value">1040px</output><input id="design-width" type="range" min="860" max="1440" step="20" value="1040"></label>
 <label>نوع الخط<select id="design-font"><option value="ibm">IBM Plex Arabic</option><option value="system">خط النظام</option><option value="tahoma">Tahoma</option><option value="arial">Arial</option></select></label>
+
+<label>تفتيح الخلفيات <output id="design-brightness-value">0%</output><input id="design-brightness" type="range" min="0" max="35" step="1" value="0"></label>
 </div>
 <button id="design-reset" type="button" class="secondary">إعادة الهوية الافتراضية</button>
 </div><label>رقم واتساب الدولي (964...)<input id="set-whatsapp" inputmode="numeric" required></label><label>رقم الهاتف الظاهر<input id="set-phone" inputmode="tel" required></label><label>رابط تيليغرام الرئيسي<input id="set-telegram" type="url"></label><label>رابط فيسبوك<input id="set-facebook" type="url"></label><label>رابط إنستغرام<input id="set-instagram" type="url"></label><label>رابط يوتيوب<input id="set-youtube" type="url"></label><label>قناة Electric Pulse على تيليغرام<input id="set-ep-telegram" type="url"></label><label>قناة EP Services على تيليغرام<input id="set-services-telegram" type="url"></label>
@@ -164,5 +178,5 @@
 </main>
 <footer>EP Services · معك في كل خطوة نحو التميز الهندسي.</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261221-37"></script>
+<script src="js/admin-config.js?v=20261220-26"></script><script src="js/content.js?v=20261221-16"></script><script src="js/admin.js?v=20261222-01"></script>
 </body></html>

@@ -627,3 +627,14 @@ body:not(.home-view) #app .box .report-price{color:var(--inner-panel-link)}
 body:not(.home-view) #app .sec.alt .legal-section p{color:var(--inner-panel-muted)}
 body:not(.home-view) #app .custom-page-hero .custom-page-kicker,
 body:not(.home-view) #app .page-extra-hero .custom-page-kicker{color:var(--inner-raised-link)}
+
+body:not(.home-view) #app .empty,
+body:not(.home-view) #app .ph{color:var(--inner-panel-text);border-color:var(--inner-line);background:var(--inner-panel)}
+body:not(.home-view) #app .cta{color:var(--inner-raised-text);border-color:var(--inner-line);background:var(--inner-panel-raised)}
+body:not(.home-view) #app .cta h1,
+body:not(.home-view) #app .cta h2,
+body:not(.home-view) #app .cta h3{color:var(--inner-raised-text)}
+body:not(.home-view) #app .cta p{color:var(--inner-raised-muted)}
+body:not(.home-view) #app .policy-links{color:var(--inner-muted)}
+body:not(.home-view) #app .policy-links a{color:var(--inner-link)}
+body:not(.home-view) #app .num{color:var(--inner-text)}

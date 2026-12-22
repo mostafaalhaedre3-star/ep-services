@@ -224,7 +224,7 @@ const requiredPublicTokens = ['--home-panel-text','--home-panel-muted','--home-r
 for (const token of requiredPublicTokens) {
   if (!appSource.includes(token)) problems.push('The public design system is missing contrast-safe token: ' + token);
 }
-for (const rule of ['.card:hover','.sec.alt','.custom-page-hero','input::placeholder','.cta','.empty','.report-meta']) {
+for (const rule of ['.card:hover','.sec.alt','.custom-page-hero','input::placeholder','.cta','.empty','.report-meta','#report-order-form','#rf']) {
   if (!innerStylesForTheme.includes(rule)) problems.push('Inner-page contrast styles are missing selector coverage: ' + rule);
 }
 for (const rule of ['.home-page .card:hover','.home-page .hero','.home-flow .steps li']) {

@@ -252,7 +252,7 @@ if (/body\.admin-app\{\s*--admin-bg:#07111e/.test(adminStyles)) {
 if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
   problems.push('The public page must load the current contrast-aware design assets.');
 }
-if (!worker.includes('ep-services-shell-v34') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
+if (!worker.includes('ep-services-shell-v35') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
 

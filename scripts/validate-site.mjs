@@ -252,7 +252,7 @@ if (/body\.admin-app\{\s*--admin-bg:#07111e/.test(adminStyles)) {
 if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
   problems.push('The public page must load the current contrast-aware design assets.');
 }
-if (!worker.includes('ep-services-shell-v35') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
+if (!worker.includes('ep-services-shell-v36') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
 
@@ -262,8 +262,18 @@ for (const token of ['--ink:var(--admin-panel-ink', '--muted:var(--admin-panel-m
 for (const selector of ['body.admin-app .design-theme-grid label','body.admin-app .design-legacy-grid label','body.admin-app .design-range-grid label']) {
   if (!adminStyles.includes(selector)) problems.push('The admin theme editor has a hard-coded text color: ' + selector);
 }
-if (!adminPage.includes('css/admin.css?v=20261222-05')) {
+if (!adminPage.includes('css/admin.css?v=20261222-06')) {
   problems.push('The admin page must load the latest compatibility theme stylesheet.');
+}
+
+
+for (const selector of [
+  'body.admin-app main.admin-main :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th)',
+  'body.admin-app main.admin-main :is(.panel,.stat,.request,.report-editor,.catalog-item) :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small)',
+  'body.admin-app main.admin-main :is(.design-preset-button,.design-color-field,.design-advanced,.design-preview-panel)',
+  'body.admin-app .design-live-preview-frame .design-preview-hero h3'
+]) {
+  if (!adminStyles.includes(selector)) problems.push('The admin full-page text contrast guard is missing selector: ' + selector);
 }
 
 if (problems.length) {

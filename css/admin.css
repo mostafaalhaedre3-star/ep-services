@@ -516,3 +516,15 @@ footer{margin-top:30px;color:#778491}
   .member-role-field{align-items:stretch;flex-direction:column}
   .member-role-field select{width:100%}
 }
+
+
+/* Owner-controlled removal of completed customer requests. */
+.completed-request-actions{
+  justify-content:flex-start;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid rgba(120,140,160,.22);
+}
+.completed-request-actions button{
+  min-width:180px;
+}

@@ -1226,3 +1226,17 @@ body.admin-app main.admin-main .dirty-state.is-dirty{
 .community-admin-card .message{min-height:1.5em}
 @media(max-width:850px){.community-admin-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.community-admin-option{grid-template-columns:82px minmax(0,1fr)}.community-admin-option img{width:82px}.community-admin-option .catalog-actions{grid-column:1/-1}}
+
+
+/* Owner-only live homepage poll results. */
+.community-live-card{margin-top:18px}
+.community-live-results-total{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:12px 0;border:1px solid var(--admin-border);border-radius:12px;background:var(--admin-surface)}
+.community-live-results-total strong{font-size:1.15rem;color:var(--admin-panel-ink)}
+.community-live-row{padding:14px 16px;margin:10px 0;border:1px solid var(--admin-border);border-radius:12px;background:var(--admin-surface)}
+.community-live-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.community-live-row-head b{color:var(--admin-panel-ink)}
+.community-live-row-head strong{color:var(--admin-accent);font-variant-numeric:tabular-nums}
+.community-live-track{height:9px;overflow:hidden;border-radius:20px;background:var(--admin-surface-raised)}
+.community-live-track i{display:block;height:100%;border-radius:20px;background:var(--admin-accent);transition:width .25s ease}
+.community-live-row small{display:block;margin-top:7px;color:var(--admin-panel-muted)}
+.community-live-note{margin:10px 0 0;color:var(--admin-panel-muted);font-size:.88rem;line-height:1.7}

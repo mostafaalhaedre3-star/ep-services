@@ -384,7 +384,7 @@
       if(message.length<5){status.textContent=lang==='ar'?'اكتب ملاحظة من 5 أحرف على الأقل.':'Please enter at least 5 characters.';return;}
       if(!db){status.textContent=lang==='ar'?'الإرسال غير متاح حالياً. حاول لاحقاً.':'Submission is temporarily unavailable.';return;}
       button.disabled=true;status.textContent=lang==='ar'?'جارٍ إرسال ملاحظتك…':'Sending your feedback…';
-      var saved=await db.from('homepage_feedback').insert({feedback_type:type,name:name||null,message:message,rating:rating?Number(rating):null,status:'pending'});
+      var saved=await db.from('homepage_feedback').insert({feedback_type:type,name:name||null,message:message,rating:rating?Number(rating):null});
       button.disabled=false;
       if(saved.error){status.textContent=lang==='ar'?'تعذر إرسال الملاحظة. حاول مرة أخرى.':'Could not send feedback. Please try again.';return;}
       form.reset();status.textContent=lang==='ar'?'وصلتنا ملاحظتك، شكراً لك! ستظهر بعد مراجعتها.':'Thank you! Your feedback was received and will appear after review.';

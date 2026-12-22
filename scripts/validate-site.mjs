@@ -63,10 +63,10 @@ else {
     if (!innerStyles.includes(required)) problems.push('The public inner-pages stylesheet is missing expected design coverage: ' + required);
   }
 }
-if (!publicPage.includes('css/inner.css?v=20261222-04')) {
+if (!publicPage.includes('css/inner.css?v=20261222-05')) {
   problems.push('The public page must load the unified inner-pages stylesheet.');
 }
-if (!worker.includes('./css/inner.css?v=20261222-04')) {
+if (!worker.includes('./css/inner.css?v=20261222-05')) {
   problems.push('The service worker must precache the unified inner-pages stylesheet.');
 }
 const homeStylesPath = path.join(root, 'css/home.css');
@@ -77,13 +77,13 @@ else {
     problems.push('The homepage refresh must provide responsive hero styling and reduced-motion support.');
   }
 }
-if (!publicPage.includes('css/home.css?v=20261222-04') || !publicPage.includes('js/app.js?v=20261222-03')) {
+if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
   problems.push('The public page must load the current homepage stylesheet and application script.');
 }
 if (!appSource.includes("return '<div class=\"home-page\">") || !appSource.includes("classList.toggle('home-view', name === 'home')")) {
   problems.push('The redesigned homepage must remain isolated from the other public routes.');
 }
-if (!worker.includes('./css/home.css?v=20261222-04') || !worker.includes('./js/app.js?v=20261222-03')) {
+if (!worker.includes('./css/home.css?v=20261222-05') || !worker.includes('./js/app.js?v=20261222-04')) {
   problems.push('The service worker must precache the current homepage assets.');
 }
 const reportOrder = appSource.slice(appSource.indexOf('function bindReports'), appSource.indexOf('/* ---- router, chrome ---- */'));
@@ -240,10 +240,19 @@ for (const token of ['--admin-panel-ink','--admin-raised-ink','--admin-accent-in
 if (!adminSource.includes('function applyAdminDesignTheme()') || !adminSource.includes('applyAdminDesignTheme();') || !adminSource.includes('function syncDesignPresetSelection()')) {
   problems.push('The admin interface must follow the current public design settings live.');
 }
-if (!publicPage.includes('css/home.css?v=20261222-04') || !publicPage.includes('css/inner.css?v=20261222-04') || !publicPage.includes('js/app.js?v=20261222-03')) {
+if (!adminSource.includes('targets=[root,document.body]') || !adminSource.includes('function loadAdminThemeOnly()')) {
+  problems.push('The admin must apply the shared theme to body-level variables and load it for every authorized admin.');
+}
+if (!adminSource.includes("localStorage.setItem('ep-site-settings-updated'") || !appSource.includes("event.key==='ep-site-settings-updated'")) {
+  problems.push('Saved site theme changes must synchronize across open public and admin tabs.');
+}
+if (/body\.admin-app\{\s*--admin-bg:#07111e/.test(adminStyles)) {
+  problems.push('A body-scoped static admin palette must not shadow the shared theme tokens.');
+}
+if (!publicPage.includes('css/home.css?v=20261222-05') || !publicPage.includes('css/inner.css?v=20261222-05') || !publicPage.includes('js/app.js?v=20261222-04')) {
   problems.push('The public page must load the current contrast-aware design assets.');
 }
-if (!worker.includes('ep-services-shell-v33') || !worker.includes('css/home.css?v=20261222-04') || !worker.includes('css/inner.css?v=20261222-04') || !worker.includes('js/app.js?v=20261222-03')) {
+if (!worker.includes('ep-services-shell-v34') || !worker.includes('css/home.css?v=20261222-05') || !worker.includes('css/inner.css?v=20261222-05') || !worker.includes('js/app.js?v=20261222-04')) {
   problems.push('The service worker must precache the current contrast-aware public assets.');
 }
 if (problems.length) {

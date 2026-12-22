@@ -1181,3 +1181,27 @@ body.admin-app main.admin-main :is(.catalog-admin,.completed-admin){
 body.admin-app main.admin-main :is(.catalog-admin,.completed-admin) :is(h1,h2,h3,h4,h5,p,label,span,strong,b,small,em,summary,output,legend,dt,dd,li,td,th){
   color:var(--admin-panel-ink)!important;
 }
+
+
+/* Final admin contrast pass for small state and member-role chips. */
+body.admin-app main.admin-main :is(.member-admin-label,.member-owner-label){
+  color:var(--admin-panel-ink)!important;
+  background:color-mix(in srgb,var(--admin-accent) 9%,var(--admin-surface-raised))!important;
+  border:1px solid var(--admin-border);
+}
+body.admin-app main.admin-main .member-owner-label{
+  color:#a5e8c1!important;
+  background:rgba(62,180,117,.12)!important;
+  border-color:rgba(62,180,117,.3)!important;
+}
+body.admin-app main.admin-main .dirty-state{
+  color:#a5e8c1!important;
+  background:rgba(62,180,117,.12)!important;
+  border:1px solid rgba(62,180,117,.28);
+  border-radius:20px;
+}
+body.admin-app main.admin-main .dirty-state.is-dirty{
+  color:#ffd27b!important;
+  background:rgba(218,165,74,.13)!important;
+  border-color:rgba(218,165,74,.3)!important;
+}

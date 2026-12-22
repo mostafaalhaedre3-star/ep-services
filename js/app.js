@@ -36,9 +36,12 @@
         why: '<section class="sec home-why"><div class="w">' + sectionHeading(t.why.h, '02') + '<div class="grid">' + t.why.i.map(box).join('') + '</div></div></section>',
         flow: '<section class="sec alt home-flow"><div class="w">' + sectionHeading(t.flow.h, '03') + steps(t.flow.s) + '</div></section>',
         preflight: '<section class="sec home-preflight"><div class="w">' + sectionHeading(t.preflight.h, '04') + '<div class="grid">' + t.preflight.i.map(box).join('') + '</div><p class="policy-links"><a href="#/privacy">' + t.privacy.nav + '</a><span aria-hidden="true"> · </span><a href="#/terms">' + t.terms.nav + '</a></p></div></section>',
-        cta: '<section class="cta home-cta"><div class="w"><div class="home-cta-copy"><span class="home-section-index">' + (lang === 'ar' ? 'خطوتك التالية' : 'YOUR NEXT STEP') + '</span><h2>' + t.cta.h + '</h2><p>' + t.cta.p + '</p></div><a class="btn home-primary-btn" href="#/request"><span>' + t.hero.b2 + '</span><span class="home-btn-arrow" aria-hidden="true">↗</span></a><span class="home-cta-glow" aria-hidden="true"></span></div></section>'
+        designPoll: '<section id="home-design-poll-section" class="sec home-design-poll"><div class="w"><div class="home-section-heading"><span class="home-section-index">05 / <bdi>COMMUNITY CHOICE</bdi></span><h2>' + (lang === 'ar' ? 'شاركنا باختيار شكل الرئيسية' : 'Help choose our homepage') + '</h2><span class="home-heading-rule" aria-hidden="true"></span></div><p class="home-community-intro">' + (lang === 'ar' ? 'أربع رؤى مختلفة صممناها خصيصاً لـ EP Services. تصفّحها وصوّت للتصميم الذي تحب أن تراه عند زيارتك القادمة.' : 'Four original directions created for EP Services. Explore them and vote for the look you would like to see on your next visit.') + '</p><div id="home-design-poll" class="home-design-poll-content" aria-live="polite"><p class="empty">' + (lang === 'ar' ? 'جارٍ تحميل نماذج التصميم…' : 'Loading design concepts…') + '</p></div></div></section>',
+        cta: '<section class="cta home-cta"><div class="w"><div class="home-cta-copy"><span class="home-section-index">' + (lang === 'ar' ? 'خطوتك التالية' : 'YOUR NEXT STEP') + '</span><h2>' + t.cta.h + '</h2><p>' + t.cta.p + '</p></div><a class="btn home-primary-btn" href="#/request"><span>' + t.hero.b2 + '</span><span class="home-btn-arrow" aria-hidden="true">↗</span></a><span class="home-cta-glow" aria-hidden="true"></span></div></section>',
+        feedback: '<section id="home-community-feedback-section" class="sec home-community-feedback"><div class="w"><div class="home-section-heading"><span class="home-section-index">06 / <bdi>YOUR VOICE</bdi></span><h2>' + (lang === 'ar' ? 'رأيك يصنع الفرق' : 'Your feedback matters') + '</h2><span class="home-heading-rule" aria-hidden="true"></span></div><p class="home-community-intro">' + (lang === 'ar' ? 'التصميم يتطور بملاحظاتكم. اكتب رأيك أو اقتراحك أو التعديل الذي تتمنى نشوفه. نراجع المشاركات قبل عرضها.' : 'The platform improves with your input. Share an opinion, suggestion, or change you would like to see. Submissions are reviewed before publication.') + '</p><div class="home-feedback-layout"><form id="home-feedback-form" class="home-feedback-form" novalidate><label>' + (lang === 'ar' ? 'الاسم (اختياري)' : 'Name (optional)') + '<input id="home-feedback-name" name="name" maxlength="80" autocomplete="name"></label><label>' + (lang === 'ar' ? 'نوع المشاركة' : 'Feedback type') + '<select id="home-feedback-type" name="type" required><option value="opinion">' + (lang === 'ar' ? 'رأي' : 'Opinion') + '</option><option value="suggestion">' + (lang === 'ar' ? 'اقتراح' : 'Suggestion') + '</option><option value="change_request">' + (lang === 'ar' ? 'تعديل مطلوب' : 'Requested change') + '</option></select></label><label>' + (lang === 'ar' ? 'تقييمك للتجربة (اختياري)' : 'Your rating (optional)') + '<select id="home-feedback-rating" name="rating"><option value="">' + (lang === 'ar' ? 'بدون تقييم' : 'No rating') + '</option><option value="5">5 / 5</option><option value="4">4 / 5</option><option value="3">3 / 5</option><option value="2">2 / 5</option><option value="1">1 / 5</option></select></label><label class="wide">' + (lang === 'ar' ? 'اكتب ملاحظتك' : 'Your message') + '<textarea id="home-feedback-message" name="message" rows="5" maxlength="1200" minlength="5" required placeholder="' + (lang === 'ar' ? 'شنو الشي اللي أعجبك؟ وشنو تحب نعدّل؟' : 'What do you like, and what would you improve?') + '"></textarea></label><label class="home-feedback-honeypot" aria-hidden="true">Website<input id="home-feedback-website" tabindex="-1" autocomplete="off"></label><button class="btn home-primary-btn" type="submit">' + (lang === 'ar' ? 'إرسال الملاحظة' : 'Send feedback') + '</button><p id="home-feedback-status" class="home-feedback-status" role="status" aria-live="polite"></p><p class="home-feedback-privacy">' + (lang === 'ar' ? 'لا نطلب رقم هاتفك أو بريدك. اسمك اختياري، ولن تظهر الملاحظة للزوار إلا بعد مراجعتها.' : 'We do not ask for your phone or email. Your name is optional; feedback is shown publicly only after review.') + '</p></form><div class="home-feedback-wall"><h3>' + (lang === 'ar' ? 'آراء تمت مراجعتها' : 'Community voices') + '</h3><div id="home-approved-feedback" class="home-approved-feedback"><p class="empty">' + (lang === 'ar' ? 'كون أول من يشاركنا رأيه.' : 'Be the first to share your thoughts.') + '</p></div></div></div></div></section>'
       };
-      var layout = Array.isArray(CFG.homeLayout) && CFG.homeLayout.length ? CFG.homeLayout : [{key:'hero',visible:true},{key:'intro',visible:true},{key:'services',visible:true},{key:'why',visible:true},{key:'flow',visible:true},{key:'preflight',visible:true},{key:'cta',visible:true}];
+      var layout = Array.isArray(CFG.homeLayout) && CFG.homeLayout.length ? CFG.homeLayout.slice() : [{key:'hero',visible:true},{key:'intro',visible:true},{key:'services',visible:true},{key:'why',visible:true},{key:'flow',visible:true},{key:'preflight',visible:true},{key:'designPoll',visible:true},{key:'cta',visible:true},{key:'feedback',visible:true}];
+      ['designPoll','feedback'].forEach(function (key) { if (!layout.some(function (item) { return item.key === key; })) { var ctaAt = layout.findIndex(function (item) { return item.key === 'cta'; }); layout.splice(ctaAt < 0 ? layout.length : ctaAt, 0, {key:key,visible:true}); } });
       return '<div class="home-page">' + layout.filter(function (x) { return x.visible !== false; }).map(function (x) { return blocks[x.key] || ''; }).join('') + '</div>';
     },
     about: function (t) {
@@ -328,6 +331,66 @@
 
   function bindPortfolio(t){var root=document.getElementById('portfolio-public-list');if(!root)return;if(!db){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}db.from('portfolio_works').select('id,title,category,description,image_url').eq('is_published',true).order('sort_order',{ascending:true}).order('created_at',{ascending:false}).then(function(res){if(res.error)throw res.error;var rows=res.data||[];if(!rows.length){root.innerHTML='<p class="note">'+t.port.empty+'</p>';return;}root.innerHTML='<div class="grid">'+rows.map(function(w){var cat=t.port.cats[w.category]||'';var image=w.image_url&&/^https:\/\//i.test(w.image_url)?'<img src="'+htmlSafe(w.image_url)+'" alt="'+htmlSafe(w.title)+'" loading="lazy">':'<div class="ph">'+ic('projects')+'</div>';return '<article class="card" data-ep-work-id="'+htmlSafe(w.id)+'">'+image+'<h3>'+htmlSafe(w.title)+'</h3><p>'+htmlSafe(w.description||t.port.phd)+'</p><small>'+htmlSafe(cat)+'</small></article>';}).join('')+'</div>';if(adminPreview)markPreviewElements();}).catch(function(){root.innerHTML='<p class="note">'+t.port.empty+'</p>';});}
 
+  function homepageVoterKey(){
+    var key='';
+    try{key=localStorage.getItem('ep-home-design-voter')||'';}catch(e){}
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(key)){
+      key=makeId();
+      try{localStorage.setItem('ep-home-design-voter',key);}catch(e){}
+    }
+    return key;
+  }
+  function renderHomepagePoll(data){
+    var root=document.getElementById('home-design-poll');if(!root)return;
+    if(!data||!data.round_id){root.innerHTML='<p class="empty">'+(lang==='ar'?'سيُفتح التصويت قريباً. تابعونا!':'Voting will open soon. Stay tuned!')+'</p>';return;}
+    var options=Array.isArray(data.options)?data.options:[],open=!!data.is_open,selected=data.selected_option,total=options.reduce(function(sum,item){return sum+(Number(item.vote_count)||0);},0),endDate=data.ends_at?new Date(data.ends_at):null;
+    var dateText=endDate&&!isNaN(endDate.getTime())?endDate.toLocaleDateString(lang==='ar'?'ar-IQ':'en-US',{year:'numeric',month:'long',day:'numeric'}):'';
+    var intro=lang==='ar'?data.intro_ar:data.intro_en,title=lang==='ar'?data.title_ar:data.title_en;
+    var optionsHtml=options.map(function(item){
+      var chosen=selected===item.option_key,count=Number(item.vote_count)||0,percent=total?Math.round(count*100/total):0,image=/^https:\/\//i.test(String(item.image_url||''))?item.image_url:'';
+      var result=!open?'<div class="home-vote-result"><div class="home-vote-result-label"><span>'+ (lang==='ar'?'النتيجة':'Result') +'</span><b>'+percent+'%</b></div><div class="home-vote-track"><i style="width:'+percent+'%"></i></div><small>'+count+' '+(lang==='ar'?'صوت':'votes')+'</small></div>':'';
+      return '<article class="home-design-card'+(chosen?' is-selected':'')+'"><div class="home-design-card-image">'+(image?'<img src="'+htmlSafe(image)+'" alt="'+htmlSafe(lang==='ar'?item.title_ar:item.title_en)+'" loading="lazy">':'<div class="ph">'+ic('projects')+'</div>')+'</div><div class="home-design-card-copy"><div class="home-design-card-heading"><h3>'+htmlSafe(lang==='ar'?item.title_ar:item.title_en)+'</h3>'+(chosen?'<span class="home-design-selected">'+(lang==='ar'?'اختيارك':'Your vote')+'</span>':'')+'</div><p>'+htmlSafe(lang==='ar'?item.description_ar:item.description_en)+'</p>'+result+(open?'<button class="btn sm home-vote-button" type="button" data-home-vote="'+htmlSafe(item.option_key)+'" '+(chosen?'disabled':'')+'>'+(chosen?(lang==='ar'?'تم اختيار هذا النموذج':'Selected'):(lang==='ar'?'صوّت لهذا التصميم':'Vote for this design'))+'</button>':'')+'</div></article>';
+    }).join('');
+    root.innerHTML='<div class="home-design-poll-head"><div><h3>'+htmlSafe(title||(lang==='ar'?'تصويت نماذج الرئيسية':'Homepage design poll'))+'</h3><p>'+htmlSafe(intro||'')+'</p><small>'+(open?(lang==='ar'?'التصويت مفتوح':'Voting is open')+(dateText?' · '+(lang==='ar'?'ينتهي في ':'Closes ')+dateText:''):(lang==='ar'?'انتهت هذه الجولة — النتائج النهائية':'This round is closed — final results'))+'</small></div><button type="button" class="btn ghost sm" data-home-share>'+(lang==='ar'?'شارك التصويت':'Share poll')+'</button></div>'+(options.length?'<div class="home-design-options">'+optionsHtml+'</div>':'<p class="empty">'+(lang==='ar'?'سيتم إضافة النماذج قريباً.':'Design concepts will be added soon.')+'</p>')+(open&&selected?'<p class="home-vote-note" role="status">'+(lang==='ar'?'تم حفظ اختيارك. تگدر تغيّره قبل نهاية التصويت.':'Your vote is saved. You can change it before the poll closes.')+'</p>':'')+(!open?'<p class="home-vote-total">'+(lang==='ar'?'إجمالي الأصوات: ':'Total votes: ')+total+'</p>':'');
+    root.onclick=async function(event){
+      var share=event.target.closest('[data-home-share]');
+      if(share){var shareUrl=window.location.origin+window.location.pathname+'#home-design-poll',shareTitle=lang==='ar'?'شاركنا اختيار شكل EP Services':'Help choose the EP Services homepage',shareText=lang==='ar'?'شوف نماذج تصميم الرئيسية وصوّت للتصميم اللي يعجبك.':'Explore the homepage concepts and vote for your favorite.';try{if(navigator.share){await navigator.share({title:shareTitle,text:shareText,url:shareUrl});}else if(navigator.clipboard){await navigator.clipboard.writeText(shareText+' '+shareUrl);share.textContent=lang==='ar'?'تم نسخ الرابط':'Link copied';}else{window.prompt(lang==='ar'?'انسخ رابط التصويت':'Copy the poll link',shareUrl);}}catch(e){}return;}
+      var vote=event.target.closest('[data-home-vote]');if(!vote||vote.disabled)return;vote.disabled=true;vote.textContent=lang==='ar'?'جارٍ تسجيل صوتك…':'Saving your vote…';
+      var response=await db.rpc('ep_vote_homepage_design',{p_option_key:vote.getAttribute('data-home-vote'),p_voter_key:homepageVoterKey()});
+      if(response.error){vote.disabled=false;vote.textContent=lang==='ar'?'حاول مرة أخرى':'Try again';var note=root.querySelector('.home-vote-note');if(note)note.textContent=lang==='ar'?'تعذر تسجيل الصوت. قد تكون الجولة انتهت؛ حدّث الصفحة وحاول مجدداً.':'Vote could not be saved. The poll may have closed; refresh and try again.';return;}
+      renderHomepagePoll(response.data);
+    };
+  }
+  function renderApprovedHomepageFeedback(rows){
+    var root=document.getElementById('home-approved-feedback');if(!root)return;
+    if(!rows||!rows.length){root.innerHTML='<p class="empty">'+(lang==='ar'?'كون أول من يشاركنا رأيه.':'Be the first to share your thoughts.')+'</p>';return;}
+    var typeLabels=lang==='ar'?{opinion:'رأي',suggestion:'اقتراح',change_request:'تعديل مطلوب'}:{opinion:'Opinion',suggestion:'Suggestion',change_request:'Requested change'};
+    root.innerHTML=rows.map(function(item){return '<article class="home-feedback-card"><div class="home-feedback-card-top"><b>'+htmlSafe(item.name|| (lang==='ar'?'زائر':'Visitor'))+'</b><span>'+htmlSafe(typeLabels[item.feedback_type]||'')+'</span></div><p>'+htmlSafe(item.message)+'</p>'+(item.rating?'<small>'+'★'.repeat(Math.max(1,Math.min(5,Number(item.rating))))+'</small>':'')+'</article>';}).join('');
+  }
+  async function bindHomepageCommunity(){
+    var pollRoot=document.getElementById('home-design-poll'),form=document.getElementById('home-feedback-form');if(!pollRoot&&!form)return;
+    if(adminPreview)return;
+    var voter=homepageVoterKey();
+    if(pollRoot){
+      if(!db){pollRoot.innerHTML='<p class="empty">'+(lang==='ar'?'التصويت سيتاح بعد تجهيز قاعدة البيانات.':'Voting will be available after the database setup.')+'</p>';}
+      else{var poll=await db.rpc('ep_get_homepage_design_poll',{p_voter_key:voter});if(poll.error)pollRoot.innerHTML='<p class="empty">'+(lang==='ar'?'سيتم فتح التصويت قريباً.':'Voting will open soon.')+'</p>';else renderHomepagePoll(poll.data);}
+    }
+    var feedbackRoot=document.getElementById('home-approved-feedback');
+    async function loadFeedback(){if(!feedbackRoot)return;if(!db){renderApprovedHomepageFeedback([]);return;}var result=await db.from('homepage_feedback').select('id,name,feedback_type,message,rating,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(6);if(result.error){renderApprovedHomepageFeedback([]);return;}renderApprovedHomepageFeedback(result.data||[]);}
+    await loadFeedback();
+    if(form)form.addEventListener('submit',async function(event){
+      event.preventDefault();var status=document.getElementById('home-feedback-status'),button=form.querySelector('[type="submit"]'),name=document.getElementById('home-feedback-name').value.trim(),type=document.getElementById('home-feedback-type').value,message=document.getElementById('home-feedback-message').value.trim(),rating=document.getElementById('home-feedback-rating').value,trap=document.getElementById('home-feedback-website').value;
+      if(trap){form.reset();status.textContent=lang==='ar'?'شكراً لمشاركتك.':'Thank you for sharing.';return;}
+      if(message.length<5){status.textContent=lang==='ar'?'اكتب ملاحظة من 5 أحرف على الأقل.':'Please enter at least 5 characters.';return;}
+      if(!db){status.textContent=lang==='ar'?'الإرسال غير متاح حالياً. حاول لاحقاً.':'Submission is temporarily unavailable.';return;}
+      button.disabled=true;status.textContent=lang==='ar'?'جارٍ إرسال ملاحظتك…':'Sending your feedback…';
+      var saved=await db.from('homepage_feedback').insert({feedback_type:type,name:name||null,message:message,rating:rating?Number(rating):null,status:'pending'});
+      button.disabled=false;
+      if(saved.error){status.textContent=lang==='ar'?'تعذر إرسال الملاحظة. حاول مرة أخرى.':'Could not send feedback. Please try again.';return;}
+      form.reset();status.textContent=lang==='ar'?'وصلتنا ملاحظتك، شكراً لك! ستظهر بعد مراجعتها.':'Thank you! Your feedback was received and will appear after review.';
+    });
+  }
+
   async function loadManagedContent(){if(!db||adminPreview)return;try{var r=await db.from('site_content').select('locale,content');if(r.error)return;(r.data||[]).forEach(function(row){if(C[row.locale]&&row.content)C[row.locale]=mergePublicContent(C[row.locale],row.content);});var sr=await db.from('site_settings').select('settings').eq('id',1).maybeSingle();if(!sr.error&&sr.data&&sr.data.settings)applyManagedSettings(sr.data.settings);chrome();render();}catch(e){}}
   window.addEventListener('storage',function(event){if(!adminPreview&&event.key==='ep-site-settings-updated')loadManagedContent();});
 
@@ -380,6 +443,7 @@
     bindForm(rawT);
     if (name === 'reports' || name === 'report-order') bindReports(t, h[1] || '', name === 'report-order');
     if (name === 'portfolio') bindPortfolio(t);
+    if (name === 'home') bindHomepageCommunity();
     if(!adminPreview)window.scrollTo(0,0);else window.scrollTo(0,previewScrollY||0);
   }
   function chrome() {
